@@ -1061,6 +1061,9 @@ html[data-pg="progreso"] .seg button[aria-selected="true"]{background:var(--acce
 .row .name{min-width:min-content}
 .row .chev{flex:none}
 @media (max-width:360px){.row{padding:8px 12px;gap:10px}.row .ico{width:34px;height:34px}.row .name{font-size:15px}.row .meta{font-size:13px}}
+/* con aviso en la tarjeta de Hoy, el dibujo se quita: el texto quedaba encima de sus líneas (medido en producción) */
+.hero:has(.hero-warn) .hero-art{display:none}
+.hero-warn{position:relative;z-index:2}
 </style>
 <div class="luces" aria-hidden="true"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
 <div id="app" class="app">

@@ -418,7 +418,7 @@ a.big{text-decoration:none}
 .eq:not(.on) .pic-box{opacity:.5}
 
 /* bienvenida */
-.ob{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:110px;margin-top:calc(-1 * var(--barh))}
+.ob{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:150px;margin-top:calc(-1 * var(--barh))}
 .ob-dots{display:flex;gap:6px;justify-content:center;padding:14px 0 6px}
 .ob-dots i{width:7px;height:7px;border-radius:4px;background:var(--fill2);transition:width .45s var(--spring),background .3s}
 .ob-dots i.on{width:22px;background:var(--accent)}
@@ -753,6 +753,40 @@ html,body{background:var(--bg)}
 }
 .gp-btns{flex-wrap:wrap}
 .gp-btns .big{flex:1 1 128px;white-space:nowrap}
+/* ===== 30-nov: una sola familia, cálida =====
+   Antes: íconos de ajustes de iPhone, cada uno de otro color (morado, rosa, azul, verde, celeste…), luces de fondo
+   verdes y azules, y la opción elegida gris en unos selectores y naranja en otros. Ahora todo sale del naranja:
+   ícono naranja sobre su fondo suave (como los íconos de la bienvenida), luces de fondo cálidas y la opción
+   elegida siempre en naranja. Los colores de los MÚSCULOS (gráficas, franja de cada día) no se tocan: son datos. */
+.ico{background:color-mix(in srgb,var(--c,var(--accent)) 17%,transparent);color:var(--c,var(--accent))}
+.ico svg{stroke-width:2.3}
+.hero .ico,.feat .ico{background:color-mix(in srgb,var(--c,var(--accent)) 20%,transparent)}
+.luces{--l1:#FFB38A;--l2:#FFD27A;--l3:#FF9C7A;--l4:#FFA3B5}
+@supports (color:oklch(.5 .1 100)){.luces{--l2:oklch(var(--luz-l) var(--luz-c) 80);--l3:oklch(var(--luz-l) calc(var(--luz-c) * .9) 28);--l4:oklch(var(--luz-l) calc(var(--luz-c) * .8) 355)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .luces{--orb-o:.3;--l2:oklch(var(--luz-l) var(--luz-c) 75)}}
+:root[data-theme="dark"] .luces{--orb-o:.3;--l2:oklch(var(--luz-l) var(--luz-c) 75)}
+/* la opción elegida de un segmentado: naranja, igual que las tarjetas de opción elegidas */
+.seg button[aria-selected="true"],:root[data-theme="dark"] .seg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 12px -5px var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}}
+/* el día de descanso: cálido y tranquilo (antes morado) */
+.hero.rest{background:linear-gradient(135deg,#7A4A35 0%,#A9694A 100%);box-shadow:0 14px 34px -12px #7A4A35}
+/* bienvenida: el logo más chico para que todo entre sin que el botón tape nada; el de Google pasa al pie */
+.welcome-art{width:84px;height:84px;border-radius:24px;margin:18px 0 4px}
+.welcome-art svg{width:56px;height:56px}
+.ob .feat{margin:12px 0}
+.ob-alt{display:block;width:100%;margin-top:10px;text-align:center;font-size:15px;font-weight:700;color:var(--text2)}
+.ob-alt b{color:var(--accent);font-weight:800}
+.dock-in.col{flex-direction:column;gap:0}
+.hola{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;font-weight:800;color:var(--accent)}
+/* entrenando, en el teléfono: el dibujo más bajo para que las series se vean sin bajar */
+@media (max-width:520px){.stage{height:min(26vh,220px)}}
+.g-ico,.hd-ico{background:color-mix(in srgb,var(--c,var(--accent)) 18%,transparent);color:var(--c,var(--accent));box-shadow:none}
+/* entrenando, en el teléfono: las variantes en UNA fila que se desliza (antes 3 renglones de chips empujaban
+   las series fuera de la pantalla) */
+@media (max-width:520px){.vars-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px}
+  .vars-row::-webkit-scrollbar{display:none}.vchip{flex:none}}
+/* el pie con los botones: más sólido abajo, para que lo de atrás no se lea a través del texto */
+.dock{background:linear-gradient(to top,var(--bg) 72%,transparent)}
 </style>
 <div class="luces" aria-hidden="true"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
 <div id="app" class="app">
@@ -782,35 +816,35 @@ const EQ = {
   mancuernas:{n:"Mancuernas",d:"Pesas de una mano",svg:'<path d="M19 32h26"/><rect x="7" y="20" width="7" height="24" rx="2.5" class="f"/><rect x="14" y="24" width="5" height="16" rx="1.5"/><rect x="50" y="20" width="7" height="24" rx="2.5" class="f"/><rect x="45" y="24" width="5" height="16" rx="1.5"/>'},
   banco:{n:"Banco",d:"Plano o inclinable",svg:'<path d="M8 38h28" stroke-width="6"/><path d="M38 37L51 15" stroke-width="6"/><path d="M14 41v15M32 41v15M46 30v26M10 56h8M28 56h22"/>'},
   smith:{n:"Máquina Smith",d:"Barra que corre sobre rieles",svg:'<path d="M12 6v52M52 6v52M8 58h48M12 6h40"/><path d="M20 10v44M44 10v44" stroke-dasharray="2 5"/><path d="M5 30h54"/><rect x="2" y="23" width="5" height="14" rx="1.5" class="f"/><rect x="57" y="23" width="5" height="14" rx="1.5" class="f"/>'},
-  prensa:{n:"Prensa de piernas",d:"Te reclinás y empujás una plataforma con los pies",svg:'<path d="M6 57h52"/><path d="M12 57V48M54 57V24"/><path d="M22 48L48 18"/><path d="M8 26l6 21h15"/><path d="M43 9l13 10-7 9-13-10z" class="f"/>'},
-  extension:{n:"Extensión de pierna",d:"Sentado, subís un rodillo con las espinillas",svg:'<path d="M17 9v31h20"/><path d="M13 58h28M25 40v18"/><path d="M37 40l7 11"/><circle cx="45" cy="54" r="4.5" class="f"/><rect x="50" y="8" width="9" height="42" rx="2"/><path d="M50 18h9M50 26h9M50 34h9"/>'},
-  curl_femoral:{n:"Curl femoral",d:"Acostado o sentado, doblás las rodillas contra un rodillo",svg:'<path d="M4 34h34" stroke-width="6"/><path d="M10 37v20M32 37v20M6 57h30"/><path d="M38 34l11-12"/><circle cx="51" cy="19" r="4.5" class="f"/><circle cx="43" cy="41" r="4.5" class="f"/>'},
+  prensa:{n:"Prensa de piernas",d:"Te reclinas y empujas una plataforma con los pies",svg:'<path d="M6 57h52"/><path d="M12 57V48M54 57V24"/><path d="M22 48L48 18"/><path d="M8 26l6 21h15"/><path d="M43 9l13 10-7 9-13-10z" class="f"/>'},
+  extension:{n:"Extensión de pierna",d:"Sentado, subes un rodillo con las espinillas",svg:'<path d="M17 9v31h20"/><path d="M13 58h28M25 40v18"/><path d="M37 40l7 11"/><circle cx="45" cy="54" r="4.5" class="f"/><rect x="50" y="8" width="9" height="42" rx="2"/><path d="M50 18h9M50 26h9M50 34h9"/>'},
+  curl_femoral:{n:"Curl femoral",d:"Acostado o sentado, doblas las rodillas contra un rodillo",svg:'<path d="M4 34h34" stroke-width="6"/><path d="M10 37v20M32 37v20M6 57h30"/><path d="M38 34l11-12"/><circle cx="51" cy="19" r="4.5" class="f"/><circle cx="43" cy="41" r="4.5" class="f"/>'},
   hack:{n:"Sentadilla hack",d:"Espalda apoyada en un respaldo inclinado, hombros bajo almohadillas",svg:'<path d="M6 58h52"/><path d="M20 52L36 12" stroke-width="6"/><path d="M30 18h9M27 25h9"/><path d="M10 58l4-8h16"/><path d="M48 58V8"/>'},
-  abductor:{n:"Abductor (abrir piernas)",d:"Sentado, las almohadillas por fuera de las rodillas: abrís las piernas",svg:'<rect x="22" y="6" width="20" height="26" rx="4"/><path d="M17 36h30"/><path d="M26 37l-12 13M38 37l12 13"/><circle cx="13" cy="51" r="4.5" class="f"/><circle cx="51" cy="51" r="4.5" class="f"/><path d="M32 40v18M22 58h20"/>'},
-  aductor:{n:"Aductor (cerrar piernas)",d:"Sentado, las almohadillas por dentro de las rodillas: cerrás las piernas",svg:'<rect x="22" y="6" width="20" height="26" rx="4"/><path d="M17 36h30"/><path d="M26 37l-7 13M38 37l7 13"/><circle cx="23" cy="51" r="4.5" class="f"/><circle cx="41" cy="51" r="4.5" class="f"/><path d="M14 51h4M50 51h-4"/><path d="M32 40v18M22 58h20"/>'},
-  pantorrilla:{n:"Máquina de pantorrilla",d:"De pie o sentado, subís en puntas de pie",svg:'<path d="M10 6v52M6 58h50"/><path d="M10 14h24"/><rect x="28" y="11" width="13" height="7" rx="3.5" class="f"/><path d="M26 52h18v-6H26z"/>'},
+  abductor:{n:"Abductor (abrir piernas)",d:"Sentado, las almohadillas por fuera de las rodillas: abres las piernas",svg:'<rect x="22" y="6" width="20" height="26" rx="4"/><path d="M17 36h30"/><path d="M26 37l-12 13M38 37l12 13"/><circle cx="13" cy="51" r="4.5" class="f"/><circle cx="51" cy="51" r="4.5" class="f"/><path d="M32 40v18M22 58h20"/>'},
+  aductor:{n:"Aductor (cerrar piernas)",d:"Sentado, las almohadillas por dentro de las rodillas: cierras las piernas",svg:'<rect x="22" y="6" width="20" height="26" rx="4"/><path d="M17 36h30"/><path d="M26 37l-7 13M38 37l7 13"/><circle cx="23" cy="51" r="4.5" class="f"/><circle cx="41" cy="51" r="4.5" class="f"/><path d="M14 51h4M50 51h-4"/><path d="M32 40v18M22 58h20"/>'},
+  pantorrilla:{n:"Máquina de pantorrilla",d:"De pie o sentado, subes en puntas de pie",svg:'<path d="M10 6v52M6 58h50"/><path d="M10 14h24"/><rect x="28" y="11" width="13" height="7" rx="3.5" class="f"/><path d="M26 52h18v-6H26z"/>'},
   poleas:{n:"Multifuncional (poleas)",d:"Dos poleas que suben o bajan, con barras y manijas: ahí se hacen muchos ejercicios con cable",svg:'<path d="M10 6v52M54 6v52M6 58h52M10 6h44"/><circle cx="14" cy="14" r="3"/><circle cx="50" cy="14" r="3"/><path d="M14 17l13 18M50 17L37 35"/><path d="M24 36h5M35 36h5" stroke-width="5"/>'},
-  jalon:{n:"Jalón al pecho",d:"Sentado, jalás una barra larga desde arriba",svg:'<path d="M32 4v17"/><path d="M12 24c4-5 36-5 40 0"/><path d="M24 58h16M32 58V42"/><path d="M21 42h22"/><path d="M25 35h14" stroke-width="5"/><rect x="52" y="8" width="7" height="42" rx="2"/>'},
-  remo:{n:"Remo sentado (máquina)",d:"Sentado, el pecho apoyado en una almohadilla: jalás dos manijas hacia vos",svg:'<path d="M4 58h56"/><path d="M6 50h26" stroke-width="5"/><path d="M12 53v5M28 53v5"/><path d="M42 34v15" stroke-width="5"/><path d="M57 14v44"/><path d="M57 44H34"/><path d="M30 38l5 6-5 6" stroke-width="4"/>'},
-  press_pecho:{n:"Press de pecho (máquina)",d:"Sentado, empujás dos manijas hacia el frente",svg:'<path d="M18 8v32h18"/><path d="M14 58h26M26 40v18"/><path d="M18 22h22"/><path d="M40 15v14" stroke-width="5"/><rect x="50" y="8" width="8" height="42" rx="2"/>'},
-  pec_deck:{n:"Pec fly / deltoide posterior",d:"Una máquina, dos usos: de espaldas al respaldo cerrás los brazos (pecho); de frente, los abrís (hombro de atrás)",svg:'<rect x="24" y="8" width="16" height="28" rx="4"/><path d="M20 40h24M32 40v18M22 58h20"/><path d="M24 15H9M40 15h15"/><path d="M8 9v18M56 9v18" stroke-width="5"/>'},
-  press_hombro:{n:"Press de hombro (máquina)",d:"Sentado, empujás dos manijas hacia arriba",svg:'<path d="M18 6v34h18"/><path d="M14 58h26M26 40v18"/><path d="M22 20h14V9"/><path d="M31 6h10" stroke-width="5"/><rect x="50" y="8" width="8" height="42" rx="2"/>'},
+  jalon:{n:"Jalón al pecho",d:"Sentado, jalas una barra larga desde arriba",svg:'<path d="M32 4v17"/><path d="M12 24c4-5 36-5 40 0"/><path d="M24 58h16M32 58V42"/><path d="M21 42h22"/><path d="M25 35h14" stroke-width="5"/><rect x="52" y="8" width="7" height="42" rx="2"/>'},
+  remo:{n:"Remo sentado (máquina)",d:"Sentado, el pecho apoyado en una almohadilla: jalas dos manijas hacia ti",svg:'<path d="M4 58h56"/><path d="M6 50h26" stroke-width="5"/><path d="M12 53v5M28 53v5"/><path d="M42 34v15" stroke-width="5"/><path d="M57 14v44"/><path d="M57 44H34"/><path d="M30 38l5 6-5 6" stroke-width="4"/>'},
+  press_pecho:{n:"Press de pecho (máquina)",d:"Sentado, empujas dos manijas hacia el frente",svg:'<path d="M18 8v32h18"/><path d="M14 58h26M26 40v18"/><path d="M18 22h22"/><path d="M40 15v14" stroke-width="5"/><rect x="50" y="8" width="8" height="42" rx="2"/>'},
+  pec_deck:{n:"Pec fly / deltoide posterior",d:"Una máquina, dos usos: de espaldas al respaldo cierras los brazos (pecho); de frente, los abres (hombro de atrás)",svg:'<rect x="24" y="8" width="16" height="28" rx="4"/><path d="M20 40h24M32 40v18M22 58h20"/><path d="M24 15H9M40 15h15"/><path d="M8 9v18M56 9v18" stroke-width="5"/>'},
+  press_hombro:{n:"Press de hombro (máquina)",d:"Sentado, empujas dos manijas hacia arriba",svg:'<path d="M18 6v34h18"/><path d="M14 58h26M26 40v18"/><path d="M22 20h14V9"/><path d="M31 6h10" stroke-width="5"/><rect x="50" y="8" width="8" height="42" rx="2"/>'},
   torre:{n:"Torre de dominadas / fondos",d:"Barra alta y dos agarraderas paralelas",svg:'<path d="M12 58V8M52 58V8M6 58h12M46 58h12"/><path d="M6 10h52"/><path d="M12 36h13M52 36H39" stroke-width="5"/>'},
   hiperextension:{n:"Banco de hiperextensión",d:"Banco inclinado para la espalda baja",svg:'<path d="M8 58h48"/><path d="M16 58l12-14M46 58l-6-10"/><path d="M22 44l24-24" stroke-width="6"/><path d="M14 52h12" stroke-width="5"/>'},
   colchoneta:{n:"Colchoneta",d:"Para abdomen y estiramientos",svg:'<rect x="5" y="36" width="42" height="10" rx="3" class="f"/><circle cx="51" cy="37" r="9"/><circle cx="51" cy="37" r="3.5"/>'},
-  prensa_h:{n:"Prensa horizontal",d:"Sentado derecho, empujás una plataforma hacia adelante",svg:'<path d="M14 10v30h18"/><path d="M10 58h44M22 40v18"/><path d="M32 36h14"/><rect x="46" y="22" width="6" height="26" rx="2" class="f"/><path d="M52 30h6v20"/>'},
-  maq_hip:{n:"Hip thrust en máquina",d:"Espalda apoyada, empujás una almohadilla con la cadera",svg:'<path d="M8 30h16" stroke-width="6"/><path d="M24 30l10-10h12"/><rect x="30" y="12" width="20" height="8" rx="4" class="f"/><path d="M12 33v23M8 56h48M52 20v36"/>'},
-  curl_maq:{n:"Máquina de bíceps",d:"Sentado, brazos sobre un atril, doblás los codos",svg:'<path d="M14 10v34h16"/><path d="M10 58h28M22 44v14"/><path d="M28 32l14-6" stroke-width="6"/><path d="M42 26l6-12"/><circle cx="48" cy="12" r="4" class="f"/><rect x="52" y="8" width="7" height="42" rx="2"/>'},
-  triceps_maq:{n:"Máquina de tríceps",d:"Sentado, empujás hacia abajo estirando los codos",svg:'<path d="M14 8v34h16"/><path d="M10 58h28M22 42v16"/><path d="M28 22l12 0"/><path d="M40 22v18" stroke-width="5"/><circle cx="40" cy="42" r="4" class="f"/><rect x="52" y="8" width="7" height="42" rx="2"/>'},
-  abs_maq:{n:"Abdominal crunch (máquina)",d:"Sentado, los codos sobre almohadillas y las manos en las manijas de arriba: encorvás el torso",svg:'<path d="M16 14v28h18"/><path d="M12 58h28M24 42v16"/><path d="M16 16h14" stroke-width="5"/><path d="M30 16c6 2 8 8 8 14"/><rect x="50" y="8" width="8" height="42" rx="2"/>'},
-  asistida:{n:"Dominadas y fondos asistidos",d:"Te arrodillás en una plataforma que te ayuda a subir",svg:'<path d="M12 58V8M52 58V8M6 58h52"/><path d="M8 10h48"/><path d="M12 30h12M52 30H40" stroke-width="4"/><path d="M22 44h20" stroke-width="5"/><path d="M32 44v14"/>'},
-  gluteo_maq:{n:"Máquina de glúteo (patada)",d:"Pecho apoyado, empujás una palanca hacia atrás con un pie",svg:'<path d="M48 8v50M10 58h46"/><rect x="40" y="20" width="8" height="15" rx="3" class="f"/><path d="M48 16h-7"/><path d="M28 50L11 47"/><circle cx="8" cy="46" r="4.5" class="f"/>'},
+  prensa_h:{n:"Prensa horizontal",d:"Sentado derecho, empujas una plataforma hacia adelante",svg:'<path d="M14 10v30h18"/><path d="M10 58h44M22 40v18"/><path d="M32 36h14"/><rect x="46" y="22" width="6" height="26" rx="2" class="f"/><path d="M52 30h6v20"/>'},
+  maq_hip:{n:"Hip thrust en máquina",d:"Espalda apoyada, empujas una almohadilla con la cadera",svg:'<path d="M8 30h16" stroke-width="6"/><path d="M24 30l10-10h12"/><rect x="30" y="12" width="20" height="8" rx="4" class="f"/><path d="M12 33v23M8 56h48M52 20v36"/>'},
+  curl_maq:{n:"Máquina de bíceps",d:"Sentado, brazos sobre un atril, doblas los codos",svg:'<path d="M14 10v34h16"/><path d="M10 58h28M22 44v14"/><path d="M28 32l14-6" stroke-width="6"/><path d="M42 26l6-12"/><circle cx="48" cy="12" r="4" class="f"/><rect x="52" y="8" width="7" height="42" rx="2"/>'},
+  triceps_maq:{n:"Máquina de tríceps",d:"Sentado, empujas hacia abajo estirando los codos",svg:'<path d="M14 8v34h16"/><path d="M10 58h28M22 42v16"/><path d="M28 22l12 0"/><path d="M40 22v18" stroke-width="5"/><circle cx="40" cy="42" r="4" class="f"/><rect x="52" y="8" width="7" height="42" rx="2"/>'},
+  abs_maq:{n:"Abdominal crunch (máquina)",d:"Sentado, los codos sobre almohadillas y las manos en las manijas de arriba: encorvas el torso",svg:'<path d="M16 14v28h18"/><path d="M12 58h28M24 42v16"/><path d="M16 16h14" stroke-width="5"/><path d="M30 16c6 2 8 8 8 14"/><rect x="50" y="8" width="8" height="42" rx="2"/>'},
+  asistida:{n:"Dominadas y fondos asistidos",d:"Te arrodillas en una plataforma que te ayuda a subir",svg:'<path d="M12 58V8M52 58V8M6 58h52"/><path d="M8 10h48"/><path d="M12 30h12M52 30H40" stroke-width="4"/><path d="M22 44h20" stroke-width="5"/><path d="M32 44v14"/>'},
+  gluteo_maq:{n:"Máquina de glúteo (patada)",d:"Pecho apoyado, empujas una palanca hacia atrás con un pie",svg:'<path d="M48 8v50M10 58h46"/><rect x="40" y="20" width="8" height="15" rx="3" class="f"/><path d="M48 16h-7"/><path d="M28 50L11 47"/><circle cx="8" cy="46" r="4.5" class="f"/>'},
   scott:{n:"Banco Scott (predicador)",d:"Banco con un atril inclinado para apoyar los brazos y hacer curl con barra Z",svg:'<path d="M10 58h44M20 58V40M44 58V30"/><path d="M12 40h18" stroke-width="5"/><path d="M36 30l14-12" stroke-width="6"/><path d="M40 12h20" stroke-width="3"/><rect x="38" y="7" width="4" height="10" rx="1.5" class="f"/><rect x="58" y="7" width="4" height="10" rx="1.5" class="f"/>'},
   barras:{n:"Barras fijas (rectas y Z)",d:"Barras con el peso ya puesto, paradas en un estante",svg:'<path d="M32 10v48M18 58h28"/><path d="M14 18h36M14 30h36M14 42h36"/><rect x="8" y="14" width="6" height="8" rx="2" class="f"/><rect x="50" y="14" width="6" height="8" rx="2" class="f"/><rect x="8" y="26" width="6" height="8" rx="2" class="f"/><rect x="50" y="26" width="6" height="8" rx="2" class="f"/><path d="M20 42l4-3 4 3 4-3 4 3 4-3 4 3"/>'},
   // cardio
   caminadora:{n:"Caminadora",c:1,d:"Para calentar caminando o trotando",svg:'<path d="M5 51h43l5-7"/><path d="M48 44l6-26"/><rect x="49" y="11" width="12" height="8" rx="2" class="f"/><path d="M41 31l13-2"/>'},
-  eliptica:{n:"Elíptica",c:1,d:"Pedaleás de pie y movés los brazos; no golpea las rodillas",svg:'<path d="M8 57h48"/><path d="M14 51h28"/><path d="M40 8l-4 30"/><path d="M44 57l4-38"/><circle cx="50" cy="47" r="7"/>'},
-  escaladora:{n:"Escaladora",c:1,d:"Subís gradas sin parar",svg:'<path d="M8 57h10v-8h10v-8h10v-8h10v-8h10"/><path d="M14 30l38-12"/>'},
+  eliptica:{n:"Elíptica",c:1,d:"Pedaleas de pie y mueves los brazos; no golpea las rodillas",svg:'<path d="M8 57h48"/><path d="M14 51h28"/><path d="M40 8l-4 30"/><path d="M44 57l4-38"/><circle cx="50" cy="47" r="7"/>'},
+  escaladora:{n:"Escaladora",c:1,d:"Subes gradas sin parar",svg:'<path d="M8 57h10v-8h10v-8h10v-8h10v-8h10"/><path d="M14 30l38-12"/>'},
   bici:{n:"Bicicleta",c:1,d:"Vertical, con respaldo o reclinada",svg:'<circle cx="47" cy="47" r="8"/><path d="M18 31h11M23 31l4 25h18M41 22h8M44 22l-3 21"/><path d="M14 57h40"/>'}
 };
 // El "monito": una persona en otro color sobre cada máquina, para que se entienda cómo se usa.
@@ -855,7 +889,7 @@ const EQ_DEFAULT = ["prensa","extension","curl_femoral","abductor","aductor","pa
 const CARDIO = ["eliptica","bici","caminadora","escaladora"]; // en este orden se elige para calentar (de menor a mayor impacto)
 const GYMS = {
   // Lo que el usuario vio en su sucursal el 2-oct-2026 (maquinas.json + fotos). Jalón, mancuernas y bancos salen de las fotos.
-  santaclara:{n:"Smart Fit Santa Clara",s:"Lo que viste en tu sucursal (2 y 5 de octubre): máquinas Matrix",eq:["prensa","gluteo_maq","extension","curl_femoral","abductor","aductor","press_pecho","pec_deck","press_hombro","remo","triceps_maq","curl_maq","abs_maq","hiperextension","poleas","jalon","mancuernas","barras","banco","scott","colchoneta","caminadora","eliptica","escaladora","bici"]},
+  santaclara:{n:"Smart Fit Santa Clara",s:"Máquinas Matrix de la sucursal",eq:["prensa","gluteo_maq","extension","curl_femoral","abductor","aductor","press_pecho","pec_deck","press_hombro","remo","triceps_maq","curl_maq","abs_maq","hiperextension","poleas","jalon","mancuernas","barras","banco","scott","colchoneta","caminadora","eliptica","escaladora","bici"]},
   smartfit:{n:"Smart Fit",s:"Lista oficial de máquinas de la cadena",eq:["prensa","prensa_h","extension","curl_femoral","abductor","aductor","maq_hip","pantorrilla","hack","smith","mancuernas","barras","banco","scott","poleas","jalon","remo","press_pecho","pec_deck","press_hombro","curl_maq","triceps_maq","abs_maq","asistida","hiperextension","colchoneta"]},
   comun:{n:"Gimnasio común",s:"Las máquinas más típicas",eq:EQ_DEFAULT},
   completo:{n:"Gimnasio completo",s:"Con rack de sentadilla y de todo",eq:EQ_ORDER.concat(CARDIO)}
@@ -887,285 +921,285 @@ const GROUPS = {
 const EX = {
   // ---------- pierna ----------
   prensa:{n:"Prensa de piernas",g:"pierna",m:"Cuádriceps y glúteo",pat:"press_pierna",eq:["prensa"],k:"c",r:.45,lvl:1,big:1,
-    how:["Sentate con la espalda y la cadera bien pegadas al respaldo.","Pies en el centro de la plataforma, al ancho de los hombros.","Quitá los seguros. Bajá despacio hasta que las rodillas se acerquen al pecho, sin que la cadera se despegue.","Empujá con todo el pie (sobre todo los talones) y estirá sin trabar las rodillas.","Al terminar, volvé a poner los seguros antes de bajarte."],
+    how:["Siéntate con la espalda y la cadera bien pegadas al respaldo.","Pies en el centro de la plataforma, al ancho de los hombros.","Quita los seguros. Baja despacio hasta que las rodillas se acerquen al pecho, sin que la cadera se despegue.","Empuja con todo el pie (sobre todo los talones) y estirá sin trabar las rodillas.","Al terminar, vuelve a poner los seguros antes de bajarte."],
     err:["Trabar las rodillas arriba","Despegar la cadera al bajar mucho","Rodillas que se van hacia adentro"],yt:"prensa de piernas 45 grados técnica correcta"},
   sentadilla:{n:"Sentadilla con barra",g:"pierna",m:"Cuádriceps, glúteo y core",pat:"squat",eq:["barra"],k:"c",r:.35,min:45,lvl:2,big:1,
-    how:["Poné la barra a la altura del pecho en el rack. Metete abajo y apoyala arriba de la espalda, nunca en el cuello.","Sacala dando 2 pasos atrás. Pies al ancho de los hombros, puntas un poco hacia afuera.","Respirá hondo, apretá el abdomen y bajá como si te sentaras atrás.","Bajá hasta que el muslo quede paralelo al piso. Las rodillas siguen la dirección de los pies.","Subí empujando el piso con todo el pie. Poné los seguros del rack a la altura de tu sentadilla más baja."],
+    how:["Pon la barra a la altura del pecho en el rack. Métete abajo y apóyala arriba de la espalda, nunca en el cuello.","Sácala dando 2 pasos atrás. Pies al ancho de los hombros, puntas un poco hacia afuera.","Respirá hondo, aprieta el abdomen y baja como si te sentaras atrás.","Baja hasta que el muslo quede paralelo al piso. Las rodillas siguen la dirección de los pies.","Sube empujando el piso con todo el pie. Pon los seguros del rack a la altura de tu sentadilla más baja."],
     err:["Talones que se levantan","Rodillas hacia adentro","Espalda que se redondea abajo"],yt:"sentadilla con barra técnica principiantes"},
   smith_sentadilla:{n:"Sentadilla en Smith",g:"pierna",m:"Cuádriceps y glúteo",pat:"squat",eq:["smith"],k:"c",r:.3,lvl:1,big:1,
-    how:["Barra apoyada arriba de la espalda, no en el cuello.","Pies un poquito adelante de la barra, al ancho de los hombros.","Girá la barra para soltarla de los ganchos.","Bajá controlado hasta muslo paralelo y subí empujando con todo el pie.","Para terminar, girá la barra para engancharla otra vez."],
+    how:["Barra apoyada arriba de la espalda, no en el cuello.","Pies un poquito adelante de la barra, al ancho de los hombros.","Girá la barra para soltarla de los ganchos.","Baja controlado hasta muslo paralelo y sube empujando con todo el pie.","Para terminar, girá la barra para engancharla otra vez."],
     err:["Pies justo debajo de la barra (carga las rodillas)","Bajar muy poco"],yt:"sentadilla en multipower smith técnica"},
   hack:{n:"Sentadilla hack",g:"pierna",m:"Cuádriceps",pat:"squat",eq:["hack"],k:"c",r:.4,lvl:1,big:1,
-    how:["Espalda pegada al respaldo, hombros bajo las almohadillas.","Pies al centro de la plataforma, al ancho de los hombros.","Soltá los seguros, bajá despacio hasta 90° o un poco más.","Subí empujando con todo el pie sin trabar las rodillas."],
+    how:["Espalda pegada al respaldo, hombros bajo las almohadillas.","Pies al centro de la plataforma, al ancho de los hombros.","Suelta los seguros, baja despacio hasta 90° o un poco más.","Sube empujando con todo el pie sin trabar las rodillas."],
     err:["Despegar la espalda","Trabar las rodillas"],yt:"sentadilla hack máquina técnica"},
   goblet:{n:"Sentadilla goblet",g:"pierna",m:"Cuádriceps y glúteo",pat:"squat",eq:["mancuernas"],k:"c",r:.15,lvl:1,
-    how:["Agarrá UNA mancuerna parada, con las dos manos, pegada al pecho.","Pies un poco más abiertos que los hombros.","Bajá entre las piernas, con el pecho arriba y los codos por dentro de las rodillas.","Subí empujando con todo el pie."],
+    how:["Agarra UNA mancuerna parada, con las dos manos, pegada al pecho.","Pies un poco más abiertos que los hombros.","Baja entre las piernas, con el pecho arriba y los codos por dentro de las rodillas.","Sube empujando con todo el pie."],
     err:["Inclinarse mucho hacia adelante","Talones que se levantan"],yt:"sentadilla goblet técnica"},
   zancada:{n:"Zancadas con mancuernas",g:"pierna",m:"Cuádriceps y glúteo",pat:"lunge",eq:["mancuernas"],k:"c",r:.1,per:"mano",lvl:1,
-    how:["Una mancuerna en cada mano, brazos colgando.","Da un paso largo hacia adelante.","Bajá la rodilla de atrás casi hasta el piso. La de adelante queda sobre el pie.","Empujá con el pie de adelante para volver. Alterná piernas."],
+    how:["Una mancuerna en cada mano, brazos colgando.","Da un paso largo hacia adelante.","Baja la rodilla de atrás casi hasta el piso. La de adelante queda sobre el pie.","Empuja con el pie de adelante para volver. Alterna piernas."],
     err:["Paso muy corto (la rodilla se pasa mucho)","Torso que se va adelante"],yt:"zancadas con mancuernas técnica"},
   bulgara:{n:"Sentadilla búlgara",g:"pierna",m:"Cuádriceps y glúteo",pat:"lunge",eq:["mancuernas","banco"],k:"c",r:.08,per:"mano",lvl:2,
-    how:["De espaldas al banco, apoyá el empeine de un pie sobre él.","El otro pie va adelante, a un paso largo.","Bajá recto hasta que la rodilla de atrás casi toque el piso.","Subí con la pierna de adelante. Hacé todas las repeticiones y cambiá."],
-    err:["Pie de adelante muy cerca del banco","Perder el equilibrio: empezá sin peso"],yt:"sentadilla búlgara técnica"},
+    how:["De espaldas al banco, apoya el empeine de un pie sobre él.","El otro pie va adelante, a un paso largo.","Baja recto hasta que la rodilla de atrás casi toque el piso.","Sube con la pierna de adelante. Haz todas las repeticiones y cambia."],
+    err:["Pie de adelante muy cerca del banco","Perder el equilibrio: empieza sin peso"],yt:"sentadilla búlgara técnica"},
   extension:{n:"Extensión de pierna",g:"pierna",m:"Cuádriceps",pat:"quad_iso",eq:["extension"],k:"i",r:.3,lvl:1,
-    how:["Ajustá el respaldo para que la rodilla quede justo donde gira la máquina.","El rodillo va sobre el empeine, abajo de la espinilla.","Estirá las piernas y apretá el muslo 1 segundo arriba.","Bajá despacio, sin dejar caer el peso."],
+    how:["Ajusta el respaldo para que la rodilla quede justo donde gira la máquina.","El rodillo va sobre el empeine, abajo de la espinilla.","Estirá las piernas y aprieta el muslo 1 segundo arriba.","Baja despacio, sin dejar caer el peso."],
     err:["Patear con impulso","Levantar la cadera del asiento"],yt:"extensión de cuádriceps máquina técnica"},
   rumano:{n:"Peso muerto rumano",g:"gluteo",m:"Femoral y glúteo",pat:"hinge",eq:["barra"],k:"c",r:.35,min:45,lvl:2,big:1,
-    how:["De pie con la barra en las manos, al ancho de los hombros.","Rodillas apenas dobladas, que no se muevan.","Llevá la cadera hacia atrás y bajá la barra pegada a las piernas, con la espalda recta.","Bajá hasta media espinilla o hasta sentir que tira atrás del muslo.","Subí empujando la cadera hacia adelante."],
+    how:["De pie con la barra en las manos, al ancho de los hombros.","Rodillas apenas dobladas, que no se muevan.","Lleva la cadera hacia atrás y baja la barra pegada a las piernas, con la espalda recta.","Baja hasta media espinilla o hasta sentir que tira atrás del muslo.","Sube empujando la cadera hacia adelante."],
     err:["Espalda redonda","Doblar mucho las rodillas (se vuelve sentadilla)","Barra lejos del cuerpo"],yt:"peso muerto rumano técnica"},
   rumano_manc:{n:"Peso muerto rumano con mancuernas",g:"gluteo",m:"Femoral y glúteo",pat:"hinge",eq:["mancuernas"],k:"c",r:.15,per:"mano",lvl:1,
-    how:["Una mancuerna en cada mano, frente a los muslos.","Rodillas apenas dobladas.","Llevá la cadera atrás y bajá las mancuernas pegadas a las piernas, con la espalda recta.","Subí empujando la cadera hacia adelante y apretá el glúteo."],
+    how:["Una mancuerna en cada mano, frente a los muslos.","Rodillas apenas dobladas.","Lleva la cadera atrás y baja las mancuernas pegadas a las piernas, con la espalda recta.","Sube empujando la cadera hacia adelante y aprieta el glúteo."],
     err:["Espalda redonda","Mancuernas lejos de las piernas"],yt:"peso muerto rumano con mancuernas"},
   hip_thrust:{n:"Hip thrust",g:"gluteo",m:"Glúteo",pat:"glute",eq:["barra","banco"],k:"c",r:.4,min:45,lvl:2,big:1,
-    how:["Sentate en el piso con la espalda alta apoyada en el borde del banco.","Barra sobre la cadera (usá una almohadilla o toalla).","Pies apoyados, rodillas a 90° cuando subís.","Subí la cadera hasta que el cuerpo quede recto, apretá el glúteo 1 segundo y bajá."],
+    how:["Siéntate en el piso con la espalda alta apoyada en el borde del banco.","Barra sobre la cadera (usa una almohadilla o toalla).","Pies apoyados, rodillas a 90° cuando subes.","Sube la cadera hasta que el cuerpo quede recto, aprieta el glúteo 1 segundo y baja."],
     err:["Arquear la espalda baja en vez de usar el glúteo","Pies muy lejos"],yt:"hip thrust con barra técnica"},
   puente_manc:{n:"Puente de glúteo con mancuerna",g:"gluteo",m:"Glúteo",pat:"glute",eq:["mancuernas"],k:"c",r:.2,lvl:1,
-    how:["Acostado boca arriba, rodillas dobladas.","Una mancuerna sobre la cadera, sostenida con las manos.","Subí la cadera apretando el glúteo.","Bajá despacio."],
+    how:["Acostado boca arriba, rodillas dobladas.","Una mancuerna sobre la cadera, sostenida con las manos.","Sube la cadera apretando el glúteo.","Baja despacio."],
     err:["Empujar con la espalda baja"],yt:"puente de glúteo con mancuerna"},
   curl_femoral:{n:"Curl femoral",g:"gluteo",m:"Femoral (atrás del muslo)",pat:"ham_iso",eq:["curl_femoral"],k:"i",r:.25,lvl:1,
-    how:["Ajustá la máquina para que la rodilla quede donde gira.","El rodillo va justo arriba del talón.","Doblá las rodillas llevando el rodillo hacia el glúteo.","Volvé despacio, sin dejar caer el peso."],
+    how:["Ajusta la máquina para que la rodilla quede donde gira.","El rodillo va justo arriba del talón.","Dobla las rodillas llevando el rodillo hacia el glúteo.","Vuelve despacio, sin dejar caer el peso."],
     err:["Levantar la cadera","Usar impulso"],yt:"curl femoral máquina técnica"},
   abductor:{n:"Abductores (abrir piernas)",g:"gluteo",m:"Glúteo medio",pat:"abd",eq:["abductor"],k:"i",r:.3,lvl:1,
-    how:["Es la máquina de abrir las piernas (la de cerrarlas es otra).","Sentate con la espalda apoyada y las almohadillas por fuera de las rodillas.","Abrí las piernas lo más que puedas.","Aguantá 1 segundo y cerrá despacio, sin que las pesas choquen."],
+    how:["Es la máquina de abrir las piernas (la de cerrarlas es otra).","Siéntate con la espalda apoyada y las almohadillas por fuera de las rodillas.","Abre las piernas lo más que puedas.","Aguanta 1 segundo y cierra despacio, sin que las pesas choquen."],
     err:["Dejar que el peso se cierre de golpe"],yt:"máquina abductores técnica"},
   aductor:{n:"Aductores (cerrar piernas)",g:"pierna",m:"Parte interna del muslo",pat:"add",eq:["aductor"],k:"i",r:.3,lvl:1,
-    how:["Es la máquina de cerrar las piernas (la de abrirlas es otra).","Sentate y poné las almohadillas por dentro de las rodillas.","Ajustá la palanca para empezar con las piernas abiertas a un punto cómodo, sin forzar.","Cerrá las piernas apretando y abrí despacio."],
+    how:["Es la máquina de cerrar las piernas (la de abrirlas es otra).","Siéntate y pon las almohadillas por dentro de las rodillas.","Ajusta la palanca para empezar con las piernas abiertas a un punto cómodo, sin forzar.","Cierra las piernas apretando y abre despacio."],
     err:["Abrir demasiado al inicio"],yt:"máquina aductores técnica"},
   pantorrilla:{n:"Pantorrilla en máquina",g:"pierna",m:"Pantorrilla",pat:"calf",eq:["pantorrilla"],k:"i",r:.4,lvl:1,
-    how:["Puntas de los pies en el borde de la plataforma.","Bajá los talones lo más que puedas.","Subí en puntas lo más alto posible y aguantá 1 segundo."],
+    how:["Puntas de los pies en el borde de la plataforma.","Baja los talones lo más que puedas.","Sube en puntas lo más alto posible y aguanta 1 segundo."],
     err:["Rebotar abajo","Hacerlo muy rápido"],yt:"elevación de pantorrilla máquina"},
   pantorrilla_prensa:{n:"Pantorrilla en prensa",g:"pierna",m:"Pantorrilla",pat:"calf",eq:["prensa"],k:"i",r:.5,lvl:1,
-    how:["En la prensa, con los seguros puestos, apoyá solo las puntas en el borde de abajo.","Piernas estiradas (sin trabar).","Empujá con las puntas y volvé despacio. Nunca saques los seguros para esto."],
+    how:["En la prensa, con los seguros puestos, apoya solo las puntas en el borde de abajo.","Piernas estiradas (sin trabar).","Empuja con las puntas y vuelve despacio. Nunca saques los seguros para esto."],
     err:["Sacar los seguros","Doblar las rodillas"],yt:"pantorrilla en prensa"},
   pantorrilla_manc:{n:"Pantorrilla con mancuernas",g:"pierna",m:"Pantorrilla",pat:"calf",eq:["mancuernas"],k:"i",r:.12,per:"mano",lvl:1,
-    how:["Una mancuerna en cada mano. Si podés, puntas sobre un disco o escalón.","Subí en puntas lo más alto posible.","Bajá despacio."],err:["Rebotar"],yt:"elevación de talones con mancuernas"},
+    how:["Una mancuerna en cada mano. Si puedes, puntas sobre un disco o escalón.","Sube en puntas lo más alto posible.","Baja despacio."],err:["Rebotar"],yt:"elevación de talones con mancuernas"},
   hiperextension:{n:"Hiperextensiones",g:"gluteo",m:"Espalda baja y glúteo",pat:"hinge",eq:["hiperextension"],k:"i",r:0,lvl:1,
-    how:["La almohadilla va en la cadera, no en el abdomen.","Brazos cruzados al pecho.","Bajá con la espalda recta y subí hasta quedar en línea, sin arquear de más."],
+    how:["La almohadilla va en la cadera, no en el abdomen.","Brazos cruzados al pecho.","Baja con la espalda recta y sube hasta quedar en línea, sin arquear de más."],
     err:["Subir de más arqueando la espalda"],yt:"hiperextensiones banco técnica"},
 
   prensa_h:{n:"Prensa horizontal",g:"pierna",m:"Cuádriceps y glúteo",pat:"press_pierna",eq:["prensa_h"],k:"c",r:.5,lvl:1,
-    how:["Ajustá el asiento para que las rodillas queden dobladas a unos 90° al empezar.","Pies al centro de la plataforma, al ancho de los hombros.","Empujá hasta casi estirar las piernas, sin trabar las rodillas.","Volvé despacio sin que la espalda se despegue."],
+    how:["Ajusta el asiento para que las rodillas queden dobladas a unos 90° al empezar.","Pies al centro de la plataforma, al ancho de los hombros.","Empuja hasta casi estirar las piernas, sin trabar las rodillas.","Vuelve despacio sin que la espalda se despegue."],
     err:["Trabar las rodillas","Despegar la espalda baja"],yt:"prensa horizontal sentado técnica"},
   patada_maq:{n:"Patada de glúteo en máquina",g:"gluteo",m:"Glúteo",pat:"glute",eq:["gluteo_maq"],k:"i",r:.25,lvl:1,
-    how:["Apoyá el pecho en la almohadilla y agarrá las manijas.","Un pie en la plataforma; el otro contra la palanca, atrás.","Empujá la palanca hacia atrás y arriba con el talón, apretando el glúteo.","Volvé despacio. Hacé todas y cambiá de pierna."],
+    how:["Apoya el pecho en la almohadilla y agarra las manijas.","Un pie en la plataforma; el otro contra la palanca, atrás.","Empuja la palanca hacia atrás y arriba con el talón, apretando el glúteo.","Vuelve despacio. Haz todas y cambia de pierna."],
     err:["Arquear la espalda baja para subir más","Usar impulso"],yt:"patada de glúteo en máquina técnica"},
   patada_polea:{n:"Patada de glúteo en polea",g:"gluteo",m:"Glúteo",pat:"glute",eq:["poleas"],a:"tobillera",k:"i",r:.1,lvl:1,
-    how:["Poné la polea abajo y abrochate la tobillera en un tobillo.","Parate de frente a la máquina y agarrate de ella.","Llevá la pierna hacia atrás con la rodilla casi estirada, apretando el glúteo.","Volvé despacio. Hacé todas y cambiá de pierna."],
+    how:["Pon la polea abajo y abróchate la tobillera en un tobillo.","Párate de frente a la máquina y agárrate de ella.","Lleva la pierna hacia atrás con la rodilla casi estirada, apretando el glúteo.","Vuelve despacio. Haz todas y cambia de pierna."],
     err:["Arquear la espalda baja para subir más","Balancear la pierna con impulso"],yt:"patada de glúteo en polea con tobillera técnica"},
   hip_maq:{n:"Hip thrust en máquina",g:"gluteo",m:"Glúteo",pat:"glute",eq:["maq_hip"],k:"c",r:.4,lvl:1,
-    how:["Espalda alta apoyada en el respaldo y la almohadilla sobre la cadera.","Pies apoyados, rodillas a 90° arriba.","Subí la cadera apretando el glúteo y aguantá 1 segundo.","Bajá despacio."],
+    how:["Espalda alta apoyada en el respaldo y la almohadilla sobre la cadera.","Pies apoyados, rodillas a 90° arriba.","Sube la cadera apretando el glúteo y aguanta 1 segundo.","Baja despacio."],
     err:["Arquear la espalda baja en vez de usar el glúteo"],yt:"hip thrust máquina técnica"},
 
   // ---------- pecho ----------
   press_maquina:{n:"Press de pecho en máquina",g:"pecho",m:"Pecho y tríceps",pat:"chest",eq:["press_pecho"],k:"c",r:.35,lvl:1,
-    how:["Ajustá el asiento: las manijas a la altura del medio del pecho.","Espalda pegada, hombros hacia atrás y abajo.","Empujá hasta casi estirar los brazos.","Volvé despacio hasta sentir que se estira el pecho."],
+    how:["Ajusta el asiento: las manijas a la altura del medio del pecho.","Espalda pegada, hombros hacia atrás y abajo.","Empuja hasta casi estirar los brazos.","Vuelve despacio hasta sentir que se estira el pecho."],
     err:["Hombros que se suben hacia las orejas","Trabar los codos"],yt:"press de pecho en máquina técnica"},
   press_banca:{n:"Press de banca",g:"pecho",m:"Pecho, hombro y tríceps",pat:"chest",eq:["barra","banco"],k:"c",r:.4,min:45,lvl:2,
-    how:["Acostado, ojos justo debajo de la barra. Pies firmes en el piso.","Manos un poco más abiertas que los hombros. Juntá los omóplatos.","Bajá la barra despacio hasta la parte baja del pecho.","Empujá hacia arriba. Si es pesado, pedí que alguien te cuide."],
+    how:["Acostado, ojos justo debajo de la barra. Pies firmes en el piso.","Manos un poco más abiertas que los hombros. Junta los omóplatos.","Baja la barra despacio hasta la parte baja del pecho.","Empuja hacia arriba. Si es pesado, pide que alguien te cuide."],
     err:["Rebotar la barra en el pecho","Codos muy abiertos (90°)","Levantar la cadera"],yt:"press de banca técnica principiantes"},
   press_manc:{n:"Press de pecho con mancuernas",g:"pecho",m:"Pecho y tríceps",pat:"chest",eq:["mancuernas","banco"],k:"c",r:.15,per:"mano",lvl:1,
-    how:["Sentate con las mancuernas en los muslos y acostate llevándolas al pecho.","Empujá hacia arriba hasta casi juntarlas.","Bajá despacio hasta que los codos queden un poco abajo del banco."],
+    how:["Siéntate con las mancuernas en los muslos y acuéstate llevándolas al pecho.","Empuja hacia arriba hasta casi juntarlas.","Baja despacio hasta que los codos queden un poco abajo del banco."],
     err:["Bajar sin control","Codos muy abiertos"],yt:"press con mancuernas banco plano técnica"},
   smith_banca:{n:"Press de banca en Smith",g:"pecho",m:"Pecho y tríceps",pat:"chest",eq:["smith","banco"],k:"c",r:.35,lvl:1,
-    how:["Banco plano bajo la barra, que baje a la parte baja del pecho.","Manos un poco más abiertas que los hombros.","Girá para soltar, bajá controlado y empujá.","Girá para enganchar al terminar."],
+    how:["Banco plano bajo la barra, que baje a la parte baja del pecho.","Manos un poco más abiertas que los hombros.","Girá para soltar, baja controlado y empuja.","Girá para enganchar al terminar."],
     err:["Barra que baja al cuello"],yt:"press banca en smith técnica"},
   inclinado_manc:{n:"Press inclinado con mancuernas",g:"pecho",m:"Pecho alto y hombro",pat:"chest_inc",eq:["mancuernas","banco"],k:"c",r:.12,per:"mano",lvl:1,
-    how:["Banco inclinado a unos 30°.","Mancuernas a los lados del pecho alto.","Empujá hacia arriba y bajá despacio."],
+    how:["Banco inclinado a unos 30°.","Mancuernas a los lados del pecho alto.","Empuja hacia arriba y baja despacio."],
     err:["Banco muy parado (se vuelve hombro)"],yt:"press inclinado mancuernas técnica"},
   smith_inclinado:{n:"Press inclinado en Smith",g:"pecho",m:"Pecho alto",pat:"chest_inc",eq:["smith","banco"],k:"c",r:.3,lvl:1,
-    how:["Banco a 30° bajo la barra.","La barra baja a la parte alta del pecho.","Empujá y bajá controlado."],err:["Banco muy parado"],yt:"press inclinado smith"},
+    how:["Banco a 30° bajo la barra.","La barra baja a la parte alta del pecho.","Empuja y baja controlado."],err:["Banco muy parado"],yt:"press inclinado smith"},
   pec_deck:{n:"Mariposa (pec fly)",g:"pecho",m:"Pecho",pat:"fly",eq:["pec_deck"],k:"i",r:.25,lvl:1,
-    how:["Sentate con la espalda contra el respaldo.","Ajustá el asiento: las manijas a la altura del pecho. Los brazos de la máquina van atrás, para empezar abierto.","Con los codos apenas doblados, cerrá los brazos al frente como abrazando un árbol.","Abrí despacio hasta sentir que se estira el pecho."],
+    how:["Siéntate con la espalda contra el respaldo.","Ajusta el asiento: las manijas a la altura del pecho. Los brazos de la máquina van atrás, para empezar abierto.","Con los codos apenas doblados, cierra los brazos al frente como abrazando un árbol.","Abre despacio hasta sentir que se estira el pecho."],
     err:["Abrir de más","Usar impulso"],yt:"pec deck mariposa técnica"},
   cruce_poleas:{n:"Cruce de poleas",g:"pecho",m:"Pecho",pat:"fly",eq:["poleas"],a:"manija",k:"i",r:.08,per:"lado",lvl:2,
-    how:["Poleas arriba. Una manija en cada mano.","Da un paso adelante, un pie adelante del otro.","Con los codos apenas doblados, juntá las manos frente a la cadera.","Volvé despacio hasta sentir el estiramiento."],
+    how:["Poleas arriba. Una manija en cada mano.","Da un paso adelante, un pie adelante del otro.","Con los codos apenas doblados, junta las manos frente a la cadera.","Vuelve despacio hasta sentir el estiramiento."],
     err:["Doblar mucho los codos (se vuelve press)"],yt:"cruce de poleas pecho técnica"},
   aperturas:{n:"Aperturas con mancuernas",g:"pecho",m:"Pecho",pat:"fly",eq:["mancuernas","banco"],k:"i",r:.06,per:"mano",lvl:1,
-    how:["Acostado, mancuernas arriba, palmas enfrentadas.","Abrí los brazos con los codos apenas doblados.","Bajá hasta sentir el pecho estirado y volvé a cerrar."],
+    how:["Acostado, mancuernas arriba, palmas enfrentadas.","Abre los brazos con los codos apenas doblados.","Baja hasta sentir el pecho estirado y vuelve a cerrar."],
     err:["Bajar demasiado","Mucho peso"],yt:"aperturas con mancuernas técnica"},
   fondos:{n:"Fondos en paralelas",g:"triceps",m:"Tríceps y pecho",pat:"tri2",eq:["torre"],k:"c",r:0,lvl:2,
-    how:["Agarrá las paralelas y subite con los brazos estirados.","Bajá doblando los codos hasta unos 90°.","Empujá hacia arriba. Si no podés, hacé solo la bajada lenta."],
+    how:["Agarra las paralelas y súbete con los brazos estirados.","Baja doblando los codos hasta unos 90°.","Empuja hacia arriba. Si no puedes, haz solo la bajada lenta."],
     err:["Bajar demasiado","Hombros hacia las orejas"],yt:"fondos en paralelas técnica"},
   lagartijas:{n:"Lagartijas",g:"pecho",m:"Pecho y tríceps",pat:"chest",eq:[],k:"c",r:0,lvl:1,
-    how:["Manos un poco más abiertas que los hombros.","Cuerpo recto como una tabla.","Bajá el pecho casi al piso y empujá. Si cuesta, apoyá las rodillas."],
+    how:["Manos un poco más abiertas que los hombros.","Cuerpo recto como una tabla.","Baja el pecho casi al piso y empuja. Si cuesta, apoya las rodillas."],
     err:["Cadera caída"],yt:"lagartijas técnica correcta"},
 
   // ---------- espalda ----------
   jalon:{n:"Jalón al pecho",g:"espalda",m:"Dorsales (espalda ancha)",pat:"vpull",eq:["jalon"],a:"barra_larga",k:"c",r:.4,lvl:1,
-    how:["Ajustá la almohadilla para que trabe tus muslos.","Agarrá la barra un poco más abierta que los hombros.","Sacá el pecho y jalá la barra hacia la parte alta del pecho, llevando los codos hacia abajo.","Subí despacio hasta estirar los brazos."],
+    how:["Ajusta la almohadilla para que trabe tus muslos.","Agarra la barra un poco más abierta que los hombros.","Saca el pecho y jala la barra hacia la parte alta del pecho, llevando los codos hacia abajo.","Sube despacio hasta estirar los brazos."],
     err:["Jalar detrás de la nuca","Echarse muy atrás","Jalar solo con los brazos"],yt:"jalón al pecho técnica"},
   jalon_v:{n:"Jalón con agarre en V",g:"espalda",m:"Dorsales",pat:"vpull",eq:["jalon"],a:"barra_v",k:"c",r:.4,lvl:1,
-    how:["Cambiá la barra larga por el agarre en V.","Jalá hacia el pecho con los codos pegados al cuerpo.","Subí despacio."],err:["Echarse muy atrás"],yt:"jalón agarre cerrado triángulo"},
+    how:["Cambia la barra larga por el agarre en V.","Jala hacia el pecho con los codos pegados al cuerpo.","Sube despacio."],err:["Echarse muy atrás"],yt:"jalón agarre cerrado triángulo"},
   dominada_asist:{n:"Dominadas asistidas",g:"espalda",m:"Dorsales y bíceps",pat:"vpull",eq:["asistida"],k:"c",r:0,lvl:1,
-    how:["Elegí el contrapeso: MÁS peso = MÁS ayuda. Empezá con bastante.","Arrodillate en la plataforma y agarrá las manijas de arriba.","Subí hasta que la barbilla pase las manos, llevando los codos abajo.","Bajá despacio. Cuando salgan 12 fácil, bajá el contrapeso."],
+    how:["Elige el contrapeso: MÁS peso = MÁS ayuda. Empieza con bastante.","Arrodíllate en la plataforma y agarra las manijas de arriba.","Sube hasta que la barbilla pase las manos, llevando los codos abajo.","Baja despacio. Cuando salgan 12 fácil, baja el contrapeso."],
     err:["Balancearse","Bajar de golpe"],yt:"dominadas asistidas máquina técnica"},
   dominadas:{n:"Dominadas",g:"espalda",m:"Dorsales y bíceps",pat:"vpull",eq:["torre"],k:"c",r:0,lvl:2,
-    how:["Colgate de la barra con las manos un poco más abiertas que los hombros.","Subí hasta pasar la barbilla sobre la barra.","Bajá despacio. Si todavía no salen, hacé solo la bajada lenta (5 segundos)."],
+    how:["Cuélgate de la barra con las manos un poco más abiertas que los hombros.","Sube hasta pasar la barbilla sobre la barra.","Baja despacio. Si todavía no salen, haz solo la bajada lenta (5 segundos)."],
     err:["Balancearse"],yt:"dominadas principiantes progresión"},
   remo_sentado:{n:"Remo sentado en máquina",g:"espalda",m:"Espalda media",pat:"hrow",eq:["remo"],k:"c",r:.4,lvl:1,
-    how:["Ajustá el asiento: las manijas quedan a la altura del pecho.","Apoyá el pecho en la almohadilla y los pies en el piso.","Agarrá las manijas (de lado = espalda media; para arriba = más dorsal) y jalá llevando los codos atrás, juntando los omóplatos.","Volvé despacio estirando los brazos, sin despegar el pecho."],
+    how:["Ajusta el asiento: las manijas quedan a la altura del pecho.","Apoya el pecho en la almohadilla y los pies en el piso.","Agarra las manijas (de lado = espalda media; para arriba = más dorsal) y jala llevando los codos atrás, juntando los omóplatos.","Vuelve despacio estirando los brazos, sin despegar el pecho."],
     err:["Despegar el pecho de la almohadilla","Jalar solo con los brazos"],yt:"remo sentado máquina pecho apoyado técnica"},
   remo_polea:{n:"Remo en polea baja",g:"espalda",m:"Espalda media",pat:"hrow",eq:["poleas"],a:"barra_v",k:"c",r:.3,lvl:1,
-    how:["Poné la polea abajo con el agarre en V.","Sentate en el piso o en un banco frente a la polea, rodillas apenas dobladas.","Jalá hacia el ombligo juntando los omóplatos.","Volvé despacio sin encorvarte."],
+    how:["Pon la polea abajo con el agarre en V.","Siéntate en el piso o en un banco frente a la polea, rodillas apenas dobladas.","Jala hacia el ombligo juntando los omóplatos.","Vuelve despacio sin encorvarte."],
     err:["Balancear el torso adelante y atrás","Encorvar la espalda"],yt:"remo en polea baja técnica"},
   remo_manc:{n:"Remo con mancuerna a una mano",g:"espalda",m:"Dorsales y espalda media",pat:"hrow",eq:["mancuernas","banco"],k:"c",r:.18,per:"mano",lvl:1,
-    how:["Apoyá una rodilla y una mano en el banco. Espalda recta, paralela al piso.","La mancuerna cuelga con el brazo estirado.","Subila hacia la cadera llevando el codo atrás.","Bajá despacio. Hacé todas y cambiá de lado."],
+    how:["Apoya una rodilla y una mano en el banco. Espalda recta, paralela al piso.","La mancuerna cuelga con el brazo estirado.","Súbela hacia la cadera llevando el codo atrás.","Baja despacio. Haz todas y cambia de lado."],
     err:["Girar el torso","Jalar hacia el hombro en vez de la cadera"],yt:"remo con mancuerna a una mano técnica"},
   remo_pecho_manc:{n:"Remo con mancuernas, pecho apoyado",g:"espalda",m:"Espalda media y dorsales",pat:"hrow",eq:["mancuernas","banco"],k:"c",r:.12,per:"mano",lvl:1,
-    how:["Poné el banco inclinado (unos 30-45°) y acostate boca abajo, con el pecho apoyado en el respaldo.","Las mancuernas cuelgan con los brazos estirados, palmas mirándose.","Subilas hacia la cadera llevando los codos atrás y juntando los omóplatos.","Bajá despacio hasta estirar, sin despegar el pecho del banco."],
+    how:["Pon el banco inclinado (unos 30-45°) y acuéstate boca abajo, con el pecho apoyado en el respaldo.","Las mancuernas cuelgan con los brazos estirados, palmas mirándose.","Súbelas hacia la cadera llevando los codos atrás y juntando los omóplatos.","Baja despacio hasta estirar, sin despegar el pecho del banco."],
     err:["Despegar el pecho para subir más","Jalar hacia los hombros en vez de la cadera"],yt:"remo con mancuernas pecho apoyado banco inclinado"},
   remo_barra:{n:"Remo con barra",g:"espalda",m:"Espalda media",pat:"hrow",eq:["barra"],k:"c",r:.3,min:45,lvl:2,
-    how:["Barra en las manos, rodillas apenas dobladas.","Inclinate hacia adelante con la espalda recta (unos 45°).","Jalá la barra hacia el ombligo.","Bajá controlado."],
+    how:["Barra en las manos, rodillas apenas dobladas.","Inclínate hacia adelante con la espalda recta (unos 45°).","Jala la barra hacia el ombligo.","Baja controlado."],
     err:["Espalda redonda","Pararse cada vez más"],yt:"remo con barra técnica"},
   pullover:{n:"Pullover en polea",g:"espalda",m:"Dorsales",pat:"lat_iso",eq:["poleas"],a:"cuerda",k:"i",r:.15,lvl:1,
-    how:["Polea arriba con la cuerda (o barra recta).","Da un paso atrás e inclinate un poco, brazos estirados al frente.","Bajá las manos hasta los muslos con los brazos casi rectos.","Subí despacio."],
+    how:["Polea arriba con la cuerda (o barra recta).","Da un paso atrás e inclínate un poco, brazos estirados al frente.","Baja las manos hasta los muslos con los brazos casi rectos.","Sube despacio."],
     err:["Doblar los codos"],yt:"pullover en polea técnica"},
   face_pull:{n:"Face pull",hide:1,g:"hombro",m:"Hombro de atrás y espalda alta",pat:"rear",eq:["poleas"],a:"cuerda",k:"i",r:.2,lvl:1,
-    how:["Polea a la altura de la cara, con la cuerda.","Agarrá las puntas con las palmas hacia abajo.","Jalá hacia la cara abriendo las manos a los lados de las orejas.","Volvé despacio."],
+    how:["Polea a la altura de la cara, con la cuerda.","Agarra las puntas con las palmas hacia abajo.","Jala hacia la cara abriendo las manos a los lados de las orejas.","Vuelve despacio."],
     err:["Mucho peso y echarse atrás"],yt:"face pull técnica"},
   reverse_deck:{n:"Aperturas invertidas (máquina)",g:"hombro",m:"Hombro de atrás",pat:"rear",eq:["pec_deck"],k:"i",r:.2,lvl:1,
-    how:["Es la misma máquina del pec fly, usada al revés: sentate de frente, con el pecho contra el respaldo.","Pasá los brazos de la máquina hacia adelante y agarrá las manijas con los brazos estirados.","Abrí los brazos hacia atrás hasta que queden en cruz.","Volvé despacio al centro."],
+    how:["Es la misma máquina del pec fly, usada al revés: siéntate de frente, con el pecho contra el respaldo.","Pasa los brazos de la máquina hacia adelante y agarra las manijas con los brazos estirados.","Abre los brazos hacia atrás hasta que queden en cruz.","Vuelve despacio al centro."],
     err:["Doblar los codos","Usar impulso"],yt:"pec deck invertido deltoides posterior"},
   aperturas_polea:{n:"Aperturas invertidas en polea",g:"hombro",m:"Hombro de atrás y espalda alta",pat:"rear",eq:["poleas"],a:"manija",k:"i",r:.05,per:"lado",lvl:1,
-    how:["Poné las dos poleas a la altura del pecho, con una manija en cada una.","Cruzá los cables: la mano derecha agarra la polea izquierda y la izquierda la derecha.","Con los brazos casi estirados, abrí hacia atrás hasta que queden en cruz.","Volvé despacio al centro."],
+    how:["Pon las dos poleas a la altura del pecho, con una manija en cada una.","Cruza los cables: la mano derecha agarra la polea izquierda y la izquierda la derecha.","Con los brazos casi estirados, abre hacia atrás hasta que queden en cruz.","Vuelve despacio al centro."],
     err:["Mucho peso y jalar con la espalda","Doblar mucho los codos"],yt:"reverse fly en polea deltoides posterior"},
   pajaros:{n:"Pájaros con mancuernas",g:"hombro",m:"Hombro de atrás",pat:"rear",eq:["mancuernas"],k:"i",r:.04,per:"mano",lvl:1,
-    how:["Inclinate hacia adelante con la espalda recta.","Mancuernas colgando, codos apenas doblados.","Abrí los brazos a los lados hasta la altura de los hombros.","Bajá despacio."],
+    how:["Inclínate hacia adelante con la espalda recta.","Mancuernas colgando, codos apenas doblados.","Abre los brazos a los lados hasta la altura de los hombros.","Baja despacio."],
     err:["Mucho peso","Subir con impulso"],yt:"pájaros con mancuernas deltoides posterior"},
 
   // ---------- hombro ----------
   press_hombro_maq:{n:"Press de hombro en máquina",g:"hombro",m:"Hombros y tríceps",pat:"ohp",eq:["press_hombro"],k:"c",r:.25,lvl:1,
-    how:["Ajustá el asiento: manijas a la altura de los hombros.","Espalda pegada al respaldo.","Empujá hacia arriba sin trabar los codos.","Bajá despacio hasta la altura de las orejas."],
+    how:["Ajusta el asiento: manijas a la altura de los hombros.","Espalda pegada al respaldo.","Empuja hacia arriba sin trabar los codos.","Baja despacio hasta la altura de las orejas."],
     err:["Arquear la espalda","Trabar los codos"],yt:"press de hombro en máquina técnica"},
   press_hombro_manc:{n:"Press de hombro con mancuernas",g:"hombro",m:"Hombros y tríceps",pat:"ohp",eq:["mancuernas","banco"],k:"c",r:.1,per:"mano",lvl:1,
-    how:["Sentado en el banco con el respaldo vertical.","Mancuernas a la altura de las orejas.","Empujá hacia arriba hasta casi juntarlas.","Bajá despacio."],
+    how:["Sentado en el banco con el respaldo vertical.","Mancuernas a la altura de las orejas.","Empuja hacia arriba hasta casi juntarlas.","Baja despacio."],
     err:["Arquear la espalda baja"],yt:"press militar mancuernas sentado técnica"},
   smith_hombro:{n:"Press de hombro en Smith",g:"hombro",m:"Hombros",pat:"ohp",eq:["smith","banco"],k:"c",r:.2,lvl:1,
-    how:["Banco vertical bajo la barra, que baje frente a la cara.","Empujá hacia arriba y bajá a la altura de la barbilla."],err:["Barra detrás de la nuca"],yt:"press hombro smith"},
+    how:["Banco vertical bajo la barra, que baje frente a la cara.","Empuja hacia arriba y baja a la altura de la barbilla."],err:["Barra detrás de la nuca"],yt:"press hombro smith"},
   laterales:{n:"Elevaciones laterales",g:"hombro",m:"Hombro de los lados",pat:"lat",eq:["mancuernas"],k:"i",r:.05,per:"mano",lvl:1,
-    how:["De pie, una mancuerna liviana en cada mano.","Codos apenas doblados.","Subí los brazos a los lados hasta la altura de los hombros.","Bajá despacio. Acá se usa poco peso."],
+    how:["De pie, una mancuerna liviana en cada mano.","Codos apenas doblados.","Sube los brazos a los lados hasta la altura de los hombros.","Baja despacio. Acá se usa poco peso."],
     err:["Subir con impulso","Subir los hombros hacia las orejas"],yt:"elevaciones laterales técnica"},
   lateral_polea:{n:"Elevación lateral en polea",g:"hombro",m:"Hombro de los lados",pat:"lat",eq:["poleas"],a:"manija",k:"i",r:.04,lvl:1,
-    how:["Polea abajo, manija en la mano del lado contrario.","Parate de costado a la polea.","Subí el brazo a un lado hasta la altura del hombro.","Bajá despacio. Hacé todas y cambiá."],
+    how:["Polea abajo, manija en la mano del lado contrario.","Párate de costado a la polea.","Sube el brazo a un lado hasta la altura del hombro.","Baja despacio. Haz todas y cambia."],
     err:["Mucho peso"],yt:"elevación lateral en polea"},
 
   // ---------- bíceps ----------
   curl_manc:{n:"Curl de bíceps con mancuernas",g:"biceps",m:"Bíceps",pat:"bi",eq:["mancuernas"],k:"i",r:.08,per:"mano",lvl:1,
-    how:["De pie, mancuernas a los lados, palmas hacia adelante.","Codos pegados al cuerpo, que no se muevan.","Subí doblando los codos y apretá arriba.","Bajá despacio hasta estirar."],
+    how:["De pie, mancuernas a los lados, palmas hacia adelante.","Codos pegados al cuerpo, que no se muevan.","Sube doblando los codos y aprieta arriba.","Baja despacio hasta estirar."],
     err:["Balancear el cuerpo","Mover los codos hacia adelante"],yt:"curl de bíceps con mancuernas técnica"},
   martillo:{n:"Curl martillo",g:"biceps",m:"Bíceps y antebrazo",pat:"bi2",eq:["mancuernas"],k:"i",r:.09,per:"mano",lvl:1,
-    how:["Mancuernas a los lados con las palmas mirándose (como agarrando un martillo).","Subí doblando el codo sin girar la muñeca.","Bajá despacio."],err:["Balancearse"],yt:"curl martillo técnica"},
+    how:["Mancuernas a los lados con las palmas mirándose (como agarrando un martillo).","Sube doblando el codo sin girar la muñeca.","Baja despacio."],err:["Balancearse"],yt:"curl martillo técnica"},
   curl_polea:{n:"Curl en polea",g:"biceps",m:"Bíceps",pat:"bi",eq:["poleas"],a:"barra_recta",k:"i",r:.15,lvl:1,
-    how:["Polea abajo con la barra recta.","Palmas hacia arriba, codos pegados.","Subí la barra hacia el pecho y bajá despacio."],err:["Echarse atrás"],yt:"curl de bíceps en polea"},
+    how:["Polea abajo con la barra recta.","Palmas hacia arriba, codos pegados.","Sube la barra hacia el pecho y baja despacio."],err:["Echarse atrás"],yt:"curl de bíceps en polea"},
   curl_cuerda:{n:"Curl martillo en polea",g:"biceps",m:"Bíceps y antebrazo",pat:"bi2",eq:["poleas"],a:"cuerda",k:"i",r:.15,lvl:1,
-    how:["Polea abajo con la cuerda, palmas enfrentadas.","Codos pegados, subí hacia los hombros.","Bajá despacio."],err:["Mover los codos"],yt:"curl martillo con cuerda polea"},
+    how:["Polea abajo con la cuerda, palmas enfrentadas.","Codos pegados, sube hacia los hombros.","Baja despacio."],err:["Mover los codos"],yt:"curl martillo con cuerda polea"},
   curl_maq:{n:"Curl de bíceps en máquina",g:"biceps",m:"Bíceps",pat:"bi",eq:["curl_maq"],k:"i",r:.15,lvl:1,
-    how:["Ajustá el asiento: las axilas quedan apoyadas arriba del atril.","Agarrá las manijas con las palmas hacia arriba.","Doblá los codos y apretá arriba.","Bajá despacio hasta casi estirar."],err:["Levantar el trasero del asiento"],yt:"curl de bíceps en máquina"},
+    how:["Ajusta el asiento: las axilas quedan apoyadas arriba del atril.","Agarra las manijas con las palmas hacia arriba.","Dobla los codos y aprieta arriba.","Baja despacio hasta casi estirar."],err:["Levantar el trasero del asiento"],yt:"curl de bíceps en máquina"},
   curl_scott:{n:"Curl en banco Scott",g:"biceps",m:"Bíceps",pat:"bi",eq:["scott"],k:"i",r:.12,lvl:1,
-    how:["Ajustá el asiento: las axilas quedan justo arriba del atril.","Agarrá la barra Z (o una mancuerna) con las palmas hacia arriba y los brazos apoyados.","Subí doblando los codos sin despegar los brazos del atril.","Bajá despacio hasta casi estirar, sin trabar el codo."],
+    how:["Ajusta el asiento: las axilas quedan justo arriba del atril.","Agarra la barra Z (o una mancuerna) con las palmas hacia arriba y los brazos apoyados.","Sube doblando los codos sin despegar los brazos del atril.","Baja despacio hasta casi estirar, sin trabar el codo."],
     err:["Dejar caer la barra abajo","Levantarse del asiento para subirla"],yt:"curl predicador banco scott barra z técnica"},
   curl_barra_z:{n:"Curl con barra Z",g:"biceps",m:"Bíceps",pat:"bi",eq:["barras"],k:"i",r:.15,lvl:1,
-    how:["Agarrá una barra Z del estante por las curvas de adentro, palmas hacia arriba.","De pie, codos pegados al cuerpo.","Subí doblando los codos y apretá arriba.","Bajá despacio hasta estirar."],
+    how:["Agarra una barra Z del estante por las curvas de adentro, palmas hacia arriba.","De pie, codos pegados al cuerpo.","Sube doblando los codos y aprieta arriba.","Baja despacio hasta estirar."],
     err:["Balancear la cadera","Mover los codos hacia adelante"],yt:"curl con barra z técnica"},
   curl_barra:{n:"Curl con barra",g:"biceps",m:"Bíceps",pat:"bi",eq:["barra"],k:"i",r:.2,min:45,lvl:1,
-    how:["Barra con las palmas hacia adelante, al ancho de los hombros.","Codos pegados al cuerpo.","Subí y bajá despacio."],err:["Balancear la cadera"],yt:"curl con barra técnica"},
+    how:["Barra con las palmas hacia adelante, al ancho de los hombros.","Codos pegados al cuerpo.","Sube y baja despacio."],err:["Balancear la cadera"],yt:"curl con barra técnica"},
   curl_inclinado:{n:"Curl inclinado con mancuernas",g:"biceps",m:"Bíceps (parte larga)",pat:"bi",eq:["mancuernas","banco"],k:"i",r:.05,per:"mano",lvl:1,
-    how:["Poné el banco inclinado y sentate con la espalda apoyada.","Dejá caer los brazos hacia atrás, colgando a los lados del banco, palmas hacia adelante.","Sin mover los codos, subí las mancuernas solo con el antebrazo.","Bajá despacio hasta estirar el brazo por completo."],
+    how:["Pon el banco inclinado y siéntate con la espalda apoyada.","Deja caer los brazos hacia atrás, colgando a los lados del banco, palmas hacia adelante.","Sin mover los codos, sube las mancuernas solo con el antebrazo.","Baja despacio hasta estirar el brazo por completo."],
     err:["Adelantar los codos al subir","Bajar a medias: el brazo se estira entero"],yt:"curl inclinado con mancuernas técnica"},
   spider_z:{n:"Curl araña con barra Z",g:"biceps",m:"Bíceps",pat:"bi",eq:["barras","banco"],k:"i",r:.15,lvl:1,
-    how:["Banco inclinado: acostate boca abajo, con el pecho apoyado en el respaldo.","Agarrá la barra Z por las curvas, palmas hacia arriba, brazos colgando estirados.","Sin mover los codos, subí la barra hacia la cara solo con el antebrazo.","Bajá despacio hasta estirar."],
+    how:["Banco inclinado: acuéstate boca abajo, con el pecho apoyado en el respaldo.","Agarra la barra Z por las curvas, palmas hacia arriba, brazos colgando estirados.","Sin mover los codos, sube la barra hacia la cara solo con el antebrazo.","Baja despacio hasta estirar."],
     err:["Mover los codos hacia adelante","Despegar el pecho del banco"],yt:"spider curl barra z banco inclinado"},
 
   // ---------- tríceps ----------
   triceps_cuerda:{n:"Tríceps con cuerda",g:"triceps",m:"Tríceps",pat:"tri",eq:["poleas"],a:"cuerda",k:"i",r:.2,lvl:1,
-    how:["Polea arriba con la cuerda.","Codos pegados a los costados.","Empujá hacia abajo y abrí las puntas de la cuerda al final.","Subí despacio solo hasta 90°, sin mover los codos."],
+    how:["Polea arriba con la cuerda.","Codos pegados a los costados.","Empuja hacia abajo y abre las puntas de la cuerda al final.","Sube despacio solo hasta 90°, sin mover los codos."],
     err:["Codos que se despegan","Inclinarse encima del peso"],yt:"extensión de tríceps con cuerda polea"},
   triceps_barra:{n:"Tríceps con barra en polea",g:"triceps",m:"Tríceps",pat:"tri",eq:["poleas"],a:"barra_recta",k:"i",r:.22,lvl:1,
-    how:["Polea arriba con la barra recta (o el agarre en V).","Codos pegados, empujá hasta estirar.","Subí despacio."],err:["Mover los codos"],yt:"tríceps polea barra recta"},
+    how:["Polea arriba con la barra recta (o el agarre en V).","Codos pegados, empuja hasta estirar.","Sube despacio."],err:["Mover los codos"],yt:"tríceps polea barra recta"},
   triceps_cabeza:{n:"Tríceps sobre la cabeza en polea",g:"triceps",m:"Tríceps (parte larga)",pat:"tri2",eq:["poleas"],a:"cuerda",k:"i",r:.15,lvl:1,
-    how:["Polea abajo con la cuerda. Dale la espalda a la máquina.","Cuerda detrás de la cabeza, codos apuntando arriba.","Estirá los brazos hacia arriba y adelante.","Volvé despacio."],
+    how:["Polea abajo con la cuerda. Dale la espalda a la máquina.","Cuerda detrás de la cabeza, codos apuntando arriba.","Estirá los brazos hacia arriba y adelante.","Vuelve despacio."],
     err:["Abrir los codos"],yt:"extensión de tríceps sobre la cabeza polea"},
   triceps_manc:{n:"Tríceps sobre la cabeza con mancuerna",g:"triceps",m:"Tríceps",pat:"tri2",eq:["mancuernas"],k:"i",r:.1,lvl:1,
-    how:["Sentado, agarrá UNA mancuerna con las dos manos.","Subila sobre la cabeza.","Bajala detrás de la cabeza doblando los codos y volvé a subir."],
+    how:["Sentado, agarra UNA mancuerna con las dos manos.","Súbela sobre la cabeza.","Bájala detrás de la cabeza doblando los codos y vuelve a subir."],
     err:["Abrir los codos"],yt:"extensión tríceps mancuerna sobre la cabeza"},
   triceps_maq:{n:"Tríceps en máquina",g:"triceps",m:"Tríceps",pat:"tri",eq:["triceps_maq"],k:"i",r:.2,lvl:1,
-    how:["Ajustá el asiento según la máquina.","Codos apoyados o pegados al cuerpo.","Estirá los brazos empujando y apretá el tríceps.","Volvé despacio."],err:["Despegar los codos"],yt:"extensión de tríceps en máquina"},
+    how:["Ajusta el asiento según la máquina.","Codos apoyados o pegados al cuerpo.","Estirá los brazos empujando y aprieta el tríceps.","Vuelve despacio."],err:["Despegar los codos"],yt:"extensión de tríceps en máquina"},
   fondos_asist:{n:"Fondos asistidos",g:"triceps",m:"Tríceps y pecho",pat:"tri2",eq:["asistida"],k:"c",r:0,lvl:1,
-    how:["Elegí el contrapeso: MÁS peso = MÁS ayuda.","Arrodillate en la plataforma y agarrá las paralelas.","Bajá doblando los codos hasta unos 90°.","Empujá hacia arriba sin subir los hombros a las orejas."],err:["Bajar demasiado"],yt:"fondos asistidos máquina"},
+    how:["Elige el contrapeso: MÁS peso = MÁS ayuda.","Arrodíllate en la plataforma y agarra las paralelas.","Baja doblando los codos hasta unos 90°.","Empuja hacia arriba sin subir los hombros a las orejas."],err:["Bajar demasiado"],yt:"fondos asistidos máquina"},
   fondos_banco:{n:"Fondos en banco",g:"triceps",m:"Tríceps",pat:"tri2",eq:["banco"],k:"i",r:0,lvl:1,
-    how:["Manos en el borde del banco, detrás de vos.","Piernas adelante (dobladas es más fácil).","Bajá doblando los codos hasta 90° y subí."],err:["Bajar demasiado"],yt:"fondos en banco tríceps"},
+    how:["Manos en el borde del banco, detrás de ti.","Piernas adelante (dobladas es más fácil).","Baja doblando los codos hasta 90° y sube."],err:["Bajar demasiado"],yt:"fondos en banco tríceps"},
 
   // ---------- abdomen ----------
   crunch:{n:"Abdominales (crunch)",g:"abdomen",m:"Abdomen",pat:"abs",eq:[],k:"i",r:0,lvl:1,
-    how:["Acostado, rodillas dobladas, manos en el pecho o tocando las orejas.","Subí despegando solo los hombros, apretando el abdomen.","Bajá despacio."],err:["Jalar el cuello con las manos"],yt:"crunch abdominal técnica"},
+    how:["Acostado, rodillas dobladas, manos en el pecho o tocando las orejas.","Sube despegando solo los hombros, apretando el abdomen.","Baja despacio."],err:["Jalar el cuello con las manos"],yt:"crunch abdominal técnica"},
   crunch_polea:{n:"Crunch en polea",g:"abdomen",m:"Abdomen",pat:"abs",eq:["poleas"],a:"cuerda",k:"i",r:.25,lvl:1,
-    how:["Polea arriba con la cuerda. Arrodillate frente a la máquina.","Cuerda a los lados de la cabeza.","Encorvate llevando los codos hacia las rodillas.","Volvé despacio."],err:["Bajar con la cadera en vez de encorvarte"],yt:"crunch en polea alta técnica"},
+    how:["Polea arriba con la cuerda. Arrodíllate frente a la máquina.","Cuerda a los lados de la cabeza.","Encórvate llevando los codos hacia las rodillas.","Vuelve despacio."],err:["Bajar con la cadera en vez de encorvarte"],yt:"crunch en polea alta técnica"},
   crunch_maq:{n:"Abdominal en máquina",g:"abdomen",m:"Abdomen",pat:"abs",eq:["abs_maq"],k:"i",r:.25,lvl:1,
-    how:["Ajustá el asiento: los codos quedan sobre las almohadillas.","Agarrá las manijas de arriba, a los lados de la cabeza.","Encorvate hacia adelante y abajo apretando el abdomen, como enrollándote.","Volvé despacio sin soltar la tensión."],err:["Jalar con los brazos","Empujar con las piernas"],yt:"abdominal crunch máquina técnica"},
+    how:["Ajusta el asiento: los codos quedan sobre las almohadillas.","Agarra las manijas de arriba, a los lados de la cabeza.","Encórvate hacia adelante y abajo apretando el abdomen, como enrollándote.","Vuelve despacio sin soltar la tensión."],err:["Jalar con los brazos","Empujar con las piernas"],yt:"abdominal crunch máquina técnica"},
   plancha:{n:"Plancha",g:"abdomen",m:"Core completo",pat:"abs2",eq:[],k:"i",r:0,sec:1,lvl:1,
-    how:["Apoyá antebrazos y puntas de los pies.","Cuerpo recto de la cabeza a los talones.","Apretá abdomen y glúteo. Aguantá el tiempo."],err:["Cadera caída o muy arriba"],yt:"plancha abdominal técnica"},
+    how:["Apoya antebrazos y puntas de los pies.","Cuerpo recto de la cabeza a los talones.","Aprieta abdomen y glúteo. Aguanta el tiempo."],err:["Cadera caída o muy arriba"],yt:"plancha abdominal técnica"},
   elev_piernas:{n:"Elevación de piernas",g:"abdomen",m:"Abdomen bajo",pat:"abs2",eq:[],k:"i",r:0,lvl:1,
-    how:["Acostado boca arriba, manos debajo de la cadera.","Piernas juntas y casi estiradas.","Subilas hasta 90° y bajá despacio sin tocar el piso."],err:["Arquear la espalda baja"],yt:"elevación de piernas acostado"},
+    how:["Acostado boca arriba, manos debajo de la cadera.","Piernas juntas y casi estiradas.","Súbelas hasta 90° y baja despacio sin tocar el piso."],err:["Arquear la espalda baja"],yt:"elevación de piernas acostado"},
 
   // ---------- multifuncional (poleas): los que faltaban del tablero Matrix de Santa Clara (7-oct) ----------
   frontal_polea:{n:"Elevación frontal en polea",g:"hombro",m:"Hombro de adelante",pat:"front",eq:["poleas"],a:"manija",k:"i",r:.04,lvl:1,
-    how:["Polea abajo con una manija. Dale la espalda a la máquina, el cable pasa entre las piernas.","Brazo estirado, la manija frente al muslo.","Subí el brazo al frente hasta la altura del hombro.","Bajá despacio. Hacé todas y cambiá de brazo."],
+    how:["Polea abajo con una manija. Dale la espalda a la máquina, el cable pasa entre las piernas.","Brazo estirado, la manija frente al muslo.","Sube el brazo al frente hasta la altura del hombro.","Baja despacio. Haz todas y cambia de brazo."],
     err:["Subir con impulso del cuerpo","Pasar de la altura del hombro"],yt:"elevación frontal en polea técnica"},
   press_hombro_polea:{n:"Press de hombro en polea",g:"hombro",m:"Hombros y tríceps",pat:"ohp",eq:["poleas"],a:"manija",k:"c",r:.06,per:"lado",lvl:1,
-    how:["Las dos poleas abajo, una manija en cada mano.","De espaldas a la máquina, un pie adelante. Manijas a la altura de los hombros.","Empujá hacia arriba hasta casi estirar los brazos.","Bajá despacio hasta los hombros."],
+    how:["Las dos poleas abajo, una manija en cada mano.","De espaldas a la máquina, un pie adelante. Manijas a la altura de los hombros.","Empuja hacia arriba hasta casi estirar los brazos.","Baja despacio hasta los hombros."],
     err:["Arquear la espalda baja","Trabar los codos arriba"],yt:"press de hombro con poleas de pie"},
   remo_alto_polea:{n:"Remo alto en polea",g:"espalda",m:"Espalda alta y hombro de atrás",pat:"hrow",eq:["poleas"],a:"barra_recta",k:"c",r:.2,lvl:1,
-    how:["Polea arriba con la barra corta (o una manija en cada mano).","De frente a la máquina, da un paso atrás: los brazos quedan estirados hacia arriba y adelante.","Jalá hacia el pecho llevando los codos atrás y abajo.","Volvé despacio estirando los brazos."],
+    how:["Polea arriba con la barra corta (o una manija en cada mano).","De frente a la máquina, da un paso atrás: los brazos quedan estirados hacia arriba y adelante.","Jala hacia el pecho llevando los codos atrás y abajo.","Vuelve despacio estirando los brazos."],
     err:["Echarse atrás con todo el cuerpo","Jalar solo con los brazos"],yt:"high row polea de pie"},
   remo_deltoide_polea:{n:"Remo de pie en polea (hombro de atrás)",g:"hombro",m:"Hombro de atrás y espalda alta",pat:"rear",eq:["poleas"],a:"manija",k:"i",r:.05,per:"lado",lvl:1,
-    how:["Polea a la altura del pecho, una manija en la mano.","De costado o de frente a la máquina, brazo estirado al frente.","Jalá hacia atrás con el codo alto, a la altura del hombro, hasta que la mano quede al lado del pecho.","Volvé despacio. Hacé todas y cambiá de brazo."],
+    how:["Polea a la altura del pecho, una manija en la mano.","De costado o de frente a la máquina, brazo estirado al frente.","Jala hacia atrás con el codo alto, a la altura del hombro, hasta que la mano quede al lado del pecho.","Vuelve despacio. Haz todas y cambia de brazo."],
     err:["Bajar el codo (se vuelve remo normal)","Girar el torso"],yt:"remo deltoide posterior polea de pie"},
   remo_bajo_pie:{n:"Remo bajo de pie en polea",g:"espalda",m:"Espalda media",pat:"hrow",eq:["poleas"],a:"manija",k:"c",r:.15,per:"lado",lvl:1,
-    how:["Polea abajo, una manija en cada mano (o el agarre en V).","De frente a la máquina, rodillas dobladas y el torso un poco inclinado, espalda recta.","Jalá hacia la cadera juntando los omóplatos.","Volvé despacio sin encorvarte."],
+    how:["Polea abajo, una manija en cada mano (o el agarre en V).","De frente a la máquina, rodillas dobladas y el torso un poco inclinado, espalda recta.","Jala hacia la cadera juntando los omóplatos.","Vuelve despacio sin encorvarte."],
     err:["Encorvar la espalda","Pararse cada vez más"],yt:"remo bajo de pie en polea"},
   press_inclinado_polea:{n:"Press inclinado en polea",g:"pecho",m:"Pecho alto y hombro",pat:"chest_inc",eq:["poleas"],a:"manija",k:"c",r:.06,per:"lado",lvl:1,
-    how:["Las dos poleas abajo, una manija en cada mano.","De espaldas a la máquina, un pie adelante. Manijas a los lados del pecho.","Empujá hacia arriba y adelante, como en diagonal.","Volvé despacio a los lados del pecho."],
+    how:["Las dos poleas abajo, una manija en cada mano.","De espaldas a la máquina, un pie adelante. Manijas a los lados del pecho.","Empuja hacia arriba y adelante, como en diagonal.","Vuelve despacio a los lados del pecho."],
     err:["Arquear la espalda","Codos muy abiertos"],yt:"press inclinado en poleas de pie"},
   press_pecho_polea:{n:"Press de pecho en polea",g:"pecho",m:"Pecho y tríceps",pat:"chest",eq:["poleas"],a:"manija",k:"c",r:.07,per:"lado",lvl:1,
-    how:["Las dos poleas a la altura del pecho, una manija en cada mano.","De espaldas a la máquina, un pie adelante.","Empujá al frente hasta casi estirar los brazos.","Volvé despacio hasta sentir el pecho estirado."],
+    how:["Las dos poleas a la altura del pecho, una manija en cada mano.","De espaldas a la máquina, un pie adelante.","Empuja al frente hasta casi estirar los brazos.","Vuelve despacio hasta sentir el pecho estirado."],
     err:["Inclinarse de más hacia adelante","Trabar los codos"],yt:"press de pecho con poleas de pie"},
   press_declinado_polea:{n:"Press declinado en polea",g:"pecho",m:"Pecho bajo y tríceps",pat:"chest",eq:["poleas"],a:"manija",k:"c",r:.06,per:"lado",lvl:1,
-    how:["Las dos poleas arriba, una manija en cada mano.","De espaldas a la máquina, un pie adelante. Manijas a los lados del pecho.","Empujá hacia abajo y adelante, en diagonal.","Volvé despacio a los lados del pecho."],
+    how:["Las dos poleas arriba, una manija en cada mano.","De espaldas a la máquina, un pie adelante. Manijas a los lados del pecho.","Empuja hacia abajo y adelante, en diagonal.","Vuelve despacio a los lados del pecho."],
     err:["Encorvarse","Codos muy abiertos"],yt:"press declinado en poleas de pie"},
   flexor_cadera_polea:{n:"Elevación de rodilla en polea",g:"pierna",m:"Flexores de la cadera",pat:"hipflex",eq:["poleas"],a:"tobillera",k:"i",r:.05,lvl:1,
-    how:["Polea abajo con la tobillera en un tobillo.","Dale la espalda a la máquina y agarrate de ella si querés.","Subí la rodilla al frente hasta la altura de la cadera.","Bajá despacio. Hacé todas y cambiá de pierna."],
+    how:["Polea abajo con la tobillera en un tobillo.","Dale la espalda a la máquina y agárrate de ella si quieres.","Sube la rodilla al frente hasta la altura de la cadera.","Baja despacio. Haz todas y cambia de pierna."],
     err:["Echarse atrás para subir más","Balancear la pierna"],yt:"hip flexor polea tobillera"},
   femoral_polea:{n:"Curl femoral de pie en polea",g:"gluteo",m:"Femoral (atrás del muslo)",pat:"ham_iso",eq:["poleas"],a:"tobillera",k:"i",r:.05,lvl:1,
-    how:["Polea abajo con la tobillera en un tobillo.","De frente a la máquina, agarrate con las dos manos.","Doblá la rodilla llevando el talón hacia el glúteo, sin mover el muslo.","Bajá despacio. Hacé todas y cambiá de pierna."],
+    how:["Polea abajo con la tobillera en un tobillo.","De frente a la máquina, agárrate con las dos manos.","Dobla la rodilla llevando el talón hacia el glúteo, sin mover el muslo.","Baja despacio. Haz todas y cambia de pierna."],
     err:["Mover la cadera","Usar impulso"],yt:"curl femoral de pie polea tobillera"},
   abductor_polea:{n:"Abducción de cadera en polea",g:"gluteo",m:"Glúteo medio",pat:"abd",eq:["poleas"],a:"tobillera",k:"i",r:.04,lvl:1,
-    how:["Polea abajo con la tobillera en el tobillo de AFUERA (el más lejos de la máquina).","De costado a la máquina, agarrate con la mano de adentro.","Llevá la pierna hacia afuera, alejándola de la máquina, con la rodilla estirada.","Volvé despacio. Hacé todas y cambiá de lado."],
+    how:["Polea abajo con la tobillera en el tobillo de AFUERA (el más lejos de la máquina).","De costado a la máquina, agárrate con la mano de adentro.","Lleva la pierna hacia afuera, alejándola de la máquina, con la rodilla estirada.","Vuelve despacio. Haz todas y cambia de lado."],
     err:["Inclinar el torso para subir más","Girar la punta del pie hacia arriba"],yt:"abducción de cadera en polea tobillera"},
   aductor_polea:{n:"Aducción de cadera en polea",g:"pierna",m:"Parte interna del muslo",pat:"add",eq:["poleas"],a:"tobillera",k:"i",r:.04,lvl:1,
-    how:["Polea abajo con la tobillera en el tobillo de ADENTRO (el más cerca de la máquina).","De costado a la máquina, agarrate de ella.","Cruzá la pierna por delante de la otra, alejándola de la máquina.","Volvé despacio. Hacé todas y cambiá de lado."],
+    how:["Polea abajo con la tobillera en el tobillo de ADENTRO (el más cerca de la máquina).","De costado a la máquina, agárrate de ella.","Cruza la pierna por delante de la otra, alejándola de la máquina.","Vuelve despacio. Haz todas y cambia de lado."],
     err:["Balancear la pierna","Inclinar el torso"],yt:"aducción de cadera en polea tobillera"},
   dominadas_multi:{n:"Dominadas en la multifuncional",g:"espalda",m:"Dorsales y bíceps",pat:"vpull",eq:["poleas"],k:"c",r:0,lvl:2,
-    how:["Colgate de la barra de arriba de la multifuncional (en el tablero se llama \"Rock climb\").","Manos un poco más abiertas que los hombros.","Subí hasta pasar la barbilla sobre la barra.","Bajá despacio. Si todavía no salen, hacé solo la bajada lenta (5 segundos)."],
+    how:["Cuélgate de la barra de arriba de la multifuncional (en el tablero se llama \"Rock climb\").","Manos un poco más abiertas que los hombros.","Sube hasta pasar la barbilla sobre la barra.","Baja despacio. Si todavía no salen, haz solo la bajada lenta (5 segundos)."],
     err:["Balancearse","Bajar de golpe"],yt:"dominadas principiantes progresión"},
   giro_bajo_polea:{n:"Giro bajo en polea (leñador de abajo)",g:"abdomen",m:"Oblicuos (los costados del abdomen)",pat:"twist",eq:["poleas"],a:"manija",k:"i",r:.08,lvl:1,
-    how:["Polea abajo con una manija. Agarrala con las dos manos.","De costado a la máquina, piernas abiertas, brazos casi estirados hacia la polea.","Girá el torso llevando la manija en diagonal, de abajo hasta arriba del otro lado.","Volvé despacio. Hacé todas y cambiá de lado."],
+    how:["Polea abajo con una manija. Agárrala con las dos manos.","De costado a la máquina, piernas abiertas, brazos casi estirados hacia la polea.","Girá el torso llevando la manija en diagonal, de abajo hasta arriba del otro lado.","Vuelve despacio. Haz todas y cambia de lado."],
     err:["Doblar los brazos (se vuelve jalón)","Girar solo con los brazos: gira el torso"],yt:"leñador de abajo hacia arriba polea"},
   giro_alto_polea:{n:"Giro alto en polea (leñador de arriba)",g:"abdomen",m:"Oblicuos (los costados del abdomen)",pat:"twist",eq:["poleas"],a:"manija",k:"i",r:.08,lvl:1,
-    how:["Polea arriba con una manija. Agarrala con las dos manos.","De costado a la máquina, piernas abiertas, brazos casi estirados hacia la polea.","Girá el torso llevando la manija en diagonal, de arriba hasta abajo del otro lado, a la altura de la cadera.","Volvé despacio. Hacé todas y cambiá de lado."],
+    how:["Polea arriba con una manija. Agárrala con las dos manos.","De costado a la máquina, piernas abiertas, brazos casi estirados hacia la polea.","Girá el torso llevando la manija en diagonal, de arriba hasta abajo del otro lado, a la altura de la cadera.","Vuelve despacio. Haz todas y cambia de lado."],
     err:["Doblar los brazos","Encorvar la espalda"],yt:"leñador de arriba hacia abajo polea woodchop"},
 
   // ---------- cardio (se anotan minutos) ----------
   cardio_caminadora:{n:"Caminadora",g:"cardio",m:"Corazón y piernas",pat:"cardio",eq:["caminadora"],k:"i",r:0,lvl:1,cardio:1,
-    how:["Empezá caminando 2 o 3 minutos para calentar.","Subí la velocidad o la inclinación hasta un ritmo en el que todavía puedas hablar.","Mantenelo el tiempo que te toca.","Terminá bajando la velocidad 1 o 2 minutos."],
-    err:["Agarrarte de las barandas todo el tiempo","Ir tan rápido que no podés hablar"],yt:"caminadora inclinada principiantes"},
+    how:["Empieza caminando 2 o 3 minutos para calentar.","Sube la velocidad o la inclinación hasta un ritmo en el que todavía puedas hablar.","Mantenlo el tiempo que te toca.","Termina bajando la velocidad 1 o 2 minutos."],
+    err:["Agarrarte de las barandas todo el tiempo","Ir tan rápido que no puedes hablar"],yt:"caminadora inclinada principiantes"},
   cardio_bici:{n:"Bicicleta",g:"cardio",m:"Corazón y piernas",pat:"cardio",eq:["bici"],k:"i",r:0,lvl:1,cardio:1,
-    how:["Ajustá el asiento: con el pedal abajo, la rodilla queda apenas doblada.","Empezá suave 2 o 3 minutos.","Subí la resistencia hasta que cueste un poco pero puedas hablar.","Terminá 1 o 2 minutos suave."],
+    how:["Ajusta el asiento: con el pedal abajo, la rodilla queda apenas doblada.","Empieza suave 2 o 3 minutos.","Sube la resistencia hasta que cueste un poco pero puedas hablar.","Termina 1 o 2 minutos suave."],
     err:["Asiento muy bajo (te duelen las rodillas)","Rebotar en el asiento"],yt:"bicicleta estática como ajustar el asiento"},
   cardio_eliptica:{n:"Elíptica",g:"cardio",m:"Corazón, piernas y brazos",pat:"cardio",eq:["eliptica"],k:"i",r:0,lvl:1,cardio:1,
-    how:["Subite agarrando las manijas fijas y empezá suave.","Pasá a las manijas que se mueven y empujá y jalá con los brazos.","Subí la resistencia hasta un ritmo en el que puedas hablar.","Terminá 1 o 2 minutos suave."],
+    how:["Súbete agarrando las manijas fijas y empieza suave.","Pasa a las manijas que se mueven y empuja y jala con los brazos.","Sube la resistencia hasta un ritmo en el que puedas hablar.","Termina 1 o 2 minutos suave."],
     err:["Apoyarte solo en las puntas de los pies","Encorvarte"],yt:"como usar la elíptica correctamente"},
   cardio_escaladora:{n:"Escaladora",g:"cardio",m:"Corazón, glúteo y piernas",pat:"cardio",eq:["escaladora"],k:"i",r:0,lvl:1,cardio:1,
-    how:["Empezá a una velocidad lenta.","Pisá el escalón completo, no solo la punta.","Mantenete derecho y agarrate apenas de las barandas.","Si te ahogás, bajá la velocidad: tiene que poder sostenerse."],
+    how:["Empieza a una velocidad lenta.","Pisa el escalón completo, no solo la punta.","Mantente derecho y agárrate apenas de las barandas.","Si te ahogas, baja la velocidad: tiene que poder sostenerse."],
     err:["Colgarte de las barandas","Ir muy rápido al principio"],yt:"escaladora gimnasio técnica principiantes"}
 };
 
@@ -1195,7 +1229,7 @@ const DAY_ORDER = ["pierna","pierna_a","pierna_b","pecho_tri","espalda_bi","homb
 // Rutina semanal según días por semana.
 const SPLITS = {
   2:{days:["full","full"],why:"Con 2 días lo mejor es entrenar todo el cuerpo cada vez: así cada músculo trabaja 2 veces por semana."},
-  3:{days:["empuje","jalon","pierna"],why:"Empuje / Jalón / Pierna: cada día junta músculos que trabajan juntos, así no repetís el mismo músculo dos días seguidos."},
+  3:{days:["empuje","jalon","pierna"],why:"Empuje / Jalón / Pierna: cada día junta músculos que trabajan juntos, así no repites el mismo músculo dos días seguidos."},
   4:{days:["pecho_tri","pierna_a","espalda_bi","pierna_b"],why:"La pierna va en 2 días: uno para el frente del muslo (cuádriceps) y otro para atrás y glúteo. El tren de arriba se divide en pecho con tríceps y espalda con bíceps, porque esos brazos ya ayudan en esos ejercicios."},
   5:{days:["pecho_tri","espalda_bi","pierna_a","hombro_abs","pierna_b"],why:"Cada grupo tiene su día y la pierna va dividida en dos. Entre pierna y pierna siempre hay descanso para esas piernas."},
   6:{days:["empuje","jalon","pierna_a","empuje","jalon","pierna_b"],why:"Empuje / Jalón / Pierna dos veces: cada músculo trabaja 2 veces por semana, que es lo que más hace crecer."}
@@ -1213,13 +1247,13 @@ const EXPS = {
   medio:{n:"Ya tengo tiempo",s:"Más de 6 meses"}
 };
 const BODIES = {
-  ecto:{n:"Ectomorfo",s:"Delgado, te cuesta subir de peso",tips:["Comé más de lo que gastás: es lo que más te va a costar y lo que más importa.","Pocos ejercicios, pesados, con buen descanso entre series.","Cardio poco y suave, para no quemar lo que comés."]},
-  meso:{n:"Mesomorfo",s:"Atlético, ganás músculo fácil",tips:["Respondés bien a casi todo: lo clave es ser constante.","Subí de peso en los ejercicios cada semana que puedas."]},
-  endo:{n:"Endomorfo",s:"Más ancho, subís de peso fácil",tips:["Cuidá las porciones: un excedente chico de calorías alcanza.","Descansos más cortos y algo de cardio después de entrenar."]}
+  ecto:{n:"Ectomorfo",s:"Delgado, te cuesta subir de peso",tips:["Come más de lo que gastas: es lo que más te va a costar y lo que más importa.","Pocos ejercicios, pesados, con buen descanso entre series.","Cardio poco y suave, para no quemar lo que comes."]},
+  meso:{n:"Mesomorfo",s:"Atlético, ganas músculo fácil",tips:["Respondes bien a casi todo: lo clave es ser constante.","Sube de peso en los ejercicios cada semana que puedas."]},
+  endo:{n:"Endomorfo",s:"Más ancho, subes de peso fácil",tips:["Cuida las porciones: un excedente chico de calorías alcanza.","Descansos más cortos y algo de cardio después de entrenar."]}
 };
 const QUIZ = [
-  {q:"Rodeá tu muñeca con el pulgar y el dedo medio de la otra mano.",a:["Los dedos se pasan","Apenas se tocan","No se alcanzan a tocar"]},
-  {q:"Cuando comés de más varios días…",a:["No subo nada","Subo un poco y lo bajo fácil","Subo rápido, sobre todo en la panza"]},
+  {q:"Rodea tu muñeca con el pulgar y el dedo medio de la otra mano.",a:["Los dedos se pasan","Apenas se tocan","No se alcanzan a tocar"]},
+  {q:"Cuando comes de más varios días…",a:["No subo nada","Subo un poco y lo bajo fácil","Subo rápido, sobre todo en la panza"]},
   {q:"Tu cuerpo, sin entrenar, es…",a:["Delgado, hombros angostos","Atlético, hombros anchos","Redondeado, cintura ancha"]},
   {q:"Ganar músculo te cuesta…",a:["Mucho, casi no se nota","Poco, se nota rápido","Gano músculo pero también grasa"]}
 ];
@@ -1412,7 +1446,7 @@ async function googleLogin(){
     if(/popup-closed-by-user|cancelled-popup-request|user-cancelled/.test(c))return;
     if(/popup-blocked|operation-not-supported|web-storage-unsupported/.test(c)&&fb&&p){
       P.set("fbOn",true);
-      const stuck=setTimeout(()=>{P.set("fbOn",false);toast("No se pudo abrir Google. Probá de nuevo.")},10000);
+      const stuck=setTimeout(()=>{P.set("fbOn",false);toast("No se pudo abrir Google. Prueba de nuevo.")},10000);
       try{return await fb.A.signInWithRedirect(fb.auth,p)}catch(e2){clearTimeout(stuck);P.set("fbOn",false);return loginError(e2)}
     }
     loginError(e);
@@ -1428,14 +1462,14 @@ function accountHTML(){
     <div style="font-size:13.5px;margin-top:2px;color:${sync.err?"var(--bad)":"var(--good)"}">${sync.err?"No se pudo sincronizar ("+esc(sync.err.replace(/^.*\//,""))+")":"Respaldado en tu cuenta de Google"}</div></div></div>
     <button class="chip" data-act="g-logout" style="margin-top:12px">Cerrar sesión</button></div>`;
   return `<button class="gbtn press" data-act="g-login">${G_LOGO} Continuar con Google</button>
-   <p class="note">Guarda tu perfil y tus entrenos en tu cuenta de Google. Si cambiás de teléfono, no perdés nada.</p>`;
+   <p class="note">Guarda tu perfil y tus entrenos en tu cuenta de Google. Si cambias de teléfono, no pierdes nada.</p>`;
 }
 
 /* ---------- cálculos ---------- */
 const U=()=>S.prof.unit;
 const bwKg=()=>U()==="lb"?S.prof.w*0.4536:S.prof.w;
 const hasG=k=>S.prof.goals.includes(k);
-// Unidades: el perfil dice en qué pesás vos (U), pero cada máquina puede marcar kg o lb (exU).
+// Unidades: el perfil dice en qué pesas vos (U), pero cada máquina puede marcar kg o lb (exU).
 Object.keys(EX).forEach(k=>{EX[k].id=k});
 const toU=(w,from,to)=>!w||from===to?w:Math.round((from==="kg"?w/0.4536:w*0.4536)*10)/10;
 const exU=id=>S.exU[id]||U();
@@ -1488,44 +1522,44 @@ function suggest(id){
     const why=hasG("grasa")?"":" Para ganar músculo no hace falta más: lo justo para el corazón sin gastar la energía de crecer.";
     if(!L)return{w:0,r:t.lo,msg:`<b>${t.lo} a ${t.hi} minutos</b> a un ritmo en el que todavía puedas hablar.${why}`};
     const best=Math.max(...L.e.s.filter(s=>s.ok).map(s=>s.r));
-    return{w:0,r:Math.min(t.hi,Math.max(t.lo,best)),msg:best>=t.hi?`La vez pasada: ${best} min. <b>Así está bien</b>; si querés, subí un poco la velocidad o la inclinación.`:`La vez pasada: ${best} min. Si te sentís bien, <b>sumá 2 o 3 minutos</b>.`};
+    return{w:0,r:Math.min(t.hi,Math.max(t.lo,best)),msg:best>=t.hi?`La vez pasada: ${best} min. <b>Así está bien</b>; si quieres, sube un poco la velocidad o la inclinación.`:`La vez pasada: ${best} min. Si te sientes bien, <b>suma 2 o 3 minutos</b>.`};
   }
   if(!ex.r){
-    if(!L)return{w:0,r:t.lo,msg:ex.sec?`Aguantá lo que puedas, entre ${t.lo} y ${t.hi} segundos.`:`Hacé las que puedas con buena técnica.`};
+    if(!L)return{w:0,r:t.lo,msg:ex.sec?`Aguanta lo que puedas, entre ${t.lo} y ${t.hi} segundos.`:`Haz las que puedas con buena técnica.`};
     const best=Math.max(...L.e.s.filter(s=>s.ok).map(s=>s.r));
-    return{w:0,r:best,msg:best>=t.hi?(ex.sec?`La vez pasada aguantaste ${best} s. Probá ${best+10} s.`:`La vez pasada hiciste ${best}. Hacelas más lentas: 3 segundos para bajar.`):`La vez pasada: ${best}${ex.sec?" s":""}. Tratá de pasarte por 1.`};
+    return{w:0,r:best,msg:best>=t.hi?(ex.sec?`La vez pasada aguantaste ${best} s. Prueba ${best+10} s.`:`La vez pasada hiciste ${best}. Hazlas más lentas: 3 segundos para bajar.`):`La vez pasada: ${best}${ex.sec?" s":""}. Trata de pasarte por 1.`};
   }
   if(!L){const w=startWeight(ex);return{w,r:t.lo,first:true,msg:`Primera vez: <b>${fmtW(w)} ${unitLbl(ex)}</b> es un peso de prueba. Después de cada serie te digo si subir o bajar.`}}
   // lo de la vez pasada, pasado a la unidad que marca esta máquina (si cambió, se redondea al salto de peso)
   const u=exU(id),st=inc(ex,u),same=eU(L.e)===u;
   const ok=L.e.s.filter(s=>s.ok).map(s=>{const x=wAs(L.e,s,u);return{w:same?x:Math.max(st,Math.round(x/st)*st),r:s.r}});
   const w=Math.max(...ok.map(s=>s.w)),top=ok.filter(s=>s.w===w),minR=Math.min(...top.map(s=>s.r)),f=L.e.f;
-  if(minR>=t.hi&&f!=="limite"){const up=f==="facil"?2*st:st;return{w:w+up,r:t.lo,kind:"good",msg:`La vez pasada: ${fmtW(w)} × ${minR}. <b>Subí a ${fmtW(w+up)} ${unitLbl(ex)}</b>.`}}
-  if(minR<t.lo&&f==="limite"){const d=Math.max(st,w-st);return{w:d,r:t.lo,kind:"warn",msg:`La vez pasada te costó mucho (${fmtW(w)} × ${minR}). <b>Bajá a ${fmtW(d)}</b> y cuidá la técnica.`}}
-  return{w,r:Math.min(t.hi,minR+1),msg:`La vez pasada: ${fmtW(w)} × ${minR}. <b>Mismo peso</b>, tratá de sacar ${Math.min(t.hi,minR+1)}.`};
+  if(minR>=t.hi&&f!=="limite"){const up=f==="facil"?2*st:st;return{w:w+up,r:t.lo,kind:"good",msg:`La vez pasada: ${fmtW(w)} × ${minR}. <b>Sube a ${fmtW(w+up)} ${unitLbl(ex)}</b>.`}}
+  if(minR<t.lo&&f==="limite"){const d=Math.max(st,w-st);return{w:d,r:t.lo,kind:"warn",msg:`La vez pasada te costó mucho (${fmtW(w)} × ${minR}). <b>Baja a ${fmtW(d)}</b> y cuida la técnica.`}}
+  return{w,r:Math.min(t.hi,minR+1),msg:`La vez pasada: ${fmtW(w)} × ${minR}. <b>Mismo peso</b>, trata de sacar ${Math.min(t.hi,minR+1)}.`};
 }
 function setFeedback(ex,s,t){
   if(ex.cardio)return{kind:"good",msg:"<b>¡Listo el cardio!</b>",next:0};
   if(!ex.r){
-    if(s.r>=t.hi+5)return{kind:"good",msg:ex.sec?"Muy bien. La próxima vez probá más tiempo.":"Te salen muchas: hacelas más lentas o pasá a una versión más difícil.",next:0};
-    if(s.r<t.lo)return{kind:"warn",msg:ex.sec?"Bien. Descansá y tratá de igualarlo.":"Está difícil: hacé las que salgan bien, aunque sean menos.",next:0};
-    return{kind:"good",msg:"Bien hecho. Descansá y vamos por la siguiente.",next:0};
+    if(s.r>=t.hi+5)return{kind:"good",msg:ex.sec?"Muy bien. La próxima vez prueba más tiempo.":"Te salen muchas: hazlas más lentas o pasa a una versión más difícil.",next:0};
+    if(s.r<t.lo)return{kind:"warn",msg:ex.sec?"Bien. Descansa y trata de igualarlo.":"Está difícil: haz las que salgan bien, aunque sean menos.",next:0};
+    return{kind:"good",msg:"Bien hecho. Descansa y vamos por la siguiente.",next:0};
   }
   const st=inc(ex);
-  if(s.r>=t.hi+3)return{kind:"warn",msg:`<b>Está liviano</b> (${s.r} repeticiones). Subí a <b>${fmtW(s.w+st)}</b> en la próxima serie.`,next:s.w+st};
-  if(s.r>t.hi)return{kind:"good",msg:`Te sobró. Podés subir a <b>${fmtW(s.w+st)}</b>.`,next:s.w+st};
-  if(s.r>0&&s.r<t.lo-2)return{kind:"bad",msg:`<b>Está pesado</b> (solo ${s.r}). Bajá a <b>${fmtW(Math.max(st,s.w-st))}</b> en la próxima.`,next:Math.max(st,s.w-st)};
-  if(s.r<t.lo)return{kind:"warn",msg:`Un poco pesado. Quedate en ${fmtW(s.w)}; si la técnica se rompe, bajá ${st}.`,next:s.w};
-  return{kind:"good",msg:`<b>Perfecto, ese es tu peso.</b> Descansá y repetí.`,next:s.w};
+  if(s.r>=t.hi+3)return{kind:"warn",msg:`<b>Está liviano</b> (${s.r} repeticiones). Sube a <b>${fmtW(s.w+st)}</b> en la próxima serie.`,next:s.w+st};
+  if(s.r>t.hi)return{kind:"good",msg:`Te sobró. Puedes subir a <b>${fmtW(s.w+st)}</b>.`,next:s.w+st};
+  if(s.r>0&&s.r<t.lo-2)return{kind:"bad",msg:`<b>Está pesado</b> (solo ${s.r}). Baja a <b>${fmtW(Math.max(st,s.w-st))}</b> en la próxima.`,next:Math.max(st,s.w-st)};
+  if(s.r<t.lo)return{kind:"warn",msg:`Un poco pesado. Quédate en ${fmtW(s.w)}; si la técnica se rompe, baja ${st}.`,next:s.w};
+  return{kind:"good",msg:`<b>Perfecto, ese es tu peso.</b> Descansa y repite.`,next:s.w};
 }
 function wNote(ex){
   if(!ex.r)return"";
-  if(ex.eq.includes("barra"))return`Anotá el peso total contando la barra (la barra larga pesa ${exU(ex.id)==="lb"?"45 lb":"20 kg"}).`;
-  if(ex.eq.includes("smith")||ex.eq.includes("prensa")||ex.eq.includes("hack"))return"Anotá solo los discos que agregás, sin contar la barra ni la plataforma.";
-  if(ex.per==="mano")return"Anotá el peso de cada mancuerna.";
-  if(ex.eq.includes("mancuernas"))return"Anotá el peso de la mancuerna.";
-  if(ex.eq.includes("poleas"))return"Anotá el número que marca la torre de pesas.";
-  return"Anotá el número que marca la torre de pesas de la máquina.";
+  if(ex.eq.includes("barra"))return`Anota el peso total contando la barra (la barra larga pesa ${exU(ex.id)==="lb"?"45 lb":"20 kg"}).`;
+  if(ex.eq.includes("smith")||ex.eq.includes("prensa")||ex.eq.includes("hack"))return"Anota solo los discos que agregas, sin contar la barra ni la plataforma.";
+  if(ex.per==="mano")return"Anota el peso de cada mancuerna.";
+  if(ex.eq.includes("mancuernas"))return"Anota el peso de la mancuerna.";
+  if(ex.eq.includes("poleas"))return"Anota el número que marca la torre de pesas.";
+  return"Anota el número que marca la torre de pesas de la máquina.";
 }
 function exSecs(ex){const t=target(ex);return t.mins?(t.lo+t.hi)/2*60+60:t.sets*(45+t.rest)+90}
 function pick(slot,used){
@@ -1560,10 +1594,10 @@ const STYLES={
   ppl:{n:"Empuje, jalón y pierna",s:"Lo que empuja · lo que jala · piernas",d:n=>n===6?SPLITS[6].days.slice():Array.from({length:n},(_,k)=>["empuje","jalon","pierna"][k%3])},
   grupo:{n:"Un grupo por día",s:"Cada día uno o dos músculos",d:n=>n<=2?["torso","pierna"]:n===3?["pecho_tri","espalda_bi","pierna"]:n===6?["pecho_tri","espalda_bi","pierna_a","hombro_abs","pierna_b","torso"]:SPLITS[n].days.slice()}
 };
-const STYLE_WHY={full:"Todo el cuerpo cada vez: cada músculo trabaja varias veces por semana. Ideal si vas pocos días o recién empezás.",
+const STYLE_WHY={full:"Todo el cuerpo cada vez: cada músculo trabaja varias veces por semana. Ideal si vas pocos días o recién empiezas.",
   ul:"Un día lo de arriba (pecho, espalda, hombro, brazos) y otro día lo de abajo (piernas y glúteo). Así uno descansa mientras el otro trabaja.",
   ppl:"Empuje = pecho, hombro y tríceps (todo lo que empuja). Jalón = espalda y bíceps (todo lo que jala). Y un día de pierna. Los músculos que trabajan juntos van el mismo día.",
-  grupo:"Cada día te enfocás en uno o dos músculos. Más ejercicios para cada uno, y descansa toda la semana."};
+  grupo:"Cada día te enfocas en uno o dos músculos. Más ejercicios para cada uno, y descansa toda la semana."};
 const DAY_SHORT={pierna:"Pierna",pierna_a:"Pierna",pierna_b:"Glúteo",pecho_tri:"Pecho",espalda_bi:"Espalda",hombro_abs:"Hombro",empuje:"Empuje",jalon:"Jalón",torso:"Arriba",full:"Todo",cardio:"Cardio"};
 const splitDays=()=>{const st=STYLES[S.prof.style];return st&&st.d?st.d(S.prof.days):SPLITS[S.prof.days].days};
 const splitWhy=()=>STYLE_WHY[S.prof.style]||SPLITS[S.prof.days].why;
@@ -1587,7 +1621,7 @@ function regMix(key){
   while(lists.some(l=>l.length))lists.forEach(l=>{if(l.length)slots.push(l.shift())});
   if(gs.includes("cardio"))slots.push("cardio");
   const nm=gs.map((g,k)=>k?GROUPS[g].n.toLowerCase():GROUPS[g].n);
-  DAYS[key]={n:nm.length>1?nm.slice(0,-1).join(", ")+" y "+nm[nm.length-1]:nm[0],s:"Lo elegiste vos",g:gs[0],slots};
+  DAYS[key]={n:nm.length>1?nm.slice(0,-1).join(", ")+" y "+nm[nm.length-1]:nm[0],s:"Lo elegiste tú",g:gs[0],slots};
   DAY_GROUPS[key]=gs;DAY_SHORT[key]=GROUPS[gs[0]].n;
   return key;
 }
@@ -1821,13 +1855,13 @@ function howSheet(id){
     (ex.a?`<div class="row"><span class="th"><div class="art art-ic">${pic(ATT[ex.a].svg)}</div></span><span class="name">${esc(ATT[ex.a].n)}<small>Se engancha en la polea. ${esc(ATT[ex.a].d)}.</small></span></div>`:"");
   openSheet(`<div class="how-stage">${artHTML(id,{anim:true,eager:true})}</div>${artCap(id)}
    <h2>${esc(ex.n)}</h2><p class="sub">${gTag(ex.g)} ${esc(ex.m)}</p>
-   <div class="goal" style="margin-top:0">${t.mins?`<b>${t.lo} a ${t.hi} minutos</b> a ritmo cómodo`:`<b>${t.sets} series</b> de ${t.lo}–${t.hi}${t.sec?" segundos":" repeticiones"}`}${ex.r?` · empezá con <b>${fmtW(sg.w)} ${esc(unitLbl(ex))}</b>`:""}</div>
+   <div class="goal" style="margin-top:0">${t.mins?`<b>${t.lo} a ${t.hi} minutos</b> a ritmo cómodo`:`<b>${t.sets} series</b> de ${t.lo}–${t.hi}${t.sec?" segundos":" repeticiones"}`}${ex.r?` · empieza con <b>${fmtW(sg.w)} ${esc(unitLbl(ex))}</b>`:""}</div>
    <div class="sec-t sm">Paso a paso</div>
    <ol class="steps">${ex.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ol>
-   <div class="sec-t sm">Evitá</div>
+   <div class="sec-t sm">Evita</div>
    <ul class="avoid">${ex.err.map(e=>`<li>${ic("x",14)}<span>${esc(e)}</span></li>`).join("")}</ul>
    <div class="sec-t sm">Qué músculos trabaja</div>${bodyMap(id)}
-   ${uses?`<div class="sec-t sm">Qué usás</div><div class="group">${uses}</div>`:""}
+   ${uses?`<div class="sec-t sm">Qué usas</div><div class="group">${uses}</div>`:""}
    <a class="big ghost vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.yt)}" target="_blank" rel="noopener">${ic("video",20)} Ver un video de cómo se hace</a>
    ${hasArt(id)?`<p class="fine" style="text-align:center">Dibujo: ${esc(ART_CREDIT[ART[id].c])}</p>`:""}`);
 }
@@ -1931,8 +1965,8 @@ function renderHome(){
   ${weekStrip()}
   ${healthCard()}
   <div class="group" style="margin-top:14px">
-    <a class="row" href="#/comida"><span class="ico" style="--c:#34C759">${ic("food",19)}</span><span class="name">Comida de hoy<small>${n.kcal.toLocaleString("es")} kcal · ${n.prot} g de proteína · ${n.water} L de agua</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</a>
-    <button class="row" data-act="other-day"><span class="ico" style="--c:#007AFF">${ic("dumbbell",19)}</span><span class="name">Entrenar otra cosa<small>Elegí qué músculos querés hoy</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
+    <a class="row" href="#/comida"><span class="ico" style="--c:var(--accent)">${ic("food",19)}</span><span class="name">Comida de hoy<small>${n.kcal.toLocaleString("es")} kcal · ${n.prot} g de proteína · ${n.water} L de agua</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</a>
+    <button class="row" data-act="other-day"><span class="ico" style="--c:var(--accent)">${ic("dumbbell",19)}</span><span class="name">Entrenar otra cosa<small>Elige qué músculos quieres hoy</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
   </div>`;
 }
 const WL=["D","L","M","M","J","V","S"];
@@ -1944,11 +1978,11 @@ function weekStrip(){
    <div class="wdays">${days.map((t,k)=>{const ls=logsOn(t),c=ls.length?dayColor(ls[ls.length-1]):"";
      return `<button class="wd${t===t0?" today":""}${t>t0?" fut":""}${ls.length?" has":""}" data-act="wd" data-t="${t}" style="${c?`--c:${c}`:""}" aria-label="${esc(cap(dateLbl(t)))}${ls.length?": "+esc(ls.map(dayLbl).join(", ")):""}">
        <span class="wl">${WL[k]}</span><span class="wc">${ls.length?ic("check",16):new Date(t).getDate()}</span></button>`}).join("")}</div>
-   <p class="week-ft">${n?"Tocá un día para ver o registrar lo que entrenaste.":"Tocá un día para registrar un entreno que hiciste."}</p></section>`;
+   <p class="week-ft">${n?"Toca un día para ver o registrar lo que entrenaste.":"Toca un día para registrar un entreno que hiciste."}</p></section>`;
 }
 /* ---------- tu día: sueño, pasos y peso (a mano; ver la nota de relojes en la respuesta del 5-oct) ---------- */
 const dk=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const HM={sleep:{n:"Sueño",ic:"moon",c:"#5E5CE6",u:" h",step:.5,max:16,dec:1},steps:{n:"Pasos",ic:"steps",c:"#34C759",u:"",step:500,max:80000,dec:0},bw:{n:"Peso",ic:"scale",c:"#0A84FF",u:"",step:.1,max:700,dec:1}};
+const HM={sleep:{n:"Sueño",ic:"moon",c:"var(--accent)",u:" h",step:.5,max:16,dec:1},steps:{n:"Pasos",ic:"steps",c:"var(--accent)",u:"",step:500,max:80000,dec:0},bw:{n:"Peso",ic:"scale",c:"var(--accent)",u:"",step:.1,max:700,dec:1}};
 const fmtH=(k,v)=>v==null?"—":k==="steps"?Math.round(v).toLocaleString("es-GT"):(Math.round(v*10)/10).toString();
 // el peso que vale es el último anotado (si no, el del perfil)
 function lastBw(){const ks=Object.keys(S.daily).filter(k=>S.daily[k].bw!=null).sort();return ks.length?{v:S.daily[ks[ks.length-1]].bw,k:ks[ks.length-1]}:null}
@@ -1958,7 +1992,7 @@ function healthCard(){
     return `<button class="hd-t press" data-act="daily" style="--c:${HM[k].c}"><span class="hd-ico">${ic(HM[k].ic,17)}</span>
     <b>${fmtH(k,v)}${v!=null&&u?`<small>${u}</small>`:""}</b><span>${sub}</span></button>`};
   const any=d.sleep!=null||d.steps!=null;
-  return `<section class="card dayc"><div class="week-hd"><b>Tu día</b><span>${any?"Tocá para cambiar":"Tocá para anotar"}</span></div>
+  return `<section class="card dayc"><div class="week-hd"><b>Tu día</b><span>${any?"Toca para cambiar":"Toca para anotar"}</span></div>
     <div class="hd-tiles">${tile("sleep",d.sleep,"dormiste")}${tile("steps",d.steps,"pasos hoy")}${tile("bw",lb?lb.v:S.prof.w,lb&&lb.k===dk(Date.now())?"hoy":"tu peso")}</div></section>`;
 }
 const DL={k:null,v:{}};
@@ -1968,19 +2002,19 @@ function dailySheet(t){
   const days=[];for(let k=0;k<7;k++){const x=new Date(dayStart(Date.now()));x.setDate(x.getDate()-k);days.push({t:x.getTime(),l:k===0?"Hoy":k===1?"Ayer":cap(x.toLocaleDateString("es",{weekday:"short",day:"numeric"}).replace(".",""))})}
   const row=(k,lbl,ph)=>`<div class="dl-row"><span class="hd-ico" style="--c:${HM[k].c}">${ic(HM[k].ic,18)}</span><span class="dl-n">${lbl}</span>
     <div class="field"><button data-act="dl-" data-k="${k}" aria-label="Menos">−</button><input type="number" inputmode="decimal" id="dl_${k}" value="${DL.v[k]==null?"":DL.v[k]}" placeholder="${ph}" aria-label="${lbl}"><button data-act="dl+" data-k="${k}" aria-label="Más">+</button></div></div>`;
-  openSheet(`<h2>Tu día</h2><p class="sub">Si tu reloj o pulsera te los muestra, copialos acá. Con esto ves en Progreso cómo dormís y cuánto te movés.</p>
+  openSheet(`<h2>Tu día</h2><p class="sub">Si tu reloj o pulsera te los muestra, cópialos acá. Con esto ves en Progreso cómo duermes y cuánto te mueves.</p>
    <div class="chips" id="dlDays">${days.map(d=>`<button class="chip sm${dk(d.t)===DL.k?" on":""}" data-act="dl-day" data-v="${d.t}">${d.l}</button>`).join("")}</div>
    <div class="card dl">${row("sleep","Horas que dormiste","7.5")}${row("steps","Pasos","8000")}${row("bw",`Tu peso (${U()})`,fmtW(lb?lb.v:S.prof.w))}</div>
-   <p class="note">Llená solo lo que sepas: lo demás queda vacío.</p>
+   <p class="note">Llena solo lo que sepas: lo demás queda vacío.</p>
    <button class="big" data-act="dl-save" style="width:100%;margin-top:6px">Guardar</button>
    ${S.daily[DL.k]?`<button class="link-btn" data-act="dl-del" style="color:var(--bad)">Borrar lo de este día</button>`:""}`);
 }
 function readDaily(){["sleep","steps","bw"].forEach(k=>{const el=$("#dl_"+k);if(!el)return;const v=parseFloat(el.value);DL.v[k]=isFinite(v)&&v>=0?Math.min(v,HM[k].max):null})}
 function saveDaily(){
   readDaily();const v=DL.v;
-  if(v.sleep==null&&v.steps==null&&v.bw==null){toast("Anotá al menos un dato");return}
-  if(v.bw!=null){const kg=U()==="lb"?v.bw*.4536:v.bw;if(kg<30||kg>300){toast(`Revisá tu peso: ${fmtW(v.bw)} ${U()} parece un error`);return}}
-  if(v.sleep!=null&&v.sleep>16){toast("Revisá las horas de sueño");return}
+  if(v.sleep==null&&v.steps==null&&v.bw==null){toast("Anota al menos un dato");return}
+  if(v.bw!=null){const kg=U()==="lb"?v.bw*.4536:v.bw;if(kg<30||kg>300){toast(`Revisa tu peso: ${fmtW(v.bw)} ${U()} parece un error`);return}}
+  if(v.sleep!=null&&v.sleep>16){toast("Revisa las horas de sueño");return}
   const o={t:Date.now()};["sleep","steps","bw"].forEach(k=>{if(v[k]!=null)o[k]=k==="steps"?Math.round(v[k]):Math.round(v[k]*10)/10});
   S.daily[DL.k]=o;
   // el peso más reciente también actualiza el perfil (de ahí salen la comida y los pesos de prueba)
@@ -1989,16 +2023,16 @@ function saveDaily(){
 }
 function timeSheet(){
   const m0=todayMin(),L={30:"Lo justo",45:"Rápido",60:"Normal",75:"Con calma",90:"Completo"};
-  openSheet(`<h2>¿Cuánto tiempo tenés hoy?</h2><p class="sub">Con eso decido cuántos ejercicios hacés.</p>
+  openSheet(`<h2>¿Cuánto tiempo tienes hoy?</h2><p class="sub">Con eso decido cuántos ejercicios haces.</p>
    <div class="opts">${[30,45,60,75,90].map(m=>`<button class="opt${m===m0?" on":""}" data-act="tmin" data-v="${m}"><div><b>${m} minutos</b><span>${L[m]}</span></div><span class="rd">${m===m0?ic("check",16):""}</span></button>`).join("")}</div>`);
 }
-/* "Entrenar otra cosa": tocás los músculos que querés (los que te tocan ya vienen marcados) y abajo ves al
-   instante qué ejercicios salen. Un toque más y empezás. Las rutinas armadas quedan abajo, por si acaso. */
+/* "Entrenar otra cosa": tocas los músculos que quieres (los que te tocan ya vienen marcados) y abajo ves al
+   instante qué ejercicios salen. Un toque más y empiezas. Las rutinas armadas quedan abajo, por si acaso. */
 const GP={g:new Set()};
 function otherDaySheet(){
   const tp=todayPick(),nd=tp.rest?tp.alt:tp;GP.g=new Set((DAY_GROUPS[nd.day]||[]).filter(g=>GROUPS[g]));
   const r=groupsSince(dayStart(Date.now())-864e5),t0=dayStart(Date.now());
-  openSheet(`<h2>¿Qué querés entrenar?</h2><p class="sub">Tocá los músculos. Podés juntar los que quieras.</p>
+  openSheet(`<h2>¿Qué quieres entrenar?</h2><p class="sub">Toca los músculos. Puedes juntar los que quieras.</p>
    <div class="chips gp" id="gpChips">${GORDER.map(g=>{const w=r[g]?(r[g]>=t0?"hoy":"ayer"):"";
      return `<button class="chip gchip${GP.g.has(g)?" on":""}${w?" tired":""}" data-act="gp-g" data-v="${g}" aria-pressed="${GP.g.has(g)}" style="--c:${GROUPS[g].c}"><i class="gdot"></i>${GROUPS[g].n}${w?`<small>${w}</small>`:""}</button>`}).join("")}</div>
    ${Object.values(r).some(Boolean)?`<p class="note gp-note">Los que dicen <b>hoy</b> o <b>ayer</b> ya los entrenaste: mejor dejarlos descansar.</p>`:""}
@@ -2007,9 +2041,9 @@ function otherDaySheet(){
    <div class="group">${DAY_ORDER.map(d=>{const dl=doneLbl(d);return `<a class="row" href="#/dia/${d}"><span class="ico" style="--c:${GROUPS[DAYS[d].g].c}">${dayIc(d)}</span><span class="name">${esc(DAYS[d].n)}<small>${esc(DAYS[d].s)}</small></span>${dl?`<span class="badge good">${dl}</span>`:""}${ic("chev",18).replace("<svg",'<svg class="chev"')}</a>`}).join("")}</div>`);
 }
 function gpSumHTML(){
-  if(!GP.g.size)return `<div class="gp-sum empty-sm">Elegí al menos un músculo.</div>`;
+  if(!GP.g.size)return `<div class="gp-sum empty-sm">Elige al menos un músculo.</div>`;
   const key=mixKey([...GP.g]),ids=buildSession(key,todayMin());
-  if(!ids.length)return `<div class="gp-sum empty-sm">No hay máquinas para eso. Marcá las de tu gimnasio en Perfil.</div>`;
+  if(!ids.length)return `<div class="gp-sum empty-sm">No hay máquinas para eso. Marca las de tu gimnasio en Perfil.</div>`;
   return `<div class="gp-sum card"><div class="gp-top">${miniBody(key,"lg")}<div class="gp-txt"><b>${esc(DAYS[key].n)}</b><span>${nEj(ids.length)} · ~${sessMin(ids)} min</span></div></div>
     ${thumbRow(ids,6)}
     <div class="gp-btns"><a class="big ghost" href="#/dia/${key}">Ver y cambiar</a><button class="big" data-act="start" data-day="${key}">${ic("play",18)} Empezar</button></div></div>`;
@@ -2019,7 +2053,7 @@ function quickLogSheet(day,t){
   QL.g=new Set(day&&DAY_GROUPS[day]?DAY_GROUPS[day]:[]);QL.d=t||dayStart(Date.now());
   const days=[];for(let k=0;k<7;k++){const x=new Date(dayStart(Date.now()));x.setDate(x.getDate()-k);const tt=x.getTime();days.push({t:tt,l:k===0?"Hoy":k===1?"Ayer":cap(x.toLocaleDateString("es",{weekday:"short",day:"numeric"}).replace(".",""))})}
   if(!days.some(d=>d.t===QL.d))days.push({t:QL.d,l:cap(new Date(QL.d).toLocaleDateString("es",{weekday:"short",day:"numeric"}).replace(".",""))});
-  openSheet(`<h2>Registrar un entreno</h2><p class="sub">Marcá lo que ya entrenaste, así no te lo vuelvo a recomendar tan pronto.</p>
+  openSheet(`<h2>Registrar un entreno</h2><p class="sub">Marca lo que ya entrenaste, así no te lo vuelvo a recomendar tan pronto.</p>
    <div class="field-t">¿Qué día?</div>
    <div class="chips" id="qlDays">${days.map(d=>`<button class="chip sm${d.t===QL.d?" on":""}" data-act="ql-day" data-v="${d.t}">${d.l}</button>`).join("")}</div>
    <div class="field-t">¿Qué entrenaste?</div>
@@ -2027,7 +2061,7 @@ function quickLogSheet(day,t){
    <button class="big" data-act="ql-save" style="width:100%;margin-top:22px">Guardar</button>`);
 }
 function saveQuickLog(){
-  if(!QL.g.size){toast("Elegí al menos un grupo");return}
+  if(!QL.g.size){toast("Elige al menos un grupo");return}
   const gs=[...QL.g];
   // si coincide con un día conocido, se guarda como ese día (así sigue la rotación)
   const day=Object.keys(DAY_GROUPS).find(d=>DAY_GROUPS[d].length===gs.length&&DAY_GROUPS[d].every(g=>QL.g.has(g)))||"libre";
@@ -2077,14 +2111,14 @@ function renderPlan(){
     ${warns.length?`<div class="tip warn"><b>Ojo:</b> ${warns.map(esc).join(" ")} Mejor dejar un día en medio para que ese músculo descanse.</div>`:""}`;
   }else{
     const nd=nextDay(),st=S.prof.style;
-    body=`<button class="card style-card press" data-act="style-sheet"><span class="sc-hd"><b>${esc(st==="auto"?"Cómo dividís la semana":STYLES[st].n)}</b><span class="sc-chg">Cambiar ${ic("chev",15)}</span></span>
+    body=`<button class="card style-card press" data-act="style-sheet"><span class="sc-hd"><b>${esc(st==="auto"?"Cómo divides la semana":STYLES[st].n)}</b><span class="sc-chg">Cambiar ${ic("chev",15)}</span></span>
       ${styleStrip(splitDays())}<span class="sc-why">${esc(splitWhy())}</span></button>`+
       splitDays().map((d,i)=>dayCard(d,{lbl:"Día "+(i+1),next:i===nd.si})).join("");
   }
   const inSplit=fijo?[]:splitDays();
-  view.innerHTML=`<header class="lt"><h1>Rutina</h1><p class="lt-sub">${fijo?`Vos elegís qué hacés cada día · ${planDays()} días`:`${S.prof.days} días por semana`} · ${S.prof.min} min cada vez</p></header>
+  view.innerHTML=`<header class="lt"><h1>Rutina</h1><p class="lt-sub">${fijo?`Tú eliges qué haces cada día · ${planDays()} días`:`${S.prof.days} días por semana`} · ${S.prof.min} min cada vez</p></header>
   ${body}
-  <div class="sec-t">${fijo?"Todos los entrenamientos":"Otros entrenamientos"}<small>Por si un día querés otra cosa.</small></div>
+  <div class="sec-t">${fijo?"Todos los entrenamientos":"Otros entrenamientos"}<small>Por si un día quieres otra cosa.</small></div>
   <div class="group">${DAY_ORDER.filter(d=>!inSplit.includes(d)).map(rowDay).join("")}</div>
   <button class="link-btn" data-act="why-groups">¿Por qué se entrena por grupos?</button>`;
 }
@@ -2093,7 +2127,7 @@ function goalOpts(){const g=S.prof.goals;
 }
 function styleSheetHTML(){
   const n=S.prof.days;
-  return `<h2>Cómo dividís la semana</h2><p class="sub">Cada muñequito es un día: lo pintado es lo que trabajás.</p>
+  return `<h2>Cómo divides la semana</h2><p class="sub">Cada muñequito es un día: lo pintado es lo que trabajas.</p>
    <div class="opts">${Object.keys(STYLES).map(k=>{const st=STYLES[k],days=st.d?st.d(n):SPLITS[n].days,on=S.prof.style===k;
      return `<button class="opt style-opt${on?" on":""}" data-act="style" data-v="${k}"><div class="so-txt"><b>${esc(st.n)}</b><span>${esc(st.s)}</span>${styleStrip(days)}</div><span class="rd">${on?ic("check",16):""}</span></button>`}).join("")}</div>
    <p class="note">Con ${n} días por semana. Los días se cambian en Rutina → Ajustar.</p>
@@ -2104,12 +2138,12 @@ function planSheetHTML(){
   return `<h2>Ajustar rutina</h2><p class="sub">Los cambios se ven al instante atrás.</p>
    <div class="field-t">¿Quién arma tu semana?</div>
    <div class="seg">${[["auto","La app"],["fijo","Yo elijo los días"]].map(([v,l])=>`<button aria-selected="${pl.mode===v}" data-act="plan-mode" data-v="${v}">${l}</button>`).join("")}</div>
-   <p class="note">${fijo?"Elegís qué entrenás cada día de la semana. Los días sin elegir, la app te recomienda.":"Cada vez que entrenás, la app pasa al siguiente día de la rutina y salta lo que ya hiciste."}</p>
+   <p class="note">${fijo?"Eliges qué entrenas cada día de la semana. Los días sin elegir, la app te recomienda.":"Cada vez que entrenas, la app pasa al siguiente día de la rutina y salta lo que ya hiciste."}</p>
    ${fijo?"":`<div class="field-t">Días por semana</div><div class="seg">${[2,3,4,5,6].map(d=>`<button aria-selected="${d===S.prof.days}" data-act="days" data-v="${d}">${d}</button>`).join("")}</div>
    <p class="note">${esc(splitWhy())}</p>`}
    <div class="field-t">Tiempo cada vez</div>
    <div class="seg">${[30,45,60,75,90].map(m=>`<button aria-selected="${m===S.prof.min}" data-act="pmin" data-v="${m}">${m}</button>`).join("")}</div>
-   <p class="note">Minutos por entrenamiento. Hoy lo podés cambiar desde la tarjeta de inicio.</p>
+   <p class="note">Minutos por entrenamiento. Hoy lo puedes cambiar desde la tarjeta de inicio.</p>
    <button class="big" data-act="sheet-close" style="width:100%;margin-top:18px">Listo</button>`;
 }
 function planChanged(){save();renderPlan();if($("#sheet").classList.contains("show"))$("#sheetIn").innerHTML=planSheetHTML()}
@@ -2124,17 +2158,17 @@ function renderPreview(day){
   setBar({title:esc(D.n),back:()=>{PE=null;if(history.length>1)history.back();else location.hash="#/"},backTxt:"Atrás",
     actions:editing?"":`<button class="txt-btn" data-act="pv-edit">Editar</button>`});
   view.innerHTML=`<header class="lt"><div class="eyebrow">${esc(D.s)}</div><h1>${esc(D.n)}</h1></header>
-  ${editing?`<p class="note" style="margin:6px 4px 12px">Quitá, cambiá o agregá ejercicios. Se guarda como tu versión de ${esc(D.n.toLowerCase())}.</p>`:
+  ${editing?`<p class="note" style="margin:6px 4px 12px">Quita, cambia o agrega ejercicios. Se guarda como tu versión de ${esc(D.n.toLowerCase())}.</p>`:
    `<div class="meta-row">${own?"":`<button class="hm2 press" data-act="time-sheet">${ic("clock",15)} ~${sessMin(ids)} min ${ic("chevd",14)}</button>`}<span class="hm2 flat">${nEj(ids.length)}</span>${own?`<span class="hm2 good">${ic("check",14)} Tu versión</span>`:""}</div>`}
-  ${clash.length&&!editing?`<div class="tip warn"><b>Ojo:</b> ${esc(cap(clashText(clash)))}. El músculo crece mientras descansa: mejor dejalo 48 horas.${alt!==day?` Hoy te conviene <a href="#/dia/${alt}"><b>${esc(DAYS[alt].n.toLowerCase())}</b></a>.`:""}</div>`:""}
+  ${clash.length&&!editing?`<div class="tip warn"><b>Ojo:</b> ${esc(cap(clashText(clash)))}. El músculo crece mientras descansa: mejor déjalo 48 horas.${alt!==day?` Hoy te conviene <a href="#/dia/${alt}"><b>${esc(DAYS[alt].n.toLowerCase())}</b></a>.`:""}</div>`:""}
   ${ids.length?`<div class="group" style="margin-top:12px">${ids.map((id,i)=>{const ex=EX[id],t=target(ex),sg=suggest(id);
     const info=`${thumb(id,"lg")}<span class="name">${esc(ex.n)}<small>${t.mins?`${t.lo}–${t.hi} min`:`${t.sets} series de ${t.lo}–${t.hi}${t.sec?" s":""}`}${ex.r?` · ${fmtW(sg.w)} ${esc(unitLbl(ex))}`:""}</small></span>`;
     return editing?`<div class="row ex-row">${info}<button class="icon-btn" data-act="pv-swap" data-i="${i}" aria-label="Cambiar">${ic("swap",19)}</button><button class="icon-btn" data-act="pv-rm" data-i="${i}" aria-label="Quitar" style="color:var(--bad)">${ic("x",19)}</button></div>`
       :`<button class="row ex-row" data-act="howsheet" data-id="${id}">${info}${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>`}).join("")}</div>
   ${editing?`<button class="big ghost" data-act="pv-add" style="width:100%;margin-top:12px">${ic("plus",20)} Agregar ejercicio</button>
     ${own?`<button class="link-btn" data-act="pv-reset">Volver a la rutina que arma la app</button>`:""}`:
-    `<p class="note">Tocá un ejercicio para ver el muñeco haciendo el movimiento y los pasos.</p>`}`:
-  `<div class="empty"><div class="thumb">${ic("dumbbell",36)}</div><b>${editing?"Sin ejercicios":"No hay máquinas para esto"}</b>${editing?"Agregá al menos uno.":"Marcá las máquinas de tu gimnasio en Perfil."}</div>
+    `<p class="note">Toca un ejercicio para ver el muñeco haciendo el movimiento y los pasos.</p>`}`:
+  `<div class="empty"><div class="thumb">${ic("dumbbell",36)}</div><b>${editing?"Sin ejercicios":"No hay máquinas para esto"}</b>${editing?"Agrega al menos uno.":"Marca las máquinas de tu gimnasio en Perfil."}</div>
    ${editing?`<button class="big ghost" data-act="pv-add" style="width:100%;margin-top:12px">${ic("plus",20)} Agregar ejercicio</button>`:""}`}`;
   setDock(editing?`<button class="big ghost" data-act="pv-cancel" style="flex:0 0 36%">Cancelar</button><button class="big" data-act="pv-save"${ids.length?"":" disabled"}>Guardar</button>`
     :ids.length?`<button class="big" data-act="start" data-day="${day}">${ic("play",18)} Empezar</button>`:"");
@@ -2144,7 +2178,7 @@ function pvSwapSheet(i){
   const cur0=PE.ids[i],ex=EX[cur0],used=new Set(PE.ids);
   const same=Object.keys(EX).filter(id=>!used.has(id)&&offer(id)&&EX[id].pat===ex.pat);
   const grp=Object.keys(EX).filter(id=>!used.has(id)&&offer(id)&&EX[id].g===ex.g&&EX[id].pat!==ex.pat);
-  openSheet(`<h2>Cambiar ${esc(ex.n.toLowerCase())}</h2><p class="sub">Elegí otro que te guste más.</p>
+  openSheet(`<h2>Cambiar ${esc(ex.n.toLowerCase())}</h2><p class="sub">Elige otro que te guste más.</p>
    ${same.length?`<div class="sec-t sm">Trabajan lo mismo</div><div class="group">${same.map(id=>pickRow("pv-swap-to",i,id)).join("")}</div>`:""}
    ${grp.length?`<div class="sec-t sm">Otros de ${esc(GROUPS[ex.g].n.toLowerCase())}</div><div class="group">${grp.map(id=>pickRow("pv-swap-to",i,id)).join("")}</div>`:""}
    ${!same.length&&!grp.length?`<div class="empty"><b>No hay otra opción</b>Con las máquinas que marcaste, este es el único.</div>`:""}`);
@@ -2157,7 +2191,7 @@ function addList(day,used,act){
   return order.map(g=>{
     const ids=Object.keys(EX).filter(id=>EX[id].g===g&&offer(id)&&!used.has(id));if(!ids.length)return"";
     return `<div class="sec-t sm">${esc(GROUPS[g].n)}${g==="cardio"&&first.length?`<small>${cHint}</small>`:""}</div><div class="group">${ids.map(id=>pickRow(act,null,id,"plus")).join("")}</div>`}).join("")||
-    `<div class="empty"><b>No hay más para agregar</b>Marcá más máquinas en Perfil → Máquinas.</div>`;
+    `<div class="empty"><b>No hay más para agregar</b>Marca más máquinas en Perfil → Máquinas.</div>`;
 }
 function pvAddSheet(){
   openSheet(`<h2>Agregar ejercicio</h2><p class="sub">Primero los de este día; abajo, todos los demás.</p>`+addList(PE.day,new Set(PE.ids),"pv-add-to"));
@@ -2184,7 +2218,7 @@ function renderSession(){
   setBar({back:()=>location.hash="#/",backTxt:"Hoy",always:true,title:`<b>${esc(DAYS[A.day].n)}</b><small id="clock">0:00</small>`,
     actions:`<button class="txt-btn" data-act="finish">Terminar</button>`});
   if(!A.ex.length){
-    view.innerHTML=`<div class="empty" style="padding-top:60px"><div class="thumb">${ic("dumbbell",36)}</div><b>No quedan ejercicios</b>Agregá uno o terminá el entrenamiento.</div>
+    view.innerHTML=`<div class="empty" style="padding-top:60px"><div class="thumb">${ic("dumbbell",36)}</div><b>No quedan ejercicios</b>Agrega uno o termina el entrenamiento.</div>
       <button class="big ghost" data-act="add-ex" style="width:100%">${ic("plus",20)} Agregar ejercicio</button>`;
     setDock(`<button class="big" data-act="finish">${ic("flag",20)} Terminar</button>`);return;
   }
@@ -2203,7 +2237,7 @@ function warmHTML(){
   const where=k?`en la <b>${esc(EQ[k].n.toLowerCase())}</b>`:"caminando o con saltos suaves";
   const fin=hasG("grasa")&&k?` Al terminar, 10 a 15 minutos más ${where}.`:"";
   const icon=k&&CARDIO_IC[k]?`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CARDIO_IC[k]}</svg>`:ic("bolt",22);
-  return `<span class="ico" style="--c:#FF9500">${icon}</span><p><b>Primero calentá:</b> 5 minutos suaves ${where} y una serie liviana de este ejercicio.${fin}</p>`;
+  return `<span class="ico" style="--c:var(--accent)">${icon}</span><p><b>Primero calienta:</b> 5 minutos suaves ${where} y una serie liviana de este ejercicio.${fin}</p>`;
 }
 function sxBody(i){
   const A=S.active,e=A.ex[i],ex=EX[e.id],warm=i===0&&!ex.cardio&&!A.warmed&&!A.ex.some(x=>x.s.some(s=>s.ok));
@@ -2230,7 +2264,7 @@ function sxRest(i){
        <button class="check" data-act="chk" data-i="${i}" data-j="${j}" aria-label="Serie ${j+1} hecha">${ic("check",22)}</button></div>`).join("")}
    </div>
    ${restHTML()}
-   <p class="fine">${t.mins?"Anotá cuántos minutos hiciste y tocá ✓ al terminar.":(bw?(t.sec?"Anotá cuántos segundos aguantaste.":"Con tu propio peso: anotá cuántas te salieron."):esc(wNote(ex))+(ex.r?` En ${esc(unitLbl(ex,eU(e)))}: si la máquina marca la otra unidad, tocá ${eU(e)==="kg"?"lb":"kg"} arriba.`:""))+" Tocá ✓ al terminar cada serie: arranca el descanso."}</p>
+   <p class="fine">${t.mins?"Anota cuántos minutos hiciste y toca ✓ al terminar.":(bw?(t.sec?"Anota cuántos segundos aguantaste.":"Con tu propio peso: anota cuántas te salieron."):esc(wNote(ex))+(ex.r?` En ${esc(unitLbl(ex,eU(e)))}: si la máquina marca la otra unidad, toca ${eU(e)==="kg"?"lb":"kg"} arriba.`:""))+" Toca ✓ al terminar cada serie: arranca el descanso."}</p>
    <div class="sx-actions">${t.mins?"":`<button class="chip" data-act="addset" data-i="${i}">${ic("plus",16)} Otra serie</button>`}<button class="chip" data-act="sx-more" data-i="${i}">${ic("more",16)} Más opciones</button></div>
    ${done?`<div class="feel"><p>¿Cómo se sintió?</p><div class="seg">${[["facil","Fácil"],["justo","Justo"],["limite","Al límite"]].map(([v,l])=>`<button aria-selected="${e.f===v}" data-act="feel" data-i="${i}" data-v="${v}">${l}</button>`).join("")}</div></div>`:""}
   </div>`;
@@ -2260,7 +2294,7 @@ function variantsHTML(i){
   const all=[id,...v],lbl=all.map(k=>eqShort(EX[k])),dup=l=>lbl.filter(x=>x===l).length>1;
   // si dos se hacen con lo mismo, el nombre corto no alcanza: va el del ejercicio
   const name=(k,n)=>dup(lbl[n])?EX[k].n.replace(/ (con|en) (mancuernas?|polea|máquina|barra)$/i,""):lbl[n];
-  return `<div class="vars"><span class="vars-t">¿No está? Hacelo con</span><div class="vars-row">${all.map((k,n)=>
+  return `<div class="vars"><span class="vars-t">¿No está? Hazlo con</span><div class="vars-row">${all.map((k,n)=>
     `<button class="vchip${k===id?" on":""}" ${k===id?'aria-current="true" disabled':`data-act="var-to" data-i="${i}" data-id="${k}"`}>${esc(name(k,n))}</button>`).join("")}</div></div>`;
 }
 function stepper(i,j,k,v,lbl){return `<div class="field"><button data-act="${k}-" data-i="${i}" data-j="${j}" aria-label="Menos">−</button><input type="number" inputmode="${k==="w"?"decimal":"numeric"}" id="${k}${i}_${j}" data-i="${i}" data-j="${j}" data-k="${k}" value="${v}" aria-label="${lbl}, serie ${j+1}"><button data-act="${k}+" data-i="${i}" data-j="${j}" aria-label="Más">+</button></div>`}
@@ -2280,7 +2314,7 @@ function goEx(k){
 }
 function tick(){
   const c=document.getElementById("clock");if(!c||!S.active){clearInterval(clockT);return}
-  if(resting())return; // mientras descansás, el reloj muestra la cuenta regresiva (restTick)
+  if(resting())return; // mientras descansas, el reloj muestra la cuenta regresiva (restTick)
   const s=Math.floor((Date.now()-S.active.start)/1000);c.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 }
 function updProg(){
@@ -2299,7 +2333,7 @@ function onCheck(i,j){
   if(s.ok){
     const fb=setFeedback(ex,s,t);e.fb=fb;
     if(ex.r)for(let k=j+1;k<e.s.length;k++)if(!e.s[k].ok)e.s[k].w=fb.next;
-    if(!exDone(e))startRest(t.rest,e.s.findIndex(x=>!x.ok)+1,e.s.length);else{stopRest();e.fb={kind:"good",msg:"<b>¡Ejercicio terminado!</b> Contame cómo se sintió para ajustar la próxima vez."}}
+    if(!exDone(e))startRest(t.rest,e.s.findIndex(x=>!x.ok)+1,e.s.length);else{stopRest();e.fb={kind:"good",msg:"<b>¡Ejercicio terminado!</b> Cuéntame cómo se sintió para ajustar la próxima vez."}}
     buzz(20);
   }else e.fb=null;
   S.active.warmed=true;
@@ -2309,7 +2343,7 @@ function onCheck(i,j){
 function finishSession(){
   const A=S.active;
   const ex=A.ex.filter(e=>e.s.some(s=>s.ok)).map(e=>({id:e.id,u:eU(e),s:e.s.filter(s=>s.ok).map(s=>({w:s.w,r:s.r,ok:true})),f:e.f||"justo"}));
-  if(!ex.length){openSheet(`<h2>Todavía no marcaste ninguna serie</h2><p class="sub">Tocá el ✓ en cada serie que hagas. Si querés salir sin guardar, descartá el entrenamiento.</p>
+  if(!ex.length){openSheet(`<h2>Todavía no marcaste ninguna serie</h2><p class="sub">Toca el ✓ en cada serie que hagas. Si quieres salir sin guardar, descarta el entrenamiento.</p>
     <div style="display:flex;flex-direction:column;gap:10px"><button class="big" data-act="sheet-close">Seguir entrenando</button><button class="big ghost" data-act="discard" style="color:var(--bad)">Descartar entrenamiento</button></div>`);return}
   const prs=ex.filter(e=>!EX[e.id].cardio).map(e=>{const b=bestOf(e.id),v=EX[e.id].r?Math.max(...e.s.map(s=>wAs(e,s,exU(e.id)))):Math.max(...e.s.map(s=>s.r));return b!=null&&v>b?{id:e.id,v,b}:null}).filter(Boolean);
   const log={id:A.id,d:new Date(A.start).toISOString(),day:A.day,si:A.si,dur:Math.max(1,Math.round((Date.now()-A.start)/60000)),ex,u:Date.now()};
@@ -2324,25 +2358,25 @@ function finishSession(){
     <div class="stats" style="margin-top:6px"><div class="stat"><b>${ex.length}</b><span>${ex.length===1?"ejercicio":"ejercicios"}</span></div><div class="stat"><b>${sets}</b><span>${sets===1?"serie":"series"}</span></div>${vol||!cmin?`<div class="stat"><b>${Math.round(vol).toLocaleString("es-GT")}</b><span>${U()} movidas</span></div>`:`<div class="stat"><b>${cmin}</b><span>min de cardio</span></div>`}</div>
     ${prs.map(p=>`<div class="tip good">${ic("flag",16).replace("<svg","<svg style='display:inline;vertical-align:-3px'")} <b>Récord nuevo</b> en ${esc(EX[p.id].n)}: ${EX[p.id].r?fmtW(p.v)+" "+exU(p.id):p.v+uR(EX[p.id])} (antes ${EX[p.id].r?fmtW(p.b):p.b}).</div>`).join("")}
     ${notes.map(n=>`<div class="tip good">${ic("bolt",16).replace("<svg","<svg style='display:inline;vertical-align:-3px'")} ${n}</div>`).join("")}
-    <p class="note">${vol?"La próxima vez que hagas estos ejercicios te digo cuánto cargar según cómo te fue hoy. Comé algo con proteína en las próximas horas.":"Tomá agua. Si hoy también hacés pesas, el cardio va al final."}</p>
+    <p class="note">${vol?"La próxima vez que hagas estos ejercicios te digo cuánto cargar según cómo te fue hoy. Come algo con proteína en las próximas horas.":"Toma agua. Si hoy también haces pesas, el cardio va al final."}</p>
     <button class="big" data-act="sheet-close" style="width:100%;margin-top:14px">Listo</button>`)},560);
 }
 
 /* descanso: NO flota encima de nada (31-oct: la tarjeta flotante tapaba las series y los botones).
    Vive en dos lugares que ya tenían su espacio: una fila dentro de la pantalla, debajo de las series (no corre lo
    que estás tocando: aparece abajo), y la barra de arriba, que cambia el reloj por la cuenta regresiva y se va
-   vaciando como una mecha. Si bajás o cambiás de ejercicio, la barra te lo sigue mostrando. */
+   vaciando como una mecha. Si bajas o cambias de ejercicio, la barra te lo sigue mostrando. */
 let restT=0,restEnd=0,restTot=0,restNext="",actx=null;
 const RING=2*Math.PI*17;
 const resting=()=>!!restT;
 function restHTML(){
   if(!resting())return"";
   return `<div class="rest-in" id="restIn" role="timer" aria-live="off"><span class="rest-ring"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bgc" cx="20" cy="20" r="17"/><circle class="fg" id="restArc" cx="20" cy="20" r="17" stroke-dasharray="${RING.toFixed(1)}" stroke-dashoffset="0"/></svg><b id="restNum">0:00</b></span>
-    <span class="rest-t"><b>Descansá</b><small>${esc(restNext)}</small></span>
+    <span class="rest-t"><b>Descansa</b><small>${esc(restNext)}</small></span>
     <button class="chip sm" type="button" data-act="rest-add">+15 s</button><button class="chip sm acc" type="button" data-act="rest-skip">Listo</button></div>`;
 }
 function startRest(sec,next,total){
-  restTot=sec;restEnd=Date.now()+sec*1000;restNext=next?`Después: serie ${next} de ${total}`:"Respirá y tomá agua";
+  restTot=sec;restEnd=Date.now()+sec*1000;restNext=next?`Después: serie ${next} de ${total}`:"Respirá y toma agua";
   bar.classList.add("resting");
   clearInterval(restT);restT=setInterval(restTick,250);restTick();
 }
@@ -2369,10 +2403,10 @@ function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAud
 function moreSheet(i){
   const e=S.active.ex[i],ex=EX[e.id];
   openSheet(`<h2>${esc(ex.n)}</h2><p class="sub">Ejercicio ${i+1} de ${S.active.ex.length}</p><div class="group">
-   <button class="row" data-act="swap" data-i="${i}"><span class="ico" style="--c:#007AFF">${ic("swap",18)}</span><span class="name">Cambiar por otro<small>Si la máquina está ocupada o no te gusta</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
-   <button class="row" data-act="note" data-id="${e.id}"><span class="ico" style="--c:#FF9500">${ic("edit",18)}</span><span class="name">Escribir una nota<small>Altura del asiento, agarre, molestias…</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
-   <button class="row" data-act="exdet" data-id="${e.id}"><span class="ico" style="--c:#34C759">${ic("chart",18)}</span><span class="name">Tu historial<small>Tu récord y cómo vas subiendo</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
-   <button class="row" data-act="rm" data-i="${i}"><span class="ico" style="--c:#FF3B30">${ic("trash",18)}</span><span class="name" style="color:var(--bad)">Quitar de hoy</span></button>
+   <button class="row" data-act="swap" data-i="${i}"><span class="ico" style="--c:var(--accent)">${ic("swap",18)}</span><span class="name">Cambiar por otro<small>Si la máquina está ocupada o no te gusta</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
+   <button class="row" data-act="note" data-id="${e.id}"><span class="ico" style="--c:var(--accent)">${ic("edit",18)}</span><span class="name">Escribir una nota<small>Altura del asiento, agarre, molestias…</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
+   <button class="row" data-act="exdet" data-id="${e.id}"><span class="ico" style="--c:var(--accent)">${ic("chart",18)}</span><span class="name">Tu historial<small>Tu récord y cómo vas subiendo</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>
+   <button class="row" data-act="rm" data-i="${i}"><span class="ico" style="--c:var(--bad)">${ic("trash",18)}</span><span class="name" style="color:var(--bad)">Quitar de hoy</span></button>
   </div>
   <button class="link-btn" data-act="discard-ask" style="color:var(--bad)">Descartar todo el entrenamiento</button>`);
 }
@@ -2401,7 +2435,7 @@ const logSets=l=>(l.ex||[]).reduce((a,e)=>a+(EX[e.id]&&EX[e.id].cardio?0:e.s.len
 function sumPer(a,b){const ls=S.logs.filter(l=>{const t=logT(l);return t>=a&&t<b});
   return{n:ls.length,min:ls.reduce((x,l)=>x+(l.dur||0),0),sets:ls.reduce((x,l)=>x+logSets(l),0),vol:ls.reduce((x,l)=>x+logVol(l),0),ls}}
 const shortN=n=>n>=1e6?(Math.round(n/1e5)/10)+"M":n>=1e4?Math.round(n/1e3)+"k":n>=1e3?(Math.round(n/100)/10)+"k":String(Math.round(n));
-function cmpTxt(a,b,prev,fmt){fmt=fmt||(x=>Math.round(x).toLocaleString("es-GT"));if(!a&&!b)return`<span class="kc">Sin datos todavía</span>`;if(!b)return`<span class="kc">${a?"Más que "+esc(prev):"Igual que "+esc(prev)}</span>`;
+function cmpTxt(a,b,prev,fmt){fmt=fmt||(x=>Math.round(x).toLocaleString("es-GT"));if(!a&&!b)return`<span class="kc">Sin datos todavía</span>`;if(!b)return`<span class="kc">${esc(cap(prev))}: 0</span>`;
   if(!a)return`<span class="kc">${esc(cap(prev))}: ${fmt(b)}</span>`;
   const p=Math.round((a-b)/b*100);if(!p)return`<span class="kc">Igual que ${esc(prev)}</span>`;
   return`<span class="kc ${p>0?"up":"down"}">${p>0?"▲":"▼"} ${Math.abs(p)}% vs. ${esc(prev)}</span>`}
@@ -2466,19 +2500,19 @@ function renderProgress(){
   const hrs=cur.min>=120;
   const kpis=`<div class="kpis">
     ${kpi("Entrenos","dumbbell","var(--accent)",numEl(cur.n),cmpTxt(cur.n,prev.n,PR.prev),0)}
-    ${kpi("Tiempo","clock","#5E5CE6",hrs?numEl(Math.round(cur.min/6)/10,1)+"<small> h</small>":numEl(cur.min)+"<small> min</small>",cmpTxt(cur.min,prev.min,PR.prev,x=>x+" min"),1)}
-    ${kpi("Series","list","#30B0C7",numEl(cur.sets),cmpTxt(cur.sets,prev.sets,PR.prev),2)}
-    ${kpi("Peso movido","bolt","#34C759",numEl(Math.round(cur.vol),0,"k")+`<small> ${U()}</small>`,cmpTxt(cur.vol,prev.vol,PR.prev,x=>shortN(x)+" "+U()),3)}</div>`;
+    ${kpi("Tiempo","clock","var(--accent)",hrs?numEl(Math.round(cur.min/6)/10,1)+"<small> h</small>":numEl(cur.min)+"<small> min</small>",cmpTxt(cur.min,prev.min,PR.prev,x=>x+" min"),1)}
+    ${kpi("Series","list","var(--accent)",numEl(cur.sets),cmpTxt(cur.sets,prev.sets,PR.prev),2)}
+    ${kpi("Peso movido","bolt","var(--accent)",numEl(Math.round(cur.vol),0,"k")+`<small> ${U()}</small>`,cmpTxt(cur.vol,prev.vol,PR.prev,x=>shortN(x)+" "+U()),3)}</div>`;
 
   // la frase que dice qué pasa (lo primero que se lee)
   const tips=[];
   if(per===7){const goal=planDays(),n=weekCount();tips.push(n>=goal?`<b>¡Cumpliste tu meta!</b> ${n} de ${goal} entrenos esta semana.`:`Vas <b>${n} de ${goal}</b> entrenos esta semana: ${goal-n===1?"te falta 1":"te faltan "+(goal-n)}.`)}
   const lastG=groupsSince(0),gaps=Object.keys(GROUPS).filter(g=>g!=="cardio").map(g=>({g,d:lastG[g]?Math.floor((dayStart(now)-dayStart(lastG[g]))/864e5):null}));
   const never=gaps.filter(x=>x.d==null),old=gaps.filter(x=>x.d!=null&&x.d>=8).sort((p,q)=>q.d-p.d);
-  if(S.logs.length&&old.length)tips.push(`Hace <b>${old[0].d} días</b> que no entrenás ${esc(GROUPS[old[0].g].n.toLowerCase())}.`);
+  if(S.logs.length&&old.length)tips.push(`Hace <b>${old[0].d} días</b> que no entrenas ${esc(GROUPS[old[0].g].n.toLowerCase())}.`);
   else if(S.logs.length>=3&&never.length&&never.length<5)tips.push(`Todavía no entrenaste ${esc(never.slice(0,2).map(x=>GROUPS[x.g].n.toLowerCase()).join(" ni "))}.`);
   const sl=Object.keys(S.daily).filter(k=>S.daily[k].sleep!=null&&new Date(k+"T12:00").getTime()>=now-14*864e5).map(k=>S.daily[k].sleep);
-  if(sl.length>=3){const av=sl.reduce((x,y)=>x+y,0)/sl.length;tips.push(av<7?`Dormís <b>${fmtH("sleep",av)} h</b> en promedio: con 7 a 9 h el músculo se recupera mejor.`:`Dormís <b>${fmtH("sleep",av)} h</b> en promedio. Bien: así se recupera el músculo.`)}
+  if(sl.length>=3){const av=sl.reduce((x,y)=>x+y,0)/sl.length;tips.push(av<7?`Duermes <b>${fmtH("sleep",av)} h</b> en promedio: con 7 a 9 h el músculo se recupera mejor.`:`Duermes <b>${fmtH("sleep",av)} h</b> en promedio. Bien: así se recupera el músculo.`)}
 
   // constancia + entrenos por semana + peso movido por semana
   const W=per===90?12:8,wk=[];const w0=weekStart(now);
@@ -2487,17 +2521,17 @@ function renderProgress(){
   const weekTip=(w,extra)=>`<b>Semana del ${esc(fdS(w.s))}</b> · ${extra}`;
   const bestW=wk.reduce((a,w)=>w.n>a.n?w:a,wk[0]);
   const cards=[];
-  cards.push(gCard({ic:"fire",c:"var(--accent)",t:"Tu constancia",sub:"Cada cuadrito es un día. Más fuerte = entrenaste más.",body:gHeat(12),tip:"Tocá un día para ver qué hiciste."}));
-  cards.push(gCard({ic:"chart",c:"#FF9F0A",t:"Entrenos por semana",sub:`La línea es tu meta: ${planDays()} por semana.`,
+  cards.push(gCard({ic:"fire",c:"var(--accent)",t:"Tu constancia",sub:"Cada cuadrito es un día. Más fuerte = entrenaste más.",body:gHeat(12),tip:"Toca un día para ver qué hiciste."}));
+  cards.push(gCard({ic:"chart",c:"var(--accent)",t:"Entrenos por semana",sub:`La línea es tu meta: ${planDays()} por semana.`,
     body:gBars(wk.map(w=>({l:wl(w),v:w.n,cur:w.cur,tip:weekTip(w,`${w.n} ${w.n===1?"entreno":"entrenos"}${w.min?` · ${w.min} min`:""}`)})),{goal:planDays(),goalTxt:"Meta",showV:true,badge:"Mejor",every:W>8?2:0}),
-    tip:bestW.n?`Tu mejor semana: <b>${bestW.n} entrenos</b> (${esc(fdS(bestW.s))}). Tocá una barra para ver el detalle.`:"Tocá una barra para ver el detalle."}));
+    tip:bestW.n?`Tu mejor semana: <b>${bestW.n} entrenos</b> (${esc(fdS(bestW.s))}). Toca una barra para ver el detalle.`:"Toca una barra para ver el detalle."}));
   // músculos del periodo
   const byG={};cur.ls.forEach(l=>(l.ex||[]).forEach(e=>{const x=EX[e.id];if(!x||x.cardio)return;byG[x.g]=(byG[x.g]||0)+e.s.length}));
   const parts=Object.keys(byG).sort((p,q)=>byG[q]-byG[p]).map(g=>({n:GROUPS[g].n,v:byG[g],c:GROUPS[g].c}));
-  if(parts.length)cards.push(gCard({ic:"body",c:"#AF52DE",t:"Qué músculos trabajaste",sub:`Series por grupo · ${curLbl}.`,body:gMix(parts),
+  if(parts.length)cards.push(gCard({ic:"body",c:"var(--accent)",t:"Qué músculos trabajaste",sub:`Series por grupo · ${curLbl}.`,body:gMix(parts),
     tip:parts.length>1?`El que más trabajaste: <b>${esc(parts[0].n.toLowerCase())}</b>. El que menos: <b>${esc(parts[parts.length-1].n.toLowerCase())}</b>.`:null}));
-  if(wk.some(w=>w.vol))cards.push(gCard({ic:"bolt",c:"#34C759",t:"Peso movido por semana",sub:`Peso × repeticiones, sumado. Si sube, estás más fuerte.`,
-    body:gBars(wk.map(w=>({l:wl(w),v:Math.round(w.vol),cur:w.cur,tip:weekTip(w,`${Math.round(w.vol).toLocaleString("es-GT")} ${U()} movidas`)})),{showV:true,fmt:shortN,every:W>8?2:0}),tip:"Tocá una barra para ver el número exacto."}));
+  if(wk.some(w=>w.vol))cards.push(gCard({ic:"bolt",c:"var(--accent)",t:"Peso movido por semana",sub:`Peso × repeticiones, sumado. Si sube, estás más fuerte.`,
+    body:gBars(wk.map(w=>({l:wl(w),v:Math.round(w.vol),cur:w.cur,tip:weekTip(w,`${Math.round(w.vol).toLocaleString("es-GT")} ${U()} movidas`)})),{showV:true,fmt:shortN,every:W>8?2:0}),tip:"Toca una barra para ver el número exacto."}));
 
   // tu día: sueño, pasos y peso (lo que anotaste)
   const days14=[];for(let k=13;k>=0;k--){const x=new Date(dayStart(now));x.setDate(x.getDate()-k);days14.push(x.getTime())}
@@ -2507,13 +2541,13 @@ function renderProgress(){
   const bws=Object.keys(S.daily).filter(k=>S.daily[k].bw!=null).sort().slice(-30);
   const health=[];
   if(hasSleep){const vs=days14.map(t=>(S.daily[dk(t)]||{}).sleep).filter(v=>v!=null),av=vs.reduce((x,y)=>x+y,0)/vs.length;
-    health.push(gCard({ic:"moon",c:"#5E5CE6",t:"Sueño",sub:"Últimos 14 días. La línea son 7 horas.",body:gBars(days14.map(t=>{const v=(S.daily[dk(t)]||{}).sleep;return{l:dLbl(t),v:v||0,cur:t===dayStart(now),tip:dTip(t,v!=null?`${fmtH("sleep",v)} h`:"sin anotar")}}),{goal:7,goalTxt:"7 h",every:2}),
+    health.push(gCard({ic:"moon",c:"var(--accent)",t:"Sueño",sub:"Últimos 14 días. La línea son 7 horas.",body:gBars(days14.map(t=>{const v=(S.daily[dk(t)]||{}).sleep;return{l:dLbl(t),v:v||0,cur:t===dayStart(now),tip:dTip(t,v!=null?`${fmtH("sleep",v)} h`:"sin anotar")}}),{goal:7,goalTxt:"7 h",every:2}),
       tip:`Promedio: <b>${fmtH("sleep",av)} h</b> por noche.`}))}
   if(hasSteps){const vs=days14.map(t=>(S.daily[dk(t)]||{}).steps).filter(v=>v!=null),av=vs.reduce((x,y)=>x+y,0)/vs.length,mx=Math.max(...vs);
-    health.push(gCard({ic:"steps",c:"#34C759",t:"Pasos",sub:"Últimos 14 días.",body:gBars(days14.map(t=>{const v=(S.daily[dk(t)]||{}).steps;return{l:dLbl(t),v:v||0,cur:t===dayStart(now),tip:dTip(t,v!=null?`${v.toLocaleString("es-GT")} pasos`:"sin anotar")}}),{badge:"Más",every:2}),
+    health.push(gCard({ic:"steps",c:"var(--accent)",t:"Pasos",sub:"Últimos 14 días.",body:gBars(days14.map(t=>{const v=(S.daily[dk(t)]||{}).steps;return{l:dLbl(t),v:v||0,cur:t===dayStart(now),tip:dTip(t,v!=null?`${v.toLocaleString("es-GT")} pasos`:"sin anotar")}}),{badge:"Más",every:2}),
       tip:`Promedio: <b>${Math.round(av).toLocaleString("es-GT")} pasos</b> al día. Tu récord: ${mx.toLocaleString("es-GT")}.`}))}
   if(bws.length>=2){const pts=bws.map(k=>({v:S.daily[k].bw,l:fdS(new Date(k+"T12:00")),tip:`<b>${esc(fdS(new Date(k+"T12:00")))}</b> · ${fmtW(S.daily[k].bw)} ${U()}`})),dif=Math.round((pts[pts.length-1].v-pts[0].v)*10)/10;
-    health.push(gCard({ic:"scale",c:"#0A84FF",t:"Tu peso",sub:`Desde ${esc(pts[0].l)}.`,body:gLine(pts,{label:"Tu peso"}),
+    health.push(gCard({ic:"scale",c:"var(--accent)",t:"Tu peso",sub:`Desde ${esc(pts[0].l)}.`,body:gLine(pts,{label:"Tu peso"}),
       tip:dif?`${dif>0?"Subiste":"Bajaste"} <b>${fmtW(Math.abs(dif))} ${U()}</b>${hasG("musculo")&&dif>0?": va bien para ganar músculo.":hasG("grasa")&&dif<0?": va bien para bajar grasa.":"."}`:"Tu peso está igual."}))}
 
   view.innerHTML=`<header class="lt"><div class="eyebrow">Tu avance</div><h1>Progreso</h1></header>
@@ -2521,7 +2555,7 @@ function renderProgress(){
   ${kpis}
   ${tips.length?`<div class="insight card" style="--i:4">${ic("info",18)}<div>${tips.map(t=>`<p>${t}</p>`).join("")}</div></div>`:""}
   ${S.logs.length?cards.join(""):`<div class="empty"><div class="thumb">${ic("chart",36)}</div><b>Acá van a aparecer tus gráficas</b>Cuando termines tu primer entreno, ves tu constancia, tus semanas y los músculos que trabajaste.</div>`}
-  <div class="sec-t">Tu día<small>Sueño, pasos y peso que anotás en Hoy.</small></div>
+  <div class="sec-t">Tu día<small>Sueño, pasos y peso que anotas en Hoy.</small></div>
   ${health.length?health.join(""):""}
   <button class="big ghost" data-act="daily" style="width:100%;margin-top:${health.length?12:0}px">${ic("plus",20)} Anotar sueño, pasos o peso</button>
   ${progBest()}
@@ -2533,7 +2567,7 @@ function renderProgress(){
 function progBest(){
   const best={};S.logs.forEach(l=>(l.ex||[]).forEach(e=>e.s.forEach(s=>{const v=EX[e.id]&&EX[e.id].r?wAs(e,s,exU(e.id)):s.r;if(!best[e.id]||v>best[e.id].v||(v===best[e.id].v&&s.r>best[e.id].r))best[e.id]={v,r:s.r,d:l.d}})));
   const ids=Object.keys(best).filter(id=>EX[id]).sort((a,b)=>best[b].d<best[a].d?-1:1).slice(0,10);
-  return ids.length?`<div class="sec-t">Tus mejores marcas<small>Tocá uno para ver tu gráfica.</small></div><div class="group">${ids.map(id=>`<button class="row ex-row" data-act="exdet" data-id="${id}">${thumb(id)}<span class="name">${esc(EX[id].n)}<small>${new Date(best[id].d).toLocaleDateString("es",{day:"numeric",month:"short"})}</small></span><span class="meta">${EX[id].r?`${fmtW(best[id].v)} ${exU(id)} × ${best[id].r}`:`${best[id].v}${uR(EX[id])}`}</span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>`).join("")}</div>`:"";
+  return ids.length?`<div class="sec-t">Tus mejores marcas<small>Toca uno para ver tu gráfica.</small></div><div class="group">${ids.map(id=>`<button class="row ex-row" data-act="exdet" data-id="${id}">${thumb(id)}<span class="name">${esc(EX[id].n)}<small>${new Date(best[id].d).toLocaleDateString("es",{day:"numeric",month:"short"})}</small></span><span class="meta">${EX[id].r?`${fmtW(best[id].v)} ${exU(id)} × ${best[id].r}`:`${best[id].v}${uR(EX[id])}`}</span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>`).join("")}</div>`:"";
 }
 function logSheet(id){
   const l=S.logs.find(x=>x.id===id);if(!l)return;
@@ -2557,9 +2591,9 @@ function renderProfile(){
     <div style="min-width:0"><b>${sync.user&&sync.user.name?esc(sync.user.name):(p.sex==="f"?"Mujer":"Hombre")+", "+p.age+" años"}</b><div class="muted">${fmtW(p.w)} ${p.unit} · ${p.h} cm${p.body?" · "+BODIES[p.body].n:""}</div>
     <div class="sync ${sync.status!=="local"?"on":""}">${ic("cloud",14)} ${sync.status==="cloud"?"Guardado en tu cuenta":sync.status==="google"?"Respaldado en Google":"Guardado en este teléfono"}</div></div></div>
   <div class="sec-t">Tu cuerpo</div>
-  <div class="group">${brow("edit-data","body","#5856D6","Edad, peso y estatura",`${fmtW(p.w)} ${p.unit}`)}${brow("edit-goal","target","#FF2D55","Objetivo",p.goals.map(k=>GOALS[k].n).join(" + "))}${brow("edit-exp","bolt","#FF9500","Experiencia",EXPS[p.exp].n)}${row("#/cuerpo","body","#30B0C7","Tipo de cuerpo",p.body?BODIES[p.body].n:"Sin elegir")}</div>
+  <div class="group">${brow("edit-data","scale","var(--accent)","Edad, peso y estatura",`${fmtW(p.w)} ${p.unit}`)}${brow("edit-goal","target","var(--accent)","Objetivo",p.goals.map(k=>GOALS[k].n).join(" + "))}${brow("edit-exp","bolt","var(--accent)","Experiencia",EXPS[p.exp].n)}${row("#/cuerpo","body","var(--accent)","Tipo de cuerpo",p.body?BODIES[p.body].n:"Sin elegir")}</div>
   <div class="sec-t">Tu gimnasio y tu comida</div>
-  <div class="group">${row("#/maquinas","dumbbell","#007AFF","Máquinas que hay",p.eq.length+" marcadas")}${row("#/comida","food","#34C759","Comida y proteína",nutrition().kcal.toLocaleString("es")+" kcal")}</div>
+  <div class="group">${row("#/maquinas","dumbbell","var(--accent)","Máquinas que hay",p.eq.length+" marcadas")}${row("#/comida","food","var(--accent)","Comida y proteína",nutrition().kcal.toLocaleString("es")+" kcal")}</div>
   <div class="sec-t">Ajustes</div>
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
     <div><div class="field-t" style="margin-top:0">Unidad de peso</div><div class="seg">${["lb","kg"].map(u=>`<button aria-selected="${p.unit===u}" data-act="unit" data-v="${u}">${u==="lb"?"Libras (lb)":"Kilos (kg)"}</button>`).join("")}</div></div>
@@ -2567,9 +2601,9 @@ function renderProfile(){
   </div>
   <div class="sec-t">Respaldo</div>
   ${accountHTML()}
-  <div class="group" style="margin-top:${inClaude()?0:12}px">${brow("export","list","#34C759","Exportar a Excel","")}${brow("backup","copy","#8E8E93","Copiar respaldo","")}${brow("restore","cloud","#8E8E93","Pegar respaldo","")}</div>
+  <div class="group" style="margin-top:${inClaude()?0:12}px">${brow("export","list","var(--accent)","Exportar a Excel","")}${brow("backup","copy","var(--text2)","Copiar respaldo","")}${brow("restore","cloud","var(--text2)","Pegar respaldo","")}</div>
   <div class="sec-t">Acerca de</div>
-  <div class="group">${brow("share-app","flag","#F2541B","Compartir la app","QR")}<a class="row" href="https://margrod.github.io/Gym/privacidad.html" target="_blank" rel="noopener"><span class="ico" style="--c:#8E8E93">${ic("info",18)}</span><span class="name">Privacidad</span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</a>${brow("credits","info","#8E8E93","Créditos","")}</div>
+  <div class="group">${brow("share-app","flag","var(--accent)","Compartir la app","QR")}<a class="row" href="https://margrod.github.io/Gym/privacidad.html" target="_blank" rel="noopener"><span class="ico" style="--c:var(--text2)">${ic("info",18)}</span><span class="name">Privacidad</span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</a>${brow("credits","info","var(--text2)","Créditos","")}</div>
   <div id="resetZone" style="margin-top:22px"><button class="big ghost" data-act="reset-ask" style="width:100%;color:var(--bad)">Empezar de cero</button></div>
   <p class="note" style="text-align:center">Gym Guía · consejos generales, no reemplazan a un entrenador ni a un médico.</p>`;
 }
@@ -2594,9 +2628,9 @@ function readDataForm(){
 // un dedo de más al escribir (1400 lb, 17 cm…): se avisa antes de seguir, porque de eso salen los pesos y la comida
 function dataTypo(){
   const p=S.prof,kg=p.unit==="lb"?p.w*0.4536:p.w;
-  if(p.age<12||p.age>90)return`Revisá tu edad: ${p.age} años parece un error`;
-  if(p.h<120||p.h>230)return`Revisá tu estatura: ${p.h} cm parece un error`;
-  if(kg<30||kg>300)return`Revisá tu peso: ${fmtW(p.w)} ${p.unit} parece un error`;
+  if(p.age<12||p.age>90)return`Revisa tu edad: ${p.age} años parece un error`;
+  if(p.h<120||p.h>230)return`Revisa tu estatura: ${p.h} cm parece un error`;
+  if(kg<30||kg>300)return`Revisa tu peso: ${fmtW(p.w)} ${p.unit} parece un error`;
   return"";
 }
 function optSheet(title,sub,map,key){
@@ -2613,10 +2647,10 @@ function convertUnit(to){
 /* máquinas */
 function equipGrid(){
   const gy=S.prof.gym;
-  return `<div class="sec-t sm">¿En qué gimnasio entrenás?<small>Marca todo de una vez. Después ajustás a mano.</small></div>
+  return `<div class="sec-t sm">¿En qué gimnasio entrenas?<small>Marca todo de una vez. Después ajustas a mano.</small></div>
   <div class="opts" style="margin-bottom:8px">${Object.keys(GYMS).map(k=>`<button class="opt${gy===k?" on":""}" data-act="gym" data-v="${k}"><div><b>${esc(GYMS[k].n)}</b><span>${esc(GYMS[k].s)}</span></div><span class="rd">${gy===k?ic("check",16):""}</span></button>`).join("")}</div>
-  ${gy==="smartfit"?`<p class="note" style="margin-bottom:12px">Es la lista que Smart Fit publica para sus gimnasios. Tu sucursal puede tener alguna diferencia: quitá lo que no veas.</p>`:""}
-  <div class="sec-t sm">Las máquinas<small>Tocá para marcar o quitar.</small></div>
+  ${gy==="smartfit"?`<p class="note" style="margin-bottom:12px">Es la lista que Smart Fit publica para sus gimnasios. Tu sucursal puede tener alguna diferencia: quita lo que no veas.</p>`:""}
+  <div class="sec-t sm">Las máquinas<small>Toca para marcar o quitar.</small></div>
   <div class="eqgrid">${EQ_ORDER.map(eqBtn).join("")}</div>
   <div class="sec-t sm">Cardio<small>Para calentar antes de entrenar.</small></div>
   <div class="group">${CARDIO.map(eqRow).join("")}</div>`;
@@ -2628,7 +2662,7 @@ const CARDIO_IC={caminadora:'<circle cx="14" cy="4.5" r="1.8"/><path d="M9 21l3-
   bici:'<circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5L10 9h5l3 7.5M10 9L9 6H7M15 9l1.2-3H18"/>'};
 function eqRow(k){
   const on=S.prof.eq.includes(k);
-  return `<button class="row eqrow${on?" on":""}" data-act="eq" data-v="${k}" aria-pressed="${on}"><span class="ico" style="--c:#FF9500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CARDIO_IC[k]||""}</svg></span><span class="name">${esc(EQ[k].n)}<small>${esc(EQ[k].d)}</small></span><span class="ck">${ic("check",15)}</span></button>`;
+  return `<button class="row eqrow${on?" on":""}" data-act="eq" data-v="${k}" aria-pressed="${on}"><span class="ico" style="--c:var(--accent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CARDIO_IC[k]||""}</svg></span><span class="name">${esc(EQ[k].n)}<small>${esc(EQ[k].d)}</small></span><span class="ck">${ic("check",15)}</span></button>`;
 }
 function eqBtn(k){
   const on=S.prof.eq.includes(k);
@@ -2649,7 +2683,7 @@ function renderBody(){
   view.innerHTML=`<header class="lt"><div class="eyebrow">Para afinar tu plan</div><h1>Tipo de cuerpo</h1></header>
   <p class="note" style="margin:4px 4px 14px">Es una guía aproximada: casi todos somos una mezcla. Sirve para ajustar la comida y los descansos.</p>
   ${bodyOpts()}
-  <button class="big ghost" data-act="quiz" style="width:100%;margin-top:14px">${ic("info",20)} No sé, ayudame a saber</button>
+  <button class="big ghost" data-act="quiz" style="width:100%;margin-top:14px">${ic("info",20)} No sé, ayúdame a saber</button>
   ${b?`<div class="sec-t">Consejos para ${esc(BODIES[b].n.toLowerCase())}</div><div class="card prose" style="font-size:15.5px"><ul style="margin:0">${BODIES[b].tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}`;
 }
 function bodyOpts(){
@@ -2677,23 +2711,23 @@ function renderFood(){
   setTabs(null);setDock(null);setBar({title:"Comida",back:true,backTxt:"Atrás"});
   const n=nutrition(),p=S.prof,gain=!hasG("grasa")&&(hasG("musculo")||hasG("fuerza"));
   view.innerHTML=`<header class="lt"><div class="eyebrow">${esc(p.goals.map(k=>GOALS[k].n).join(" + "))}${p.body?" · "+esc(BODIES[p.body].n):""}</div><h1>Comida y proteína</h1></header>
-  <div class="hero food"><div class="hero-lbl">Comé por día, más o menos</div><h2 style="font-size:40px">${n.kcal.toLocaleString("es")} kcal</h2>
-   <div class="hero-sub">Para mantenerte: ~${n.maint.toLocaleString("es")} kcal. ${n.recomp?"Comés un poco menos de lo que gastás y mucha proteína: así bajás grasa sin perder músculo.":gain?"Comés un poco más para subir.":hasG("grasa")?"Comés un poco menos para bajar grasa.":"Te mantenés."}</div></div>
+  <div class="hero food"><div class="hero-lbl">Come por día, más o menos</div><h2 style="font-size:40px">${n.kcal.toLocaleString("es")} kcal</h2>
+   <div class="hero-sub">Para mantenerte: ~${n.maint.toLocaleString("es")} kcal. ${n.recomp?"Comes un poco menos de lo que gastas y mucha proteína: así bajas grasa sin perder músculo.":gain?"Comes un poco más para subir.":hasG("grasa")?"Comes un poco menos para bajar grasa.":"Te mantienes."}</div></div>
   <div class="macro" style="margin-top:12px"><div><b>${n.prot} g</b><span>proteína</span></div><div><b>${n.carb} g</b><span>carbohidratos</span></div><div><b>${n.water} L</b><span>agua</span></div></div>
   <div class="sec-t">Cómo llegar a la proteína</div>
-  <div class="card prose"><p>Repartila en 4 o 5 comidas, unos ${Math.round(n.prot/4.5)} g en cada una. Referencias:</p>
+  <div class="card prose"><p>Repártela en 4 o 5 comidas, unos ${Math.round(n.prot/4.5)} g en cada una. Referencias:</p>
   <ul><li>1 pechuga de pollo mediana: ~35 g</li><li>3 huevos: ~18 g</li><li>1 lata de atún: ~25 g</li><li>1 taza de frijoles: ~15 g</li><li>1 vaso de leche: ~8 g</li><li>1 medida de proteína whey: ~24 g</li></ul>
-  <p style="margin:0">Pesate una vez por semana, en ayunas. ${gain?"Si en 2 semanas no subiste, sumá unas 200 kcal al día.":"Si en 2 semanas no cambió nada, ajustá unas 200 kcal."}</p></div>
+  <p style="margin:0">Pésate una vez por semana, en ayunas. ${gain?"Si en 2 semanas no subiste, suma unas 200 kcal al día.":"Si en 2 semanas no cambió nada, ajusta unas 200 kcal."}</p></div>
   <div class="sec-t">El "gainer" que te recomendaron</div>
   <div class="card prose"><p>Lo que te dijeron se llama <b>gainer</b> o <b>ganador de peso</b> (hay marcas como "Mass Gainer" o "Serious Mass"). Es un polvo con muchas calorías: sobre todo carbohidratos más algo de proteína, a veces 600 a 1,200 kcal por porción.</p>
   <ul><li><b>Sí funciona para subir de peso</b>, porque son muchas calorías fáciles de tomar. Le sirve sobre todo a quien es delgado y no logra comer suficiente.</li>
-  <li><b>No es magia:</b> parte de lo que subís es grasa. El músculo lo hacen el entrenamiento y la proteína.</li>
-  <li>Empezá con <b>media porción</b>: la porción completa suele inflar y dar gases. Tomalo entre comidas o después de entrenar, sin dejar de comer.</li>
-  <li>Si ya comés bastante y solo te falta proteína, te conviene más la <b>proteína whey</b>, que es casi pura proteína.</li></ul>
+  <li><b>No es magia:</b> parte de lo que subes es grasa. El músculo lo hacen el entrenamiento y la proteína.</li>
+  <li>Empieza con <b>media porción</b>: la porción completa suele inflar y dar gases. Tómalo entre comidas o después de entrenar, sin dejar de comer.</li>
+  <li>Si ya comes bastante y solo te falta proteína, te conviene más la <b>proteína whey</b>, que es casi pura proteína.</li></ul>
   <p style="margin:0"><b>Versión casera (~700 kcal):</b> 2 vasos de leche + 1 banano + ½ taza de avena + 2 cucharadas de crema de maní. Licuado y listo.</p></div>
   <div class="sec-t">Otro suplemento que sí vale la pena</div>
   <div class="card prose"><p style="margin:0"><b>Creatina monohidratada</b>, 3 a 5 g al día, todos los días, a cualquier hora. Es de los suplementos más estudiados para ganar fuerza. Es barata y no hace falta "cargarla".</p></div>
-  <p class="note">Son cálculos aproximados para una persona sana. Si tenés alguna condición médica, consultalo con un doctor o nutricionista.</p>`;
+  <p class="note">Son cálculos aproximados para una persona sana. Si tienes alguna condición médica, consúltalo con un doctor o nutricionista.</p>`;
 }
 
 /* ---------- bienvenida ---------- */
@@ -2703,22 +2737,25 @@ function renderOnboard(){
   setBar({hide:true});setTabs(null);
   const p=S.prof,i=ob.i;let h="";
   if(i===0)h=`<div class="welcome-art">${pic('<path d="M16 22v20M48 22v20M9 27v10M55 27v10M16 32h32"/>')}</div>
-    <h1>Tu guía para el gimnasio</h1><p class="lead">Te digo qué hacer cada día, en qué máquina, cómo se hace y cuánto cargar. Ponete los audífonos y a entrenar.</p>
-    ${[["dumbbell","Rutina por grupos musculares","Armada con las máquinas de tu gimnasio y el tiempo que tenés."],["info","Un muñeco que te muestra cómo","Cada ejercicio con su dibujo animado, los pasos y los errores a evitar."],["bolt","Cuánto peso cargar","Anotá peso y repeticiones: te digo si subir o bajar."],["food","Comida y proteína","Calorías y proteína según tu cuerpo y tu objetivo."]].map(([a,b,c])=>`<div class="feat"><span class="ico" style="--c:var(--accent)">${ic(a,20)}</span><div><b>${b}</b><span>${c}</span></div></div>`).join("")}
-    ${inClaude()?"":sync.user?`<div class="tip good">Entraste como <b>${esc(sync.user.email)}</b>.</div>`:`<div class="sec-t sm">¿Ya la usaste en otro teléfono?</div><button class="gbtn press" data-act="g-login">${G_LOGO} Continuar con Google</button>`}`;
-  else if(i===1)h=`<h1>Contame de vos</h1><p class="lead">Con esto calculo los pesos de prueba y la comida.</p>${dataForm(p)}`;
-  else if(i===2)h=`<h1>¿Qué querés lograr?</h1><p class="lead">Elegí todos los que quieras. Cambia las repeticiones, los descansos y la comida.</p>${goalOpts()}`;
-  else if(i===3)h=`<h1>Tu experiencia y tu tiempo</h1><p class="lead">Si recién empezás, te pongo ejercicios fáciles de aprender primero.</p>
+    <span class="hola">¡Hola! Qué bueno que estás aquí</span>
+    <h1>Tu guía para el gimnasio</h1><p class="lead">Te acompaño en cada entreno: qué hacer cada día, en qué máquina, cómo se hace y cuánto cargar.</p>
+    ${[["dumbbell","Una rutina hecha para ti","Con las máquinas de tu gimnasio y el tiempo que tienes."],["info","Un muñeco que te enseña cómo","Cada ejercicio con su dibujo animado, los pasos y los errores a evitar."],["bolt","Cuánto peso cargar","Anota peso y repeticiones: te digo si subir o bajar."],["food","Comida y proteína","Calorías y proteína según tu cuerpo y tu objetivo."]].map(([a,b,c])=>`<div class="feat"><span class="ico">${ic(a,20)}</span><div><b>${b}</b><span>${c}</span></div></div>`).join("")}
+    ${!inClaude()&&sync.user?`<div class="tip good">Entraste como <b>${esc(sync.user.email)}</b>.</div>`:""}`;
+  else if(i===1)h=`<h1>Cuéntame de ti</h1><p class="lead">Con esto calculo cuánto cargar en cada máquina y cuánto comer.</p>${dataForm(p)}`;
+  else if(i===2)h=`<h1>¿Qué quieres lograr?</h1><p class="lead">Elige todos los que quieras: con eso ajusto las repeticiones, los descansos y la comida.</p>${goalOpts()}`;
+  else if(i===3)h=`<h1>Tu experiencia y tu tiempo</h1><p class="lead">Si recién empiezas, te pongo ejercicios fáciles de aprender primero.</p>
     <div class="opts">${Object.keys(EXPS).map(k=>`<button class="opt${p.exp===k?" on":""}" data-act="ob-set" data-key="exp" data-v="${k}"><div><b>${esc(EXPS[k].n)}</b><span>${esc(EXPS[k].s)}</span></div><span class="rd">${p.exp===k?ic("check",16):""}</span></button>`).join("")}</div>
     <div class="field-t">¿Cuántos días por semana vas?</div><div class="seg">${[2,3,4,5,6].map(d=>`<button aria-selected="${p.days===d}" data-act="ob-set" data-key="days" data-v="${d}">${d}</button>`).join("")}</div>
-    <div class="field-t">¿Cuántos minutos tenés cada vez?</div><div class="seg">${[30,45,60,75,90].map(m=>`<button aria-selected="${p.min===m}" data-act="ob-set" data-key="min" data-v="${m}">${m}</button>`).join("")}</div>`;
-  else if(i===4)h=`<h1>¿Cómo es tu cuerpo?</h1><p class="lead">Es aproximado. Si no sabés, te ayudo con 4 preguntas.</p>${bodyOpts()}<button class="big ghost" data-act="quiz" style="width:100%;margin-top:14px">${ic("info",20)} No sé, ayudame a saber</button>`;
-  else if(i===5)h=`<h1>¿Qué máquinas hay en tu gimnasio?</h1><p class="lead">Ya marqué las más comunes. Quitá las que no haya; lo podés cambiar después en Perfil.</p>${equipGrid()}`;
+    <div class="field-t">¿Cuántos minutos tienes cada vez?</div><div class="seg">${[30,45,60,75,90].map(m=>`<button aria-selected="${p.min===m}" data-act="ob-set" data-key="min" data-v="${m}">${m}</button>`).join("")}</div>`;
+  else if(i===4)h=`<h1>¿Cómo es tu cuerpo?</h1><p class="lead">Es aproximado. Si no sabes, te ayudo con 4 preguntas.</p>${bodyOpts()}<button class="big ghost" data-act="quiz" style="width:100%;margin-top:14px">${ic("info",20)} No sé, ayúdame a saber</button>`;
+  else if(i===5)h=`<h1>¿Qué máquinas hay en tu gimnasio?</h1><p class="lead">Ya marqué las más comunes. Quita las que no haya; lo puedes cambiar después en Perfil.</p>${equipGrid()}`;
   else{const sd=splitDays();h=`<div class="welcome-art pop-in">${ic("check",64)}</div><h1>Tu rutina está lista</h1><p class="lead">${esc(splitWhy())}</p>
     <div class="group">${sd.map((d,k)=>`<div class="row"><span class="ico mb-ico">${miniBody(d)}</span><span class="name">Día ${k+1} · ${esc(DAYS[d].n)}<small>${esc(DAYS[d].s)}</small></span></div>`).join("")}</div>
-    <p class="note">¿Un día querés otra cosa, como pierna? En la pantalla de inicio tocás "Entrenar otra cosa".</p>`}
+    <p class="note">¿Un día quieres otra cosa, como pierna? En la pantalla de inicio tocas "Entrenar otra cosa".</p>`}
   view.innerHTML=`<div class="ob"><div class="ob-dots">${Array.from({length:OB_N},(_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="ob-step${ob.back?" rev":""}">${h}</div></div>`;
-  setDock(`${i>0?`<button class="big ghost" data-act="ob-back" style="flex:0 0 34%">Atrás</button>`:""}<button class="big" data-act="ob-next">${i===0?"Empezar":i===OB_N-1?"Ver mi rutina":"Siguiente"}</button>`);
+  // En la bienvenida, una sola acción principal; entrar con Google queda debajo, como opción para quien ya la usaba.
+  if(i===0){setDock(`<div style="flex:1;min-width:0"><button class="big" data-act="ob-next" style="width:100%">Empezar</button>${inClaude()||sync.user?"":`<button class="ob-alt" data-act="g-login">¿Ya tenías cuenta? <b>Entra con Google</b></button>`}</div>`);return}
+  setDock(`<button class="big ghost" data-act="ob-back" style="flex:0 0 34%">Atrás</button><button class="big" data-act="ob-next">${i===OB_N-1?"Ver mi rutina":"Siguiente"}</button>`);
 }
 
 /* ---------- clics ---------- */
@@ -2793,11 +2830,11 @@ document.addEventListener("click",e=>{
     case"days":S.prof.days=+v;planChanged();break;
     case"plan-mode":S.prof.plan.mode=v;planChanged();break;
     case"pmin":S.prof.min=+v;P.set("todayMin",+v);planChanged();break;
-    case"why-groups":openSheet(`<h2>¿Por qué por grupos?</h2><div class="card prose" style="font-size:15.5px;margin-top:10px"><p>Un músculo crece mientras descansa, no mientras entrena. Si un día hacés pecho y tríceps, al otro día esos descansan mientras trabajás espalda y bíceps.</p>
-      <p style="margin:0">Los músculos que se juntan son los que ya trabajan juntos: cuando empujás (press de pecho) también usás el tríceps, y cuando jalás (remo, jalón) usás el bíceps. La pierna es tan grande que conviene dividirla en dos días.</p></div>
+    case"why-groups":openSheet(`<h2>¿Por qué por grupos?</h2><div class="card prose" style="font-size:15.5px;margin-top:10px"><p>Un músculo crece mientras descansa, no mientras entrena. Si un día haces pecho y tríceps, al otro día esos descansan mientras trabajas espalda y bíceps.</p>
+      <p style="margin:0">Los músculos que se juntan son los que ya trabajan juntos: cuando empujas (press de pecho) también usas el tríceps, y cuando jalas (remo, jalón) usas el bíceps. La pierna es tan grande que conviene dividirla en dos días.</p></div>
       <button class="big" data-act="sheet-close" style="width:100%;margin-top:16px">Entendido</button>`);break;
     case"wk-day":{const d=+v,c0=S.prof.plan.week[d]||"";
-      openSheet(`<h2>${cap(WD[d])}</h2><p class="sub">¿Qué entrenás este día?</p>
+      openSheet(`<h2>${cap(WD[d])}</h2><p class="sub">¿Qué entrenas este día?</p>
        <div class="opts">${[["descanso","Descanso","No entreno este día"],...DAY_ORDER.map(k=>[k,DAYS[k].n,DAYS[k].s]),["","Sin elegir","Que la app me recomiende"]].map(([k,n,s])=>
          `<button class="opt${c0===k?" on":""}" data-act="wk-set" data-d="${d}" data-v="${k}"><div><b>${esc(n)}</b><span>${esc(s)}</span></div><span class="rd">${c0===k?ic("check",16):""}</span></button>`).join("")}</div>`);break;}
     case"wk-set":{const d=b.dataset.d;if(v)S.prof.plan.week[d]=v;else delete S.prof.plan.week[d];save();closeSheet();renderPlan();break;}
@@ -2818,7 +2855,7 @@ document.addEventListener("click",e=>{
     case"cpt":{const t=$("#ctip");if(t){t.textContent=b.dataset.t;t.classList.add("on")}break;}
     case"export":exportCSV();break;
     case"share-copy":{const done=()=>toast("Link copiado");try{navigator.clipboard.writeText(QR_URL).then(done,()=>toast(QR_URL))}catch(err){toast(QR_URL)}break;}
-    case"share-native":try{navigator.share({title:"Gym Guía",text:"Mirá esta app para el gym",url:QR_URL}).catch(()=>{})}catch(err){}break;
+    case"share-native":try{navigator.share({title:"Gym Guía",text:"Mira esta app para el gym",url:QR_URL}).catch(()=>{})}catch(err){}break;
     case"log":logSheet(b.dataset.id);break;
     case"log-del-ask":$("#delZone").innerHTML=`<p class="sub" style="text-align:center">¿Seguro? No se puede deshacer.</p><div style="display:flex;gap:10px"><button class="big ghost" data-act="sheet-close">No</button><button class="big" data-act="log-del" style="background:var(--bad);color:#fff">Sí, borrar</button></div>`;break;
     case"log-del":{const id=$("#sheetIn").dataset.log;S.logs=S.logs.filter(l=>l.id!==id);S.del.push(id);save();closeSheet();route();toast("Entreno borrado");break;}
@@ -2826,12 +2863,12 @@ document.addEventListener("click",e=>{
     case"f-sex":S.prof.sex=v;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));break;
     case"f-unit":{readDataForm();convertUnit(v);$("#fW").value=fmtW(S.prof.w);b.closest(".form").querySelectorAll(".u")[2].textContent=v;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));break;}
     case"save-data":readDataForm();save();closeSheet();renderProfile();toast("Guardado");break;
-    case"edit-goal":openSheet(`<h2>Objetivos</h2><p class="sub">Elegí todos los que quieras.</p><div id="goalBox">${goalOpts()}</div><button class="big" data-act="sheet-close" style="width:100%;margin-top:16px">Listo</button>`);break;
-    case"goal-t":{const g=S.prof.goals,k=g.indexOf(v);if(k>=0){if(g.length===1){toast("Dejá al menos uno");break}g.splice(k,1)}else g.push(v);
+    case"edit-goal":openSheet(`<h2>Objetivos</h2><p class="sub">Elige todos los que quieras.</p><div id="goalBox">${goalOpts()}</div><button class="big" data-act="sheet-close" style="width:100%;margin-top:16px">Listo</button>`);break;
+    case"goal-t":{const g=S.prof.goals,k=g.indexOf(v);if(k>=0){if(g.length===1){toast("Deja al menos uno");break}g.splice(k,1)}else g.push(v);
       S.prof.goal=g[0];save();const box=b.closest(".opts");if(box)box.outerHTML=goalOpts();if(S.done&&cur.a==="perfil")renderProfile();break;}
     case"style-sheet":openSheet(styleSheetHTML());break;
     case"style":S.prof.style=v;save();renderPlan();$("#sheetIn").innerHTML=styleSheetHTML();break;
-    case"edit-exp":optSheet("Experiencia","Si recién empezás, te doy ejercicios fáciles de aprender primero.",EXPS,"exp");break;
+    case"edit-exp":optSheet("Experiencia","Si recién empiezas, te doy ejercicios fáciles de aprender primero.",EXPS,"exp");break;
     case"set-opt":S.prof[b.dataset.key]=v;save();closeSheet();renderProfile();break;
     case"unit":convertUnit(v);save();renderProfile();break;
     case"theme":P.set("theme",v);themeAnimated(()=>{applyTheme();renderProfile()});break;
@@ -2841,9 +2878,9 @@ document.addEventListener("click",e=>{
     case"quiz":quiz={i:0,a:[]};quizSheet();break;
     case"quiz-a":quiz.a.push(+v);quiz.i++;quizSheet();break;
     case"quiz-done":closeSheet();S.done?renderBody():renderOnboard();break;
-    case"backup":{const txt=JSON.stringify(S);const done=()=>toast("Respaldo copiado. Guardalo en tus notas o WhatsApp.");
+    case"backup":{const txt=JSON.stringify(S);const done=()=>toast("Respaldo copiado. Guárdalo en tus notas o WhatsApp.");
       try{navigator.clipboard.writeText(txt).then(done,()=>showBackup(txt))}catch(err){showBackup(txt)}break;}
-    case"restore":openSheet(`<h2>Pegar respaldo</h2><p class="sub">Pegá el texto que copiaste antes. Se junta con lo que ya tenés.</p><textarea id="restoreTxt" class="notebox" style="height:160px;font-size:13px"></textarea><button class="big" data-act="restore-go" style="width:100%;margin-top:12px">Recuperar</button>`);break;
+    case"restore":openSheet(`<h2>Pegar respaldo</h2><p class="sub">Pega el texto que copiaste antes. Se junta con lo que ya tienes.</p><textarea id="restoreTxt" class="notebox" style="height:160px;font-size:13px"></textarea><button class="big" data-act="restore-go" style="width:100%;margin-top:12px">Recuperar</button>`);break;
     case"restore-go":try{const r=normalize(JSON.parse($("#restoreTxt").value));S=mergeState(S,r);S.done=true;save();closeSheet();route();toast("Respaldo recuperado")}catch(err){toast("Ese texto no es un respaldo válido")}break;
     case"reset-ask":$("#resetZone").innerHTML=`<p class="sub" style="text-align:center">Se borran tus datos, máquinas y entrenos de este teléfono${sync.status==="cloud"?" y de tu cuenta":""}.</p><div style="display:flex;gap:10px"><button class="big ghost" data-act="reset-no">Cancelar</button><button class="big" data-act="reset" style="background:var(--bad);color:#fff">Borrar todo</button></div>`;break;
     case"reset-no":renderProfile();break;
@@ -2909,7 +2946,7 @@ function exChart(h,id){
     <path d="${area}" class="area"/><path d="${line}" class="ln"/>
     ${pts.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${i===pts.length-1?5:3.5}" class="pt${i===pts.length-1?" last":""}"/><circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="14" class="hit" data-act="cpt" data-t="${esc(cap(fd(p.d)))}: ${w?fmtW(p.v)+" "+exU(id)+" × "+p.r:p.v+unit}"/>`).join("")}
     <text x="${L}" y="${H-6}" class="ax">${esc(fd(pts[0].d))}</text><text x="${W-R}" y="${H-6}" class="ax" text-anchor="end">${esc(fd(pts[pts.length-1].d))}</text></svg>
-    <p class="chart-tip" id="ctip">Tocá un punto para ver el detalle.</p></div>`;
+    <p class="chart-tip" id="ctip">Toca un punto para ver el detalle.</p></div>`;
 }
 function exDetail(id){
   const ex=EX[id],h=exHistory(id),w=!!ex.r,b=bestOf(id),unit=w?" "+exU(id):uR(ex);
@@ -2928,7 +2965,7 @@ function exportCSV(){
     if(!(l.ex||[]).length){rows.push([f,dayLbl(l),"(registro rápido)","","","","","",""]);return}
     l.ex.forEach(e=>e.s.forEach((s,k)=>rows.push([f,dayLbl(l),EX[e.id]?EX[e.id].n:e.id,EX[e.id]?GROUPS[EX[e.id].g].n:"",k+1,EX[e.id]&&EX[e.id].r?s.w:"",EX[e.id]&&EX[e.id].r?eU(e):"",s.r,({facil:"Fácil",justo:"Justo",limite:"Al límite"})[e.f]||""])))});
   const csv="﻿"+rows.map(r=>r.map(v=>{const t=String(v);return /[",;\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}).join(",")).join("\r\n");
-  if(inClaude()){openSheet(`<h2>Tus entrenos</h2><p class="sub">Copiá este texto y pegalo en Excel o Google Sheets.</p><textarea readonly class="notebox" style="height:220px;font-size:12px">${esc(csv.slice(1))}</textarea>`);return}
+  if(inClaude()){openSheet(`<h2>Tus entrenos</h2><p class="sub">Copia este texto y pégalo en Excel o Google Sheets.</p><textarea readonly class="notebox" style="height:220px;font-size:12px">${esc(csv.slice(1))}</textarea>`);return}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   a.download="mis-entrenos-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Listo: se descargó tu archivo para Excel");
@@ -2941,7 +2978,7 @@ function shareSheet(){
    <p class="note" style="text-align:center">Con este QR ya les quedan marcadas las máquinas de Smart Fit Santa Clara.</p>`);
 }
 function bump(el){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
-function showBackup(txt){openSheet(`<h2>Tu respaldo</h2><p class="sub">Seleccioná todo y copialo.</p><textarea readonly class="notebox" style="height:200px;font-size:12px">${esc(txt)}</textarea>`)}
+function showBackup(txt){openSheet(`<h2>Tu respaldo</h2><p class="sub">Selecciona todo y cópialo.</p><textarea readonly class="notebox" style="height:200px;font-size:12px">${esc(txt)}</textarea>`)}
 
 /* confeti */
 function confetti(){

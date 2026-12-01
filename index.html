@@ -779,7 +779,7 @@ html,body{background:var(--bg)}
   --accent:#FF7A3D; --accent2:#FF9A66; --accent-soft:#3A2116; --on-accent:#141210; --ink:#F4F2EE; --on-ink:#141210;
   --good:#3DD27A; --good-soft:#163323; --warn:#FFB340; --warn-soft:#3A2A10; --bad:#FF6B5E; --bad-soft:#3A1A16;
   --bar:rgba(14,13,12,.86); --nav:#262320; --nav-ic:#8C877F; --art-filter:invert(1); color-scheme:only dark}}
-:root[data-theme="dark"],html[data-pg="progreso"]{
+:root[data-theme="dark"]{
   --bg:#0E0D0C; --card:#1C1A18; --card2:#262320; --sheet:#1C1A18; --card-s:#262320; --card2-s:#302C28;
   --text:#F4F2EE; --text2:#9A958D; --text3:#625E58; --sep:#2E2A26; --fill:#2A2724; --fill2:#38342F;
   --accent:#FF7A3D; --accent2:#FF9A66; --accent-soft:#3A2116; --on-accent:#141210; --ink:#F4F2EE; --on-ink:#141210;
@@ -841,7 +841,6 @@ body{font-weight:400;letter-spacing:-.005em}
 .seg button{height:42px;border-radius:21px;font-weight:500;color:var(--text2)}
 .seg button[aria-selected="true"],:root[data-theme="dark"] .seg button[aria-selected="true"]{background:var(--ink);color:var(--on-ink);box-shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-selected="true"]{background:var(--ink);color:var(--on-ink)}}
-html[data-pg="progreso"] .seg button[aria-selected="true"]{background:var(--accent);color:#141210;font-weight:600}
 .useg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);box-shadow:none}
 .chip{height:40px;border-radius:20px;background:var(--card);font-weight:500;font-size:14.5px}
 .chip.on,.chip.acc{background:var(--ink);color:var(--on-ink);box-shadow:none}
@@ -1050,7 +1049,6 @@ html[data-pg="progreso"] .seg button[aria-selected="true"]{background:var(--acce
 /* teléfono chico (320-360 px): las miniaturas no caben al lado del botón → el botón va a lo ancho */
 @media (max-width:370px){.hero-ft .hero-thumbs{display:none}.hero-go{margin-left:0;flex:1;justify-content:space-between}
   .hero-pill{font-size:11px;padding:0 10px}.hoy-hd h1{font-size:23px}}
-:root[data-pg="progreso"]:not(.x) .seg button[aria-selected="true"]{background:var(--accent);color:#141210;font-weight:600}
 /* teléfono de 320-360 px: la píldora activa con nombre no cabe junto a los otros 4 → solo el ícono (medido: se salía 33 px) */
 @media (max-width:360px){.tabs-in{padding:0 6px}.tab,.tab-plus{width:46px;height:46px}.tab.on{width:46px;padding:0;font-size:0;justify-content:center}}
 /* 320 px: el dato de la derecha de una fila se encimaba con el nombre («Experiencia» / «Recién empiezo», medido) */
@@ -1064,6 +1062,25 @@ html[data-pg="progreso"] .seg button[aria-selected="true"]{background:var(--acce
 /* con aviso en la tarjeta de Hoy, el dibujo se quita: el texto quedaba encima de sus líneas (medido en producción) */
 .hero:has(.hero-warn) .hero-art{display:none}
 .hero-warn{position:relative;z-index:2}
+
+/* ===== 1-dic: lo que Marg encontró usándola en su teléfono ===== */
+/* Progreso sigue el tema como las demás pestañas (antes iba siempre en oscuro: «es la única en negro, es raro») */
+/* Los segmentados con aire a los lados: «Automático» quedaba pegado a los bordes de su píldora */
+.seg button{padding:0 14px}
+/* El peso de 3 cifras no se veía al escribirlo: el campo medía 25 px a 360 de ancho y «100» pide 33 (medido).
+   Más ancho para el peso, botones − + más angostos, y a 340 o menos se quita la columna «Antes». */
+.sets-h,.set{grid-template-columns:22px 40px minmax(0,1.4fr) minmax(0,1fr) 42px;gap:4px}
+.sets.bw .sets-h,.sets.bw .set{grid-template-columns:22px 52px minmax(0,1fr) 42px}
+.field button{width:24px}
+.set .check{width:42px;height:42px}
+@media (max-width:340px){.sets-h,.set{grid-template-columns:22px minmax(0,1.4fr) minmax(0,1fr) 42px}
+  .sets.bw .sets-h,.sets.bw .set{grid-template-columns:22px minmax(0,1fr) 42px}
+  .set .prev,.sets-h>span:nth-child(2){display:none}}
+/* El botón de una hoja NUNCA queda abajo del scroll: va fijo al pie, con un degradado que deja ver que hay más */
+.sheet-in>.big:last-child{position:sticky;bottom:8px;z-index:3;box-shadow:0 -28px 22px -6px var(--sheet),0 44px 0 34px var(--sheet)}
+/* «¿Por qué se entrena por grupos?» va arriba, al lado de lo que explica (antes al final de la pantalla) */
+.why-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:17px;background:var(--card);color:var(--text);font-size:13.5px;font-weight:500}
+.why-chip svg{color:var(--accent)}
 </style>
 <div class="luces" aria-hidden="true"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
 <div id="app" class="app">
@@ -2367,7 +2384,7 @@ function weekCount(){const w=weekStart(Date.now());return S.logs.filter(l=>new D
 function dayTap(t){
   const ls=logsOn(t),t0=dayStart(Date.now());
   if(ls.length===1)return logSheet(ls[0].id);
-  if(ls.length>1)return openSheet(`<h2>${esc(cap(dateLbl(t)))}</h2><p class="sub">Ese día registraste ${ls.length} entrenos.</p><div class="group">${ls.map(l=>`<button class="row" data-act="log" data-id="${l.id}"><span class="ico" style="--c:${dayColor(l)}">${l.day==="cardio"?dayIc("cardio"):ic("dumbbell",18)}</span><span class="name">${esc(dayLbl(l))}<small>${l.q?"Registro rápido":l.dur+" min"}</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>`).join("")}</div>`);
+  if(ls.length>1)return openSheet(`<h2>${esc(cap(dateLbl(t)))}</h2><p class="sub">Ese día registraste ${ls.length} entrenos.</p><div class="group">${ls.map(l=>`<button class="row" data-act="log" data-id="${l.id}"><span class="ico" style="--c:${dayColor(l)}">${l.day==="cardio"?dayIc("cardio"):ic("dumbbell",18)}</span><span class="name">${esc(dayLbl(l))}<small>${l.q?"Registro rápido":logMin(l)+" min"}</small></span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>`).join("")}</div>`);
   if(t>t0)return toast("Ese día todavía no llega");
   quickLogSheet(null,t);
 }
@@ -2408,11 +2425,11 @@ function renderPlan(){
       splitDays().map((d,i)=>dayCard(d,{lbl:"Día "+(i+1),next:i===nd.si})).join("");
   }
   const inSplit=fijo?[]:splitDays();
-  view.innerHTML=`<header class="lt"><h1>Rutina</h1><p class="lt-sub">${fijo?`Tú eliges qué haces cada día · ${planDays()} días`:`${S.prof.days} días por semana`} · ${S.prof.min} min cada vez</p></header>
+  view.innerHTML=`<header class="lt"><h1>Rutina</h1><p class="lt-sub">${fijo?`Tú eliges qué haces cada día · ${planDays()} días`:`${S.prof.days} días por semana`} · ${S.prof.min} min cada vez</p>
+    <button class="why-chip press" data-act="why-groups">${ic("info",15)} ¿Por qué se entrena por grupos?</button></header>
   ${body}
   <div class="sec-t">${fijo?"Todos los entrenamientos":"Otros entrenamientos"}<small>Por si un día quieres otra cosa.</small></div>
-  <div class="group">${DAY_ORDER.filter(d=>!inSplit.includes(d)).map(rowDay).join("")}</div>
-  <button class="link-btn" data-act="why-groups">¿Por qué se entrena por grupos?</button>`;
+  <div class="group">${DAY_ORDER.filter(d=>!inSplit.includes(d)).map(rowDay).join("")}</div>`;
 }
 function goalOpts(){const g=S.prof.goals;
   return `<div class="opts">${Object.keys(GOALS).map(k=>`<button class="opt multi${g.includes(k)?" on":""}" data-act="goal-t" data-v="${k}" aria-pressed="${g.includes(k)}"><div><b>${esc(GOALS[k].n)}</b><span>${esc(GOALS[k].s)}</span></div><span class="rd">${g.includes(k)?ic("check",16):""}</span></button>`).join("")}</div>`;
@@ -2629,6 +2646,7 @@ function onCheck(i,j){
     if(!exDone(e))startRest(t.rest,e.s.findIndex(x=>!x.ok)+1,e.s.length);else{stopRest();e.fb={kind:"good",msg:"<b>¡Ejercicio terminado!</b> Cuéntame cómo se sintió para ajustar la próxima vez."}}
     buzz(20);
   }else e.fb=null;
+  if(s.ok)S.active.last=Date.now();
   S.active.warmed=true;
   save();rerenderEx(i);
   if(s.ok){const w=document.querySelector(".warm");w&&w.remove()}
@@ -2639,7 +2657,7 @@ function finishSession(){
   if(!ex.length){openSheet(`<h2>Todavía no marcaste ninguna serie</h2><p class="sub">Toca el ✓ en cada serie que hagas. Si quieres salir sin guardar, descarta el entrenamiento.</p>
     <div style="display:flex;flex-direction:column;gap:10px"><button class="big" data-act="sheet-close">Seguir entrenando</button><button class="big ghost" data-act="discard" style="color:var(--bad)">Descartar entrenamiento</button></div>`);return}
   const prs=ex.filter(e=>!EX[e.id].cardio).map(e=>{const b=bestOf(e.id),v=EX[e.id].r?Math.max(...e.s.map(s=>wAs(e,s,exU(e.id)))):Math.max(...e.s.map(s=>s.r));return b!=null&&v>b?{id:e.id,v,b}:null}).filter(Boolean);
-  const log={id:A.id,d:new Date(A.start).toISOString(),day:A.day,si:A.si,dur:Math.max(1,Math.round((Date.now()-A.start)/60000)),ex,u:Date.now()};
+  const log={id:A.id,d:new Date(A.start).toISOString(),day:A.day,si:A.si,dur:Math.max(1,Math.round((Math.min(Date.now(),A.last?A.last+5*60000:Date.now())-A.start)/60000)),ex,u:Date.now()};
   S.logs.push(log);S.active=null;save();stopRest();clearInterval(clockT);
   try{wake&&wake.release()}catch(e){}
   const cmin=ex.filter(e=>EX[e.id].cardio).reduce((a,e)=>a+e.s.reduce((b,s)=>b+s.r,0),0);
@@ -2723,10 +2741,14 @@ function addSheet(){
    abajo (en el teléfono no hay "pasar el mouse"). Nada de dos ejes ni de colores que haya que adivinar. */
 const PER={7:{n:"Semana",prev:"la semana pasada"},30:{n:"Mes",prev:"los 30 días antes"},90:{n:"3 meses",prev:"los 3 meses antes"}};
 const logT=l=>new Date(l.d).getTime();
+// Duración de un entreno para las sumas. Hasta el 30-nov se contaba desde Empezar hasta tocar Terminar: un entreno
+// que quedó abierto sumaba horas o días (Marg vio «587.9 h» en 37 entrenos). Más de 4 h no es un entreno: para esos
+// se usa lo que la app calcula para esos ejercicios (el mismo «~57 min» de la tarjeta de Hoy).
+function logMin(l){const d=l.dur||0;if(d<=240)return d;const ids=(l.ex||[]).map(e=>e.id).filter(id=>EX[id]);return ids.length?sessMin(ids):60}
 function logVol(l){return(l.ex||[]).reduce((a,e)=>{const x=EX[e.id];if(!x||!x.r)return a;return a+e.s.reduce((b,s)=>b+wAs(e,s,U())*s.r*(x.per?2:1),0)},0)}
 const logSets=l=>(l.ex||[]).reduce((a,e)=>a+(EX[e.id]&&EX[e.id].cardio?0:e.s.length),0);
 function sumPer(a,b){const ls=S.logs.filter(l=>{const t=logT(l);return t>=a&&t<b});
-  return{n:ls.length,min:ls.reduce((x,l)=>x+(l.dur||0),0),sets:ls.reduce((x,l)=>x+logSets(l),0),vol:ls.reduce((x,l)=>x+logVol(l),0),ls}}
+  return{n:ls.length,min:ls.reduce((x,l)=>x+logMin(l),0),sets:ls.reduce((x,l)=>x+logSets(l),0),vol:ls.reduce((x,l)=>x+logVol(l),0),ls}}
 const shortN=n=>n>=1e6?(Math.round(n/1e5)/10)+"M":n>=1e4?Math.round(n/1e3)+"k":n>=1e3?(Math.round(n/100)/10)+"k":String(Math.round(n));
 function cmpTxt(a,b,prev,fmt){fmt=fmt||(x=>Math.round(x).toLocaleString("es-GT"));if(!a&&!b)return`<span class="kc">Sin datos todavía</span>`;if(!b)return`<span class="kc">${esc(cap(prev))}: 0</span>`;
   if(!a)return`<span class="kc">${esc(cap(prev))}: ${fmt(b)}</span>`;
@@ -2759,7 +2781,7 @@ function gHeat(weeks){
   const t0=dayStart(Date.now()),w0=weekStart(Date.now())-(weeks-1)*7*864e5,cells=[];
   const byDay={};S.logs.forEach(l=>{const k=dayStart(logT(l));(byDay[k]=byDay[k]||[]).push(l)});
   for(let w=0;w<weeks;w++)for(let d=0;d<7;d++){const x=new Date(w0);x.setDate(x.getDate()+w*7+d);const t=x.getTime(),ls=byDay[t]||[];
-    const m=ls.reduce((a,l)=>a+(l.dur||(l.q?45:0)),0),lv=!ls.length?0:m>=60?4:m>=40?3:m>=20?2:1;
+    const m=ls.reduce((a,l)=>a+(l.q&&!l.dur?45:logMin(l)),0),lv=!ls.length?0:m>=60?4:m>=40?3:m>=20?2:1;
     const tip=`<b>${esc(cap(x.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short"})))}</b> · ${ls.length?esc(ls.map(dayLbl).join(", "))+(m?` · ${m} min`:""):t>t0?"todavía no llega":"no entrenaste"}`;
     cells.push(`<button class="heat-c l${lv}${t===t0?" today":""}${t>t0?" fut":""}" data-act="gtip" data-tip="${tip}" style="--i:${w}" aria-label="${esc(tip.replace(/<[^>]+>/g,""))}"></button>`)}
   return `<div class="heat"><div class="heat-d"><span>D</span><span></span><span>M</span><span></span><span>J</span><span></span><span>S</span></div><div class="heat-g" style="--w:${weeks}">${cells.join("")}</div></div>
@@ -2853,7 +2875,7 @@ function renderProgress(){
   <button class="big ghost" data-act="daily" style="width:100%;margin-top:${health.length?12:0}px">${ic("plus",20)} Anotar sueño, pasos o peso</button>
   ${progBest()}
   <div class="sec-t">Historial</div>
-  ${logs.length?`<div class="group">${logs.map(l=>`<button class="row" data-act="log" data-id="${l.id}"><span class="ico" style="--c:${dayColor(l)}">${l.day==="cardio"?dayIc("cardio"):ic("dumbbell",18)}</span><span class="name">${esc(dayLbl(l))}<small>${cap(dateLbl(l.d))}</small></span><span class="meta">${l.q?"registrado":l.dur+" min"}</span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>`).join("")}</div>`:
+  ${logs.length?`<div class="group">${logs.map(l=>`<button class="row" data-act="log" data-id="${l.id}"><span class="ico" style="--c:${dayColor(l)}">${l.day==="cardio"?dayIc("cardio"):ic("dumbbell",18)}</span><span class="name">${esc(dayLbl(l))}<small>${cap(dateLbl(l.d))}</small></span><span class="meta">${l.q?"registrado":logMin(l)+" min"}</span>${ic("chev",18).replace("<svg",'<svg class="chev"')}</button>`).join("")}</div>`:
    `<div class="empty"><div class="thumb">${ic("flag",36)}</div><b>Todavía no hay entrenos</b>Cuando termines el primero, aparece acá.</div>`}`;
   countUp(view);
 }
@@ -2864,7 +2886,7 @@ function progBest(){
 }
 function logSheet(id){
   const l=S.logs.find(x=>x.id===id);if(!l)return;
-  openSheet(`<h2>${esc(dayLbl(l))}</h2><p class="sub">${cap(dateLbl(l.d))}${l.q?" · registro rápido":" · "+l.dur+" min"}</p>
+  openSheet(`<h2>${esc(dayLbl(l))}</h2><p class="sub">${cap(dateLbl(l.d))}${l.q?" · registro rápido":" · "+logMin(l)+" min"}</p>
    ${l.q?`<div class="chips">${logGroups(l).map(g=>`<span class="chip sm"><i class="gdot" style="background:${GROUPS[g].c}"></i>${GROUPS[g].n}</span>`).join("")}</div>`:""}
    ${l.ex.length?`<div class="group">${l.ex.map(e=>`<div class="row ex-row">${EX[e.id]?thumb(e.id):""}<span class="name">${esc(EX[e.id]?EX[e.id].n:e.id)}<small>${e.s.map(s=>EX[e.id]&&EX[e.id].r?`${fmtW(s.w)}${eU(e)}×${s.r}`:`${s.r}${EX[e.id]?uRs(EX[e.id]):""}`).join(" · ")}</small></span><span class="meta">${({facil:"Fácil",justo:"Justo",limite:"Al límite"})[e.f]||""}</span></div>`).join("")}</div>`:""}
    <div id="delZone" style="margin-top:16px"><button class="big ghost" data-act="log-del-ask" style="width:100%;color:var(--bad)">${ic("trash",18)} Borrar este entreno</button></div>`);
@@ -2890,7 +2912,7 @@ function renderProfile(){
   <div class="sec-t">Ajustes</div>
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
     <div><div class="field-t" style="margin-top:0">Unidad de peso</div><div class="seg">${["lb","kg"].map(u=>`<button aria-selected="${p.unit===u}" data-act="unit" data-v="${u}">${u==="lb"?"Libras (lb)":"Kilos (kg)"}</button>`).join("")}</div></div>
-    <div><div class="field-t" style="margin-top:0">Apariencia</div><div class="seg">${[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].map(([v,l])=>`<button aria-selected="${th===v}" data-act="theme" data-v="${v}">${l}</button>`).join("")}</div></div>
+    <div><div class="field-t" style="margin-top:0">Apariencia</div><div class="seg">${[["auto","Auto"],["light","Claro"],["dark","Oscuro"]].map(([v,l])=>`<button aria-selected="${th===v}" data-act="theme" data-v="${v}">${l}</button>`).join("")}</div></div>
   </div>
   <div class="sec-t">Respaldo</div>
   ${accountHTML()}

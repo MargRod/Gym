@@ -1,7 +1,7 @@
 {
   "name": "YAK",
   "short_name": "YAK",
-  "description": "Tu guía para el gimnasio: rutina por grupos musculares, cómo se hace cada ejercicio y cuánto cargar.",
+  "description": "Qué entrenar hoy, en qué máquina, cómo se hace y cuánto cargar.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

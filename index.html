@@ -2324,7 +2324,9 @@ async function fbPush(){
   const m=remote?mergeState(S,remote):S;
   const changed=JSON.stringify(m)!==JSON.stringify(S);
   if(changed){S=m;P.set("state",S);if(location.hash.indexOf("sesion")<0)route()}
-  if(!remote||JSON.stringify(m)!==JSON.stringify(remote))await fb.F.setDoc(fb.doc,{gym:{s:clone(m),t:Date.now()}},{merge:true});
+  if(!remote||JSON.stringify(m)!==JSON.stringify(remote)){const g2={s:clone(m),t:Date.now()};
+    // updateDoc reemplaza gym entero (setDoc+merge deja vivos los campos que borraste); si el documento aún no existe, se crea
+    try{await fb.F.updateDoc(fb.doc,{gym:g2})}catch(e){if(e&&e.code==="not-found")await fb.F.setDoc(fb.doc,{gym:g2},{merge:true});else throw e}}
 }
 function fbAttach(u){
   P.set("fbOn",true);
@@ -2734,7 +2736,7 @@ function closeSheetQuiet(){if(!$("#sheet").classList.contains("show")){if(!$("#s
 $("#scrim").addEventListener("click",closeSheet);
 (function sheetDrag(){ // bajar la hoja con el dedo; si se suelta rápido hacia abajo, también se cierra
   const sh=$("#sheet");let y0=null,dy=0,t0=0,on=false;
-  sh.addEventListener("touchstart",e=>{if($("#sheetIn").scrollTop>0&&!e.target.closest(".grab"))return;y0=e.touches[0].clientY;dy=0;t0=Date.now();on=false},{passive:true});
+  sh.addEventListener("touchstart",e=>{if(e.target.closest(".wheel-in,.wheel"))return; /* girar la rueda NO es bajar la hoja */ if($("#sheetIn").scrollTop>0&&!e.target.closest(".grab"))return;y0=e.touches[0].clientY;dy=0;t0=Date.now();on=false},{passive:true});
   sh.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>6)on=true;if(on){const d=Math.max(0,dy);sh.style.transition="none";sh.style.transform=`translateY(${d}px)`;$("#scrim").style.opacity=String(Math.max(.2,1-d/500))}},{passive:true});
   sh.addEventListener("touchend",()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);sh.style.transition="";$("#scrim").style.opacity="";
     if(on&&(dy>120||v>.7))closeSheet();else sh.style.transform="";y0=null;on=false},{passive:true});
@@ -4517,8 +4519,9 @@ document.addEventListener("click",e=>{
     case"hc-off":hcOff();break;
     case"dl-del":{const o=S.daily[DL.k];if(o){const fromH=(o.h||[]).includes(DL.tab);delete o[DL.tab];
       // si venía del teléfono, se recuerda que lo borraste: el teléfono no lo vuelve a llenar ese día
-      if(o.h){o.h=o.h.filter(x=>x!==DL.tab);if(!o.h.length)delete o.h}if(fromH){o.hx=[...new Set([...(o.hx||[]),DL.tab])];o.t=Date.now()}
-      if(!["bw","sleep","steps"].some(k=>o[k]!=null)&&!o.hx)delete S.daily[DL.k]}save();closeSheet();route();toast("Borrado");break;}
+      if(o.h){o.h=o.h.filter(x=>x!==DL.tab);if(!o.h.length)delete o.h}if(fromH)o.hx=[...new Set([...(o.hx||[]),DL.tab])];o.t=Date.now();
+      // 4-dic: borrar un día deja una lápida (con t nuevo) y no un hueco: el hueco se re-llenaba solo desde la cuenta al sincronizar
+      if(!["bw","sleep","steps"].some(k=>o[k]!=null)&&!o.hx)S.daily[DL.k]={bw:null,sleep:null,steps:null,h:[],hx:[],t:Date.now()}}save();closeSheet();route();toast("Borrado");break;}
     case"prog-per":P.set("progPer",+v);renderProgress();break;
     case"gtip":gTip(b);break;
     case"prog-tab":P.set("progTab",v);renderProgress();enterFx();break;
@@ -4630,7 +4633,12 @@ applyTheme();
 route();
 initSync();
 if(!inClaude()&&P.get("fbOn",false))loadFirebase().catch(()=>{});
-if(NATIVE){hcSync(true);document.addEventListener("visibilitychange",()=>{if(!document.hidden){hcSync();barsSync()}})
+if(NATIVE){ /* atrás del teléfono: cierra la hoja; si no hay, vuelve a la pantalla anterior; en Hoy, deja la app en segundo plano */
+ try{NP("App").addListener("backButton",()=>{const sh=$("#sheet");
+  if(sh&&!sh.hidden&&sh.classList.contains("show")){closeSheet();return}
+  const h=location.hash||"#/";if(h==="#/"||h==="#"||h===""||!history.length||history.length<2){NP("App").minimizeApp();return}
+  history.back()})}catch(e){}
+ hcSync(true);document.addEventListener("visibilitychange",()=>{if(!document.hidden){hcSync();barsSync()}})
   // las barras del teléfono toman el color de lo que hay en cada borde (pantalla, hoja abierta, tema)
   let bt=0,bt2=0;const later=()=>{clearTimeout(bt);clearTimeout(bt2);bt=setTimeout(barsSync,420);bt2=setTimeout(barsSync,950)};
   document.addEventListener("click",later,true);addEventListener("hashchange",later);

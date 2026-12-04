@@ -57,6 +57,10 @@ a{color:inherit}
 #ring b{font-family:Bungee;font-size:11px;color:var(--l);opacity:0;transition:opacity .2s}
 #ring.big{width:86px;height:86px;background:var(--k);border-color:var(--k)}#ring.big b{opacity:1}
 #ring.hide,#cur.hide{opacity:0}
+/* 4-dic: los textos del héroe eran oscuros y la lupa es oscura → desaparecían. Cada uno tiene un gemelo CLARO dentro de la lupa. */
+#lens .lc{color:var(--n)}#lens .tr.lc{color:var(--pc)}#lens .tr.lc b{color:var(--n)}#lens .tag.lc{color:var(--pc)}
+#lens .scr.lc{border-color:var(--pc)}#lens .scr.lc i{background:var(--n)}
+.bar .wm.inl{color:var(--n)}.bar .mk.inl path{fill:var(--n)}.bar .cta.inl{background:var(--n);color:var(--k)}
 /* ── barra ────────────────────────────── */
 .bar{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 36px;pointer-events:none}
 .bar>*{pointer-events:auto}
@@ -80,9 +84,9 @@ body.go .bodyA path{stroke-dashoffset:0;fill-opacity:1}
 .bodyA .k path{fill:#EFE9DF}
 .bodyB path{fill:#3A332E;stroke:var(--k);stroke-width:2.2}.bodyB .p path{fill:var(--l)}.bodyB .k path{fill:#2B2622}
 .bodyB g.hot path{fill:#E8FF8A}
-#lens{position:absolute;inset:0;background:var(--k);clip-path:circle(0px at 50% 50%);pointer-events:none}
+#lens{position:absolute;inset:0;z-index:4;background:var(--k);clip-path:circle(0px at 50% 50%);pointer-events:none}
 #lens .lt{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);font-size:46vw;color:#2B2622;white-space:nowrap}
-#lring{position:absolute;left:0;top:0;border:1.5px solid var(--l);border-radius:50%;pointer-events:none;box-shadow:0 0 18px rgba(198,244,50,.35),inset 0 0 18px rgba(198,244,50,.2);opacity:0}
+#lring{position:absolute;z-index:5;left:0;top:0;border:1.5px solid var(--l);border-radius:50%;pointer-events:none;box-shadow:0 0 18px rgba(198,244,50,.35),inset 0 0 18px rgba(198,244,50,.2);opacity:0}
 #hero .cnr{position:absolute;font-size:14px;line-height:1.45;max-width:300px;z-index:3;opacity:0;transform:translateY(16px);transition:opacity .8s 1s,transform .8s 1s var(--ease)}
 body.go #hero .cnr{opacity:1;transform:none}
 #hero .tl{left:36px;bottom:34px}#hero .tl .B{font-size:30px;line-height:1}
@@ -92,7 +96,7 @@ body.go #hero .cnr{opacity:1;transform:none}
 #hero .scr{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid var(--p);border-radius:12px;z-index:3}
 #hero .scr i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--k);animation:sc 1.6s infinite}
 @keyframes sc{0%{transform:none;opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
-.mtag{position:absolute;z-index:4;font-family:Bungee;font-size:12px;background:var(--k);color:var(--l);padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .25s;white-space:nowrap;pointer-events:none}
+.mtag{position:absolute;z-index:6;font-family:Bungee;font-size:12px;background:var(--k);color:var(--l);padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .25s;white-space:nowrap;pointer-events:none}
 .mtag small{display:block;font-family:Rubik;font-size:11px;color:var(--pc);text-transform:none;margin-top:2px}
 /* ── 2 marquesina + firma ─────────────── */
 #mq{height:72vh;min-height:460px;background:var(--k);display:grid;place-items:center}
@@ -344,10 +348,15 @@ document.addEventListener('mouseenter',()=>{$('#cur').classList.remove('hide');$
 function sweep(){const b=H.getBoundingClientRect(),p=k=>{const r=$('#figA g[data-m='+k+']').getBoundingClientRect();return[r.x-b.x+r.width*.5,r.y-b.y+r.height*.45,k]};
  const pts=[p('chest'),p('abs'),p('quadriceps'),p('calves')];let i=0;ltr=Math.min(120,innerWidth*.28);
  const step=()=>{if(i>=pts.length){ltr=0;setHot(null);return}const[x,y,k]=pts[i++];ltx=x;lty=y;setTimeout(()=>setHot(k,x,y),350);setTimeout(step,1100)};step()}
+if(TOUCH)$('#hint').textContent='TOCA EL CUERPO';
+$$('#heroIn>.cnr,#heroIn>.scr').forEach(n=>{const c=n.cloneNode(true);c.id='';c.classList.add('lc');c.setAttribute('aria-hidden','true');LE.appendChild(c)});
+const BAR=$$('.bar .wm,.bar .mk,.bar .cta');
+function barInLens(){const hb=H.getBoundingClientRect(),cx=lx+hb.left,cy=ly+hb.top,on=lr>2&&hb.bottom>0&&!document.body.classList.contains('dk');
+ BAR.forEach(e=>{let h=false;if(on){const r=e.getBoundingClientRect(),dx=Math.max(r.left-cx,0,cx-r.right),dy=Math.max(r.top-cy,0,cy-r.bottom);h=dx*dx+dy*dy<lr*lr}e.classList.toggle('inl',h)})}
 if(TOUCH){$('#hint').textContent='TOCA EL CUERPO';if(!RM)setTimeout(sweep,2000)}
 H.addEventListener('touchstart',e=>{const t=e.touches[0],b=H.getBoundingClientRect();ltx=t.clientX-b.left;lty=t.clientY-b.top;ltr=Math.min(120,innerWidth*.28);setTimeout(()=>setHot(hitBody(t.clientX,t.clientY),ltx,lty),60)},{passive:true});
 window.__lens=(px,py,rad)=>{ltx=lx=px;lty=ly=py;ltr=lr=rad;drawLens();const b=H.getBoundingClientRect();setHot(rad?hitBody(px+b.left,py+b.top):null,px,py)};
-function drawLens(){LE.style.clipPath=`circle(${lr}px at ${lx}px ${ly}px)`;const d=lr*2;LR.style.cssText=`width:${d}px;height:${d}px;transform:translate(${lx-lr}px,${ly-lr}px);opacity:${clamp(lr/40)}`}
+function drawLens(){LE.style.clipPath=`circle(${lr}px at ${lx}px ${ly}px)`;const d=lr*2;LR.style.cssText=`width:${d}px;height:${d}px;transform:translate(${lx-lr}px,${ly-lr}px);opacity:${clamp(lr/40)}`;barInLens()}
 /* ── marquesina: la velocidad sigue al scroll ── */
 const R1=$('#r1'),R2=$('#r2'),TXT='<span>Tu ritmo ·</span><span>Tu cima ·</span>';R1.innerHTML=R2.innerHTML=TXT.repeat(6);
 let mqx=0,vel=0,lastY=scrollY;

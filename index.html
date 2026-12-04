@@ -1230,6 +1230,10 @@ body{font-weight:400;letter-spacing:-.005em}
 .dl-wh .wheel li small{font-size:.45em;color:var(--text2);letter-spacing:0}
 .dl-cmp{align-self:center;display:flex;justify-content:center;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px auto 0;padding:10px 16px;border-radius:20px;background:var(--card);font-size:14px;color:var(--text2)}
 .dl-cmp b{font-weight:600;color:var(--text)}
+/* app de Android: llenar pasos y sueño desde Health Connect (4-dic) */
+.dl-hc{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;height:40px;padding:0 16px;border-radius:20px;background:none;border:1px solid var(--sep);color:var(--text);font:inherit;font-size:14px;font-weight:600}
+.dl-hc[hidden]{display:none}
+.dl-hc-off{display:block;margin:8px auto 0;font-size:13px;font-weight:400;color:var(--text2)}
 .dl-cmp[hidden]{display:none}
 .dl-save{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:18px;border-radius:28px;background:var(--ink);color:var(--on-ink);font:inherit;font-weight:600;font-size:15px;border:0}
 /* la rueda de Anotar muestra 5 renglones como la maqueta (la del alta muestra 3: esa no se toca) */
@@ -2215,6 +2219,7 @@ const I={
   edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',chart:'<path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v16h16"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
   steps:'<path d="M8 17c-1.8 0-3-1.6-3-4s1.1-5 2.6-5S10 10.3 10 12.8 9.8 17 8 17zM5.8 19.5h4.4"/><path d="M16 13c-1.8 0-2.8-1.6-2.8-4s1.1-5 2.6-5S18.4 6.3 18.4 8.8 17.8 13 16 13zM13.8 15.5h4.4"/>',
   scale:'<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.5 10a4.8 4.8 0 017 0L12 12.5"/>',
   fire:'<path d="M12 22c4 0 7-2.8 7-7 0-3.5-2.2-6-4.3-8-.4 2.2-1.6 3.6-3.2 4.3.4-3.4-.8-6.7-3.5-9.3C8 6 5 9 5 15c0 4.2 3 7 7 7z"/>'
@@ -2333,6 +2338,11 @@ function fbDetach(){if(!sync.user)return;sync.user=null;sync.push=null;sync.stat
 function refreshAccount(){if(location.hash.indexOf("perfil")>=0)renderProfile();else if(!S.done)renderOnboard()}
 async function googleLogin(){
   let p;
+  if(NATIVE){// en la app de Android Google no deja abrir su ventana adentro: se entra con la cuenta del teléfono
+    try{const f=fb||await loadFirebase();await nativeGoogle(f)}
+    catch(e){const m=String((e&&(e.code||e.message))||"");if(/cancel/i.test(m))return;loginError(e)}
+    return;
+  }
   try{
     const f=fb||await loadFirebase();
     p=new f.A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
@@ -2348,8 +2358,69 @@ async function googleLogin(){
     loginError(e);
   }
 }
-function loginError(e){const c=(e&&e.code)||"";console.error(e);toast("No se pudo iniciar sesión"+(c?" ("+c.replace("auth/","")+")":""))}
-async function googleLogout(){try{await fb.A.signOut(fb.auth)}catch(e){}P.set("fbOn",false);fbDetach();toast("Sesión cerrada. Tus datos siguen en este teléfono.")}
+/* ---------- App de Android (Capacitor, 4-dic-2026) ----------
+   Es esta misma web empaquetada (app-android/). Hace dos cosas que la web no puede:
+   1) Entrar con Google: Google no deja su ventana dentro de una app → se entra con la cuenta del teléfono
+      (plugin SocialLogin) y ese pase se le da a Firebase. Necesita el ID del cliente WEB de biblia-216ae.
+   2) Leer pasos y sueño de Health Connect (plugin Health). Solo LEE: nunca escribe en Health Connect.
+   Los plugins llegan en window.Capacitor.Plugins (la app no usa bundler). */
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const NP=n=>NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins[n]:null;
+const GOOGLE_WEB_CLIENT="391815533724-2nh12tobr6d3poftect171aa123uunll.apps.googleusercontent.com";// ID del cliente WEB (termina en .apps.googleusercontent.com): Firebase → Authentication → Google
+async function nativeGoogle(f){
+  if(!GOOGLE_WEB_CLIENT)throw{code:"falta-configurar"};
+  const SL=NP("SocialLogin");await SL.initialize({google:{webClientId:GOOGLE_WEB_CLIENT}});
+  const r=await SL.login({provider:"google",options:{forcePrompt:true}});
+  const tok=r&&r.result&&r.result.idToken;if(!tok)throw{code:"sin-pase"};
+  await f.A.signInWithCredential(f.auth,f.A.GoogleAuthProvider.credential(tok));
+}
+// color de fondo visible en un punto de la pantalla (sube por los padres hasta uno que no sea transparente)
+function bgAt(x,y){let e=document.elementFromPoint(x,y);
+  while(e&&e.nodeType===1){const c=getComputedStyle(e).backgroundColor,m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5))return"#"+m.slice(0,3).map(v=>(+v|0).toString(16).padStart(2,"0")).join("");e=e.parentElement}
+  const m=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);return m?"#"+m.slice(0,3).map(v=>(+v|0).toString(16).padStart(2,"0")).join(""):"#1e1a17"}
+let barsLast="";
+function barsSync(){const B=NP("YakBars");if(!B)return;const top=bgAt(innerWidth/2,1),bottom=bgAt(innerWidth/2,innerHeight-2);
+  if(top+bottom===barsLast)return;barsLast=top+bottom;B.set({top,bottom}).catch(()=>{})}
+// Pasos y sueño del teléfono. Regla: lo que anotaste A MANO no se pisa; lo que vino del teléfono (marcado en o.h) sí se actualiza.
+const hcOn=()=>NATIVE&&P.get("hcOn",false);
+let hcLast=0,hcBusy=false;
+async function hcConnect(){
+  const H=NP("Health");if(!H)return;
+  let av={available:false};try{av=await H.isAvailable()}catch(e){}
+  if(!av.available){toast("Tu teléfono necesita «Health Connect» (está en la Play Store)");return}
+  try{await H.requestAuthorization({read:["steps","sleep"],write:[]})}catch(e){}
+  let st=null;try{st=await H.checkAuthorization({read:["steps","sleep"],write:[]})}catch(e){}
+  const ok=st&&st.readAuthorized||[];
+  if(!ok.length){toast("Sin permiso: no puedo leer tus pasos ni tu sueño");return}
+  P.set("hcOn",true);hcLast=0;const n=await hcSync(true);
+  toast(n?`Listo · traje ${n} día${n>1?"s":""} del teléfono`:"Listo · tus pasos y sueño se llenan solos");
+  if($("#dlHint"))dlTab(DL.tab);
+}
+function hcOff(){P.set("hcOn",false);toast("Ya no leo del teléfono · lo anotado se queda");if($("#dlHint"))dlTab(DL.tab)}
+async function hcSync(force){
+  if(!hcOn()||hcBusy||(!force&&Date.now()-hcLast<60e3))return 0;
+  const H=NP("Health");if(!H)return 0;hcBusy=true;hcLast=Date.now();
+  const got={};// dk → {steps, sleep}
+  const end=new Date(),start=new Date(dayStart(Date.now())-13*864e5);
+  try{const r=await H.queryAggregated({dataType:"steps",startDate:start.toISOString(),endDate:end.toISOString(),bucket:"day",aggregation:"sum"});
+    (r.samples||[]).forEach(b=>{const v=Math.round(b.value||0);if(v>0)(got[dk(new Date(b.startDate))]||(got[dk(new Date(b.startDate))]={})).steps=v})}catch(e){console.warn("hc pasos",e)}
+  try{const r=await H.readSamples({dataType:"sleep",startDate:new Date(start.getTime()-864e5).toISOString(),endDate:end.toISOString(),limit:200});
+    const mins={};(r.samples||[]).forEach(x=>{// la noche cuenta para el día en que te despiertas («cuánto dormiste anoche»)
+      const m=x.stages&&x.stages.length?x.stages.filter(g=>g.stage!=="awake"&&g.stage!=="inBed").reduce((a,g)=>a+g.durationMinutes,0):(x.value||0);
+      const k=dk(new Date(x.endDate));mins[k]=(mins[k]||0)+m});
+    Object.entries(mins).forEach(([k,m])=>{if(m>=60&&kT(k)>=start.getTime())(got[k]||(got[k]={})).sleep=Math.round(m/60*100)/100})}catch(e){console.warn("hc sueño",e)}
+  let days=0;
+  Object.entries(got).forEach(([k,g])=>{
+    const o=Object.assign({},S.daily[k]||{}),h=new Set(o.h||[]);let ch=false;
+    for(const f of ["steps","sleep"])if(g[f]!=null&&!(o.hx||[]).includes(f)&&(o[f]==null||h.has(f))&&o[f]!==g[f]){o[f]=g[f];h.add(f);ch=true}
+    if(ch){o.h=[...h];o.t=Date.now();S.daily[k]=o;days++}
+  });
+  hcBusy=false;
+  if(days){save();if(!$("#sheet").classList.contains("show")&&!S.active)route()}
+  return days;
+}
+function loginError(e){const c=(e&&e.code)||"";console.error(e);toast(c==="falta-configurar"?"Entrar con Google todavía no está listo en esta app":"No se pudo iniciar sesión"+(c?" ("+c.replace("auth/","")+")":""))}
+async function googleLogout(){try{await fb.A.signOut(fb.auth)}catch(e){}if(NATIVE)try{await NP("SocialLogin").logout({provider:"google"})}catch(e){}P.set("fbOn",false);fbDetach();toast("Sesión cerrada. Tus datos siguen en este teléfono.")}
 const G_LOGO='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 function accountHTML(){
   if(inClaude())return"";
@@ -2986,6 +3057,7 @@ function dailySheet(t,tab){
    <div class="dl-tabs" role="group" aria-label="Qué anotar">${Object.keys(DLT).map(f=>`<button class="press" data-act="dl-tab" data-v="${f}" aria-pressed="${f===DL.tab}">${DLT[f]}</button>`).join("")}</div>
    <div class="dl-days" id="dlDays">${days.map(d=>`<button class="press${dk(d.t)===DL.k?" on":""}" data-act="dl-day" data-v="${d.t}">${d.l}</button>`).join("")}</div>
    <p class="dl-hint" id="dlHint"></p>
+   <button class="dl-hc press" data-act="hc-on" id="dlHc" hidden></button>
    <div class="wheel-in dl-wh"><div class="wheel-band"></div><div class="wheel" id="dlWheel" tabindex="0" role="listbox" aria-labelledby="dlHint"></div></div>
    <div class="dl-cmp" id="dlCmp" hidden></div>
    <button class="dl-save press" data-act="dl-save" id="dlSave"></button>
@@ -3000,7 +3072,13 @@ function dlTab(f){
   else if(f==="bw"){const lb=lastOf("bw",t-864e5);hint=`Tu peso ${dw}`+(lb?(relDay(kT(lb.k))==="ayer"?" · arranca en el de ayer":" · arranca en tu último peso"):"")}
   else if(f==="sleep")hint=when==="hoy"?"Cuánto dormiste anoche":`Tu sueño ${dw}`;
   else hint=`Tus pasos ${dw}`;
+  const fromPhone=(cur.h||[]).includes(f)&&cur[f]!=null;
+  if(fromPhone)hint=`Del teléfono: ${dlTxt(f,cur[f])} · se actualiza solo`;
+  else if(hcOn()&&f!=="bw"&&cur[f]==null)hint=`Se llena solo con lo que cuente tu teléfono · o anótalo aquí`;
   $("#dlHint").textContent=hint;
+  const hb=$("#dlHc");if(hb){const show=NATIVE&&f!=="bw";hb.hidden=!show;
+    if(show){const on=hcOn();hb.dataset.act=on?"hc-off":"hc-on";hb.className="press "+(on?"link-btn dl-hc-off":"dl-hc");
+      hb.innerHTML=on?"Dejar de leer del teléfono":`${ic("phone",18)}<span>Llenar solo, desde el teléfono</span>`}}
   // borrar solo lo de ESTA pestaña (antes «Borrar lo de este día» se llevaba también el sueño y los pasos)
   const del=$("#dlDel");del.hidden=cur[f]==null;del.textContent=`Borrar ${f==="bw"?"el peso":f==="sleep"?"el sueño":"los pasos"} ${dw}`;
   const vals=dlVals(f),w0=$("#dlWheel"),w=w0.cloneNode(false);w0.replaceWith(w);
@@ -3038,7 +3116,8 @@ function wheelOn(w,k,onPick){
 function saveDaily(){
   // se guarda lo que se ve en la rueda + lo que se movió en las otras pestañas; lo demás del día queda como estaba
   const f=DL.tab,keep=Object.assign({},S.daily[DL.k]||{}),o=Object.assign(keep,{t:Date.now()});
-  new Set([f,...DL.touched]).forEach(k=>{o[k]=k==="steps"?Math.round(DL.v[k]):Math.round(DL.v[k]*100)/100});
+  new Set([f,...DL.touched]).forEach(k=>{o[k]=k==="steps"?Math.round(DL.v[k]):Math.round(DL.v[k]*100)/100;if(o.h)o.h=o.h.filter(x=>x!==k)});
+  if(o.h&&!o.h.length)delete o.h;
   if(o.bw!=null){const kg=U()==="lb"?o.bw*.4536:o.bw;if(kg<30||kg>300){toast(`Revisa tu peso: ${fmtW(o.bw)} ${U()} parece un error`);return}}
   S.daily[DL.k]=o;
   let msg="Guardado";const lb=lastBw();if(o.bw!=null&&lb&&lb.k===DL.k&&o.bw!==S.prof.w){S.prof.w=o.bw;msg="Guardado · actualicé tu peso del perfil"}
@@ -4434,7 +4513,12 @@ document.addEventListener("click",e=>{
     case"dl-day":dailySheet(+v,DL.tab);break;
     case"dl-tab":dlTab(v);break;
     case"dl-save":saveDaily();break;
-    case"dl-del":{const o=S.daily[DL.k];if(o){delete o[DL.tab];if(!["bw","sleep","steps"].some(k=>o[k]!=null))delete S.daily[DL.k]}save();closeSheet();route();toast("Borrado");break;}
+    case"hc-on":hcConnect();break;
+    case"hc-off":hcOff();break;
+    case"dl-del":{const o=S.daily[DL.k];if(o){const fromH=(o.h||[]).includes(DL.tab);delete o[DL.tab];
+      // si venía del teléfono, se recuerda que lo borraste: el teléfono no lo vuelve a llenar ese día
+      if(o.h){o.h=o.h.filter(x=>x!==DL.tab);if(!o.h.length)delete o.h}if(fromH){o.hx=[...new Set([...(o.hx||[]),DL.tab])];o.t=Date.now()}
+      if(!["bw","sleep","steps"].some(k=>o[k]!=null)&&!o.hx)delete S.daily[DL.k]}save();closeSheet();route();toast("Borrado");break;}
     case"prog-per":P.set("progPer",+v);renderProgress();break;
     case"gtip":gTip(b);break;
     case"prog-tab":P.set("progTab",v);renderProgress();enterFx();break;
@@ -4546,7 +4630,12 @@ applyTheme();
 route();
 initSync();
 if(!inClaude()&&P.get("fbOn",false))loadFirebase().catch(()=>{});
-if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.claude){
+if(NATIVE){hcSync(true);document.addEventListener("visibilitychange",()=>{if(!document.hidden){hcSync();barsSync()}})
+  // las barras del teléfono toman el color de lo que hay en cada borde (pantalla, hoja abierta, tema)
+  let bt=0,bt2=0;const later=()=>{clearTimeout(bt);clearTimeout(bt2);bt=setTimeout(barsSync,420);bt2=setTimeout(barsSync,950)};
+  document.addEventListener("click",later,true);addEventListener("hashchange",later);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later);barsSync();setTimeout(barsSync,1200)}
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.claude&&!NATIVE){
   const sw=navigator.serviceWorker;let had=!!sw.controller;
   sw.register("sw.js").then(reg=>{
     // la app del teléfono queda abierta días: al volver a ella se fija si hay versión nueva

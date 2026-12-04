@@ -467,10 +467,9 @@ window.__frame=()=>frame(performance.now());
   c1.onclick=e=>{e.preventDefault();const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done("Link copiado"),()=>prompt("Copia el link:",u))};return}
  if(ios){c1.textContent="Agregar a mi iPhone";c1.onclick=e=>{e.preventDefault();show("v-ios");$('#v-ios').scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})};
   if(/CriOS|FxiOS|EdgiOS/.test(ua))$('#iosShare').textContent="En Chrome está arriba, en la barra de la dirección.";return}
- if(android){let ev=null;c1.textContent="Descargar para Android";c1.href="gym-guia.apk";c1.setAttribute("download","");c1.onclick=()=>{if(ev)return;show("v-android")};
-  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c1.textContent="Instalar";c1.removeAttribute("download");
-   c1.onclick=async x=>{x.preventDefault();if(!ev)return;ev.prompt();const r=await ev.userChoice;if(r.outcome==="accepted")done("¡Instalada! Búscala en tu inicio");ev=null}});
-  addEventListener("appinstalled",()=>done("¡Instalada! Búscala en tu inicio"));return}
+ if(android){c1.textContent="Descargar para Android";c1.href="gym-guia.apk";c1.setAttribute("download","");c1.onclick=()=>show("v-android");
+  // en Android SIEMPRE la app de verdad (lee pasos y sueño); nunca la instalación del navegador
+  addEventListener("beforeinstallprompt",e=>e.preventDefault());return}
  // compu: el código para pasarla al teléfono; el botón principal la abre aquí
  show("v-desktop");c1.hidden=true;c2.className="a1 mg";bc.textContent="Usar ahora";bc.href="./";
 })();

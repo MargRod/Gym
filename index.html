@@ -1240,9 +1240,14 @@ body{font-weight:400;letter-spacing:-.005em}
 .dl-wh .wheel{height:300px}
 .dl-wh .wheel ol{padding:118px 0}
 .dl-wh .wheel-band{top:118px}
-/* pantallas bajas: rueda de 3 renglones y Guardar siempre a la vista (fijo abajo, como la maqueta) */
-.dl-save{position:sticky;bottom:10px;z-index:2}
-@media (max-height:740px){.dl-wh .wheel{height:236px}.dl-wh .wheel ol{padding:86px 0}.dl-wh .wheel-band{top:86px}.dl-hint{margin-top:12px}}
+/* Guardar y Borrar van juntos y fijos al pie: con Borrar suelto debajo de un Guardar fijo, quedaba cortado fuera de la pantalla (4-dic).
+   En pantallas de teléfono (hasta 920 de alto) la rueda muestra 3 renglones para que todo entre sin deslizar. */
+.dl-foot{position:sticky;bottom:0;z-index:2;margin-top:14px;padding-bottom:4px;background:var(--sheet);text-align:center}
+.dl-foot .dl-save{margin-top:0}
+.dl-foot .link-btn{display:block;margin:4px auto 0}
+.dl-foot .link-btn[hidden]{display:none}
+@media (max-height:920px){.dl-wh .wheel{height:192px}.dl-wh .wheel ol{padding:64px 0}.dl-wh .wheel-band{top:64px}.dl-hint{margin-top:10px}.dl-wh{margin-top:2px}.dl-cmp{margin-top:6px;padding:8px 14px}.dl-foot{margin-top:8px}.dl-hc-off{margin-top:4px}}
+@media (max-height:700px){.dl-tabs{margin-top:8px}.dl-days{margin-top:8px}.dl-hint{margin-top:6px}.dl-hc{margin-top:4px;height:34px}.dl-foot .dl-save{height:50px}}
 
 /* ===== YAK 3-dic · PASO 3 · ENTRENO (maqueta Entreno.dc.html) =====
    ✕ · DÍA (Bungee) · Terminar · una rayita por ejercicio · nombre + meta · tarjeta de series con la serie de ahora
@@ -2971,7 +2976,7 @@ function renderHome(){
       `${ids.length} ejercicios · <button class="yh-min press" data-act="time-sheet" aria-label="Cambiar el tiempo de hoy">${sessMin(ids)} min aprox. ▾</button>`,chips,
       `<button class="yh-go press" data-act="start" data-day="${nd.day}" data-si="${nd.si==null?"":nd.si}">${play}Empezar entreno</button>`);}
   view.innerHTML=`<header class="lt yh-hd"><div><div class="yh-date">${esc(dateShort(Date.now()).replace(",",""))}</div><h1 class="t-yak">Hoy</h1></div>
-    <div class="yh-btns"><button class="yh-b press" data-act="daily" data-k="bw" aria-label="Anotar peso, sueño o pasos">${PLUS_SVG}</button><a class="yh-b ink press" href="#/perfil" aria-label="Tu perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a></div></header>
+    <div class="yh-btns"><button class="yh-b press" data-act="daily" data-k="steps" aria-label="Anotar pasos, sueño o peso">${PLUS_SVG}</button><a class="yh-b ink press" href="#/perfil" aria-label="Tu perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a></div></header>
   ${weekStrip()}
   ${hero}
   <h2 class="yh-h2">Tu día</h2>
@@ -3032,7 +3037,8 @@ function healthCard(){
    Peso, sueño y pasos se anotan UNA vez al día → rueda (skill diseno-ux-ui, regla del video 8), nunca un campo
    vacío con un número gris de ejemplo. La rueda arranca en un valor real (lo ya anotado, o el último). */
 const DL={k:null,t:0,tab:"bw",v:{},touched:new Set()};
-const DLT={bw:"Peso",sleep:"Sueño",steps:"Pasos"};
+// MISMO orden que los anillos de Hoy (pasos · sueño · peso): cada cosa se queda en su lado en toda la app
+const DLT={steps:"Pasos",sleep:"Sueño",bw:"Peso"};
 // el último dato de ese tipo ANTES de (o en) el día t
 function lastOf(f,t){const ks=Object.keys(S.daily).filter(k=>S.daily[k][f]!=null&&k<=dk(t)).sort();return ks.length?{v:S.daily[ks[ks.length-1]][f],k:ks[ks.length-1]}:null}
 const kT=k=>new Date(k+"T00:00").getTime();
@@ -3062,8 +3068,8 @@ function dailySheet(t,tab){
    <button class="dl-hc press" data-act="hc-on" id="dlHc" hidden></button>
    <div class="wheel-in dl-wh"><div class="wheel-band"></div><div class="wheel" id="dlWheel" tabindex="0" role="listbox" aria-labelledby="dlHint"></div></div>
    <div class="dl-cmp" id="dlCmp" hidden></div>
-   <button class="dl-save press" data-act="dl-save" id="dlSave"></button>
-   <button class="link-btn" data-act="dl-del" id="dlDel" style="color:var(--bad)" hidden></button>`);
+   <div class="dl-foot"><button class="dl-save press" data-act="dl-save" id="dlSave"></button>
+   <button class="link-btn" data-act="dl-del" id="dlDel" style="color:var(--bad)" hidden></button></div>`);
   dlTab(DL.tab);
 }
 function dlTab(f){
@@ -3775,7 +3781,7 @@ function renderProgress(){
   setTabs("progreso");setDock(null);setBar({title:"Progreso"});
   const now=Date.now(),w0=weekStart(now),tab=P.get("progTab","semana");
   const rng=`${fdS(w0)} – ${fdS(w0+6*864e5)}`;
-  const TABS=[["semana","Tu semana"],["peso","Peso"],["fuerza","Fuerza"],["pasos","Pasos"],["sueno","Sueño"]];
+  const TABS=[["semana","Tu semana"],["fuerza","Fuerza"],["pasos","Pasos"],["sueno","Sueño"],["peso","Peso"]];
   let body="";
   if(tab==="semana"){
     const v=weekAxes(w0,now+1),pv=weekAxes(w0-7*864e5,w0),hasPrev=pv.any;
@@ -4003,6 +4009,7 @@ function convertUnit(to){
   const p=S.prof;if(p.unit===to)return;
   const f=to==="kg"?0.4536:1/0.4536;
   p.w=Math.round(p.w*f*10)/10;
+  Object.values(S.daily).forEach(o=>{if(o.bw!=null){o.bw=Math.round(o.bw*f*10)/10;o.t=Date.now()}});
   // los entrenos ya no se convierten: cada uno guarda su unidad (e.u) y se pasa al mostrarlo
   p.unit=to;
 }

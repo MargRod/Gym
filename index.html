@@ -88,11 +88,19 @@ svg{display:block}
 /* el contenedor de toda la app: es el que scrollea. Cuando sube una hoja se achica detrás, como en iOS. */
 .app{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);overscroll-behavior-y:contain;
   padding-bottom:calc(var(--tabh) + var(--safe-b) + 28px);transition:transform .5s var(--ease-ios),border-radius .5s var(--ease-ios)}
-.app.no-tabs{padding-bottom:calc(var(--safe-b) + 116px)}
+.app.no-tabs{padding-bottom:0}
+.app.no-tabs .wrap{padding-bottom:calc(var(--safe-b) + 116px)}/* 10-dic: mismo colchón, ahora DENTRO de la página: sin contenido abajo ya no hay scroll */
 .app.behind{transform:scale(.94);border-radius:18px;overflow:hidden}
 .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100dvh;background:var(--bg);
-  padding:calc(var(--safe-t) + var(--barh)) 16px 0}
-.pg-ghost{z-index:1;max-width:640px;background:var(--bg);padding:calc(var(--safe-t) + var(--barh)) 16px 0}
+  padding:calc(var(--safe-t) + var(--wtop)) 16px 0}
+.pg-ghost{z-index:1;max-width:640px;background:var(--bg);padding:calc(var(--safe-t) + var(--wtop)) 16px 0}
+/* 10-dic (Marg, video): el contenido arrancaba 44 px abajo aunque la barra de arriba estuviera vacía u oculta.
+   Ahora sube pegado a las notificaciones; con flecha ← el título va EN la fila de la flecha, a su derecha. */
+.app{--wtop:8px}
+.app.bk{--wtop:0px}
+.app.bk .wrap:not(:has(> .lt:first-child)){--wtop:var(--barh)}
+.app.bk .wrap>.lt:first-child{min-height:var(--barh);padding-left:50px;display:flex;flex-direction:column;justify-content:center}
+.bar{pointer-events:none}.bar .back:not(.off),.bar-actions>*,.bar.titled,.bar.always{pointer-events:auto}
 
 /* barra de arriba */
 .bar{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:var(--safe-t)}
@@ -420,7 +428,7 @@ a.big{text-decoration:none}
 .eq:not(.on) .pic-box{opacity:.5}
 
 /* bienvenida */
-.ob{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:150px;margin-top:calc(-1 * var(--barh))}
+.ob{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:150px;margin-top:calc(-1 * var(--wtop))}
 .ob-dots{display:flex;gap:6px;justify-content:center;padding:14px 0 6px}
 .ob-dots i{width:7px;height:7px;border-radius:4px;background:var(--fill2);transition:width .45s var(--spring),background .3s}
 .ob-dots i.on{width:22px;background:var(--accent)}
@@ -797,7 +805,8 @@ body{font-weight:400;letter-spacing:-.005em}
 .luces{display:none}
 .app,.wrap,.wrap.moving,.pg-ghost{background:var(--bg)}
 .wrap{padding-left:20px;padding-right:20px}
-.app:not(.no-tabs) .wrap{padding-bottom:110px}
+.app:not(.no-tabs){padding-bottom:0}
+.app:not(.no-tabs) .wrap{padding-bottom:calc(var(--tabh) + var(--safe-b) + 28px)}/* 10-dic: el colchón iba DOS veces (app 84 + wrap 110) → Hoy tenía 160 px de scroll sin nada abajo */
 
 /* superficies: blancas, muy redondas, sin sombras ni bordes */
 .wrap :is(.card,.group,.dcard,.goal,.sets,.stage,.opt,.warm,.feel,.rest-in,.big.ghost,.sth,.notebox){background:var(--card);
@@ -1691,6 +1700,247 @@ h1.pv-t{margin:2px 2px 0;font-size:clamp(28px,9vw,34px);line-height:1.05;text-wr
 .ent .yp-dots circle:nth-child(3){animation-delay:.49s}.ent .yp-dots circle:nth-child(4){animation-delay:.56s}
 .ent .yp-dots circle:nth-child(5){animation-delay:.63s}.ent .yp-dots circle:nth-child(6){animation-delay:.7s}
 @media (prefers-reduced-motion:reduce){.ent *{animation:none!important}}
+
+/* ===== YAK 10-dic · RANKING + ESTADOS (maqueta-3dic/comunidad_C.png + comunidad_D.png, elegida por Marg) =====
+   UNA pestaña: círculos de estados → grupos → tarjeta negra (lo único lima: su barra) → 4 rankings → lista → «Hoy en tu
+   grupo». Todos con foto de perfil. Tu fila queda pegada abajo cuando no se ve. */
+.rk-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rk-hd h1.t-yak{font-size:32px}
+.rk-load{padding:40px 0;text-align:center;color:var(--text2)}
+.rk-pf{position:relative;display:inline-grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#6E665D;color:#A49B90}
+.rk-pf svg{width:100%;height:100%;fill:#C9C1B5}
+.rk-pf img{width:100%;height:100%;object-fit:cover;display:block}
+.rk-pf.xl{width:112px;height:112px}
+.rk-st{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;margin:16px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
+.rk-st::-webkit-scrollbar{display:none}
+.rk-st .rk-so{margin:0}
+.rk-so{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;background:none;border:0;padding:0;font:inherit;color:var(--text2);cursor:pointer}
+.rk-so .rk-pf{width:58px;height:58px;box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--ink)}
+.rk-so.seen .rk-pf{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4px var(--fill2)}
+.rk-so.me .rk-pf{box-shadow:none}
+.rk-so small{font-size:12.5px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-plus{position:absolute;right:-2px;top:40px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--on-ink);font-size:15px;font-weight:600;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.rk-chips{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.rk-chips::-webkit-scrollbar{display:none}
+.rk-chips .chip{flex-shrink:0;white-space:nowrap}
+.rk-chips .chip.on{background:var(--ink);color:var(--on-ink);box-shadow:none}
+.rk-chips .chip.add{background:none;box-shadow:inset 0 0 0 1.5px var(--fill2);color:var(--text2)}
+.rk-chips.sm{margin-top:18px}
+.rk-chips.sm .chip{height:34px;padding:0 14px;font-size:14px}
+.rk-hero{margin-top:14px;background:var(--hero);color:#F4F0E8;border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.rk-lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A49B90}
+.rk-num{font-size:52px;font-weight:300;line-height:1;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.rk-num small{font-size:18px;color:#A49B90;font-weight:400}
+.rk-bar{height:10px;border-radius:5px;background:rgba(164,155,144,.25);overflow:hidden}
+.rk-bar i{display:block;height:100%;border-radius:5px;background:var(--lima);transition:width .9s var(--ease-out)}
+.rk-nx{display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.35;color:#F4F0E8}
+.rk-nx .rk-pf{width:34px;height:34px}
+.rk-nx b{font-weight:600}
+.rk-up{width:34px;height:34px;border-radius:50%;background:rgba(244,240,232,.12);display:grid;place-items:center;flex-shrink:0}
+.rk-hero .yh-go{margin-top:4px}
+.rk-hero p.rk-nx{margin:0}
+.rk-list{margin-top:12px;background:var(--card);border-radius:22px;padding:6px 0;box-shadow:var(--shadow-sm)}
+.rk-row,.rk-stick{display:flex;align-items:center;gap:12px;padding:9px 16px;color:var(--text);text-decoration:none;min-height:58px}
+.rk-row .rk-pf,.rk-stick .rk-pf{width:40px;height:40px}
+.rk-row.me{background:var(--fill)}
+.rk-medal{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:13px;font-weight:600;flex-shrink:0}
+.rk-pos{min-width:24px;text-align:center;font-size:15px;color:var(--text2);flex-shrink:0;font-variant-numeric:tabular-nums}
+.rk-nm{flex:1;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.rk-nm small{display:block;font-size:12.5px;color:var(--text2)}
+.rk-v{font-size:17px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk-v small{font-size:13px;font-weight:400;color:var(--text2)}
+.rk-gap{text-align:center;color:var(--text3);letter-spacing:.3em;padding:2px 0}
+.rk-empty{padding:18px 16px;color:var(--text2);font-size:14.5px;line-height:1.4;text-align:center}
+.rk-empty.card{margin-top:4px}
+.rk-stick{position:fixed;left:16px;right:16px;bottom:calc(var(--safe-b) + 92px);z-index:24;max-width:440px;margin:0 auto;border-radius:22px;background:var(--hero);color:#F4F0E8;box-shadow:0 10px 26px rgba(30,26,23,.30);animation:rise .35s var(--spring-suave)}
+.rk-stick .rk-pos,.rk-stick .rk-v small{color:#A49B90}
+.rk-stick[hidden]{display:none}
+#rkBody:has(.rk-stick){padding-bottom:72px} /* la fila fija no tapa el último estado */
+.rk-fh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 10px}
+.rk-fh h2,.rk-sh h2{font-size:17px;font-weight:600;margin:0}
+.rk-fh span,.rk-sh span{font-size:13px;color:var(--text2)}
+.rk-note{font-size:13px;color:var(--text2);line-height:1.4;margin:12px 4px 0;text-align:center}
+.rk-post{background:var(--card);border-radius:22px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.rk-who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rk-who>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rk-who b{font-size:15px;font-weight:600}
+.rk-who span{font-size:13px;color:var(--text2)}
+.rk-more{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;background:none;border:0;color:var(--text2)}
+.rk-photo{position:relative;display:block;width:100%;aspect-ratio:4/5;max-height:440px;border-radius:16px;border:0;padding:0;background:var(--fill) center/cover no-repeat;overflow:hidden}
+.rk-photo.gone::after{content:"Esta foto ya no está";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--text2)}
+.rk-ptag{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:14px;background:rgba(30,26,23,.82);color:#F4F0E8;font-size:13px}
+.rk-ptag i{width:7px;height:7px;border-radius:50%;background:var(--lima)}
+.rk-mini{margin-top:10px;font-size:13.5px;color:var(--text2)}
+.rk-mini b{color:var(--text);font-weight:600}
+.rk-snap{background:var(--hero);color:#F4F0E8;border-radius:18px;padding:16px}
+.rk-snap p.t-yak{margin:0 0 10px;font-size:17px;line-height:1.15}
+.rk-snap-r{display:flex;gap:18px}
+.rk-snap-r>div{font-size:24px;font-weight:300;line-height:1;display:flex;flex-direction:column;gap:4px}
+.rk-snap-r small{font-size:12px;color:#A49B90}
+.rk-snap-pr{margin-top:12px;display:flex;gap:8px;align-items:center;font-size:13.5px;color:#F4F0E8}
+.rk-snap-pr i{width:20px;height:20px;border-radius:50%;background:var(--lima);color:#1E1A17;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;flex-shrink:0}
+.rk-act{display:flex;gap:8px;margin-top:10px}
+.rk-k{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px;border-radius:21px;border:0;background:var(--ink);color:var(--on-ink);font:inherit;font-size:15px;font-weight:600;text-decoration:none}
+.rk-k svg path{fill:none;stroke:currentColor;stroke-width:2}
+.rk-k.on svg path{fill:currentColor}
+.rk-k.ghost{background:var(--fill);color:var(--text)}
+/* perfil */
+.rk-prof{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:8px}
+.rk-prof h1{font-size:26px;font-weight:600;margin:6px 0 0}
+.rk-prof p{margin:0;font-size:14px;color:var(--text2)}
+.rk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.rk-tl{background:var(--card);border-radius:20px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;gap:5px;box-shadow:var(--shadow-sm)}
+.rk-tl>div{font-size:28px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.rk-tl small{font-size:12px;color:var(--text2);line-height:1.25}
+.rk-tl.k{background:var(--hero);color:#F4F0E8}
+.rk-tl.k small{color:#A49B90}
+.rk-sh{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 10px}
+.rk-wk{display:grid;grid-template-columns:repeat(7,1fr);background:var(--card);border-radius:20px;padding:14px 8px;box-shadow:var(--shadow-sm)}
+.rk-wk span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.rk-wk i{width:28px;height:28px;border-radius:50%;background:var(--fill)}
+.rk-wk i.y{background:var(--ink)}
+.rk-wk i.t{box-shadow:inset 0 0 0 2px var(--ink)}
+/* entrar: tu foto */
+.rk-lead{font-size:15px;line-height:1.4;color:var(--text2);margin:6px 0 0}
+.rk-lead.c{text-align:center;margin:10px 0 18px}
+.rk-big{width:150px;height:150px;border-radius:50%;margin:22px auto 0;overflow:hidden;background:#6E665D;display:grid;place-items:center}
+.rk-big svg{width:100%;height:100%;fill:#C9C1B5}
+.rk-big img{width:100%;height:100%;object-fit:cover}
+.rk-opt,.rk-fo{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:10px;border-radius:20px;border:0;background:var(--card);color:var(--text);font:inherit;text-align:left;box-shadow:var(--shadow-sm)}
+.rk-oi{width:40px;height:40px;border-radius:50%;background:var(--fill);display:grid;place-items:center;flex-shrink:0;color:var(--text)}
+.rk-g{font-weight:600;font-size:17px;color:var(--text2)}
+.rk-ot{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.rk-ot b{font-size:16px;font-weight:600}
+.rk-ot small{font-size:13.5px;color:var(--text2)}
+.rk-rd{width:24px;height:24px;border-radius:50%;border:2px solid var(--fill2);box-sizing:border-box;flex-shrink:0}
+[aria-pressed="true"]>.rk-rd{border-color:var(--ink);background:radial-gradient(circle,var(--ink) 0 5px,transparent 5.5px)} /* sin rellenos de fondo: en la hoja la tarjeta es translúcida */
+.rk-prev{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
+.rk-prev-i{width:96px;height:120px;border-radius:16px;background:var(--fill) center/cover no-repeat;flex-shrink:0}
+.rk-prev p{margin:0;font-size:14px;line-height:1.4;color:var(--text2)}
+/* grupos */
+.rk-grow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:.5px solid var(--sep)}
+.rk-grow span{flex:1;min-width:0;display:flex;flex-direction:column}
+.rk-grow b{font-size:16px;font-weight:600}
+.rk-grow small{font-size:13px;color:var(--text2);letter-spacing:.04em}
+.rk-lbl{display:block;font-size:13px;font-weight:600;color:var(--text2);margin:18px 0 8px}
+.rk-in{display:flex;gap:8px}
+.rk-input{flex:1;min-width:0;height:44px;border-radius:22px;border:0;background:var(--card);color:var(--text);font:inherit;font-size:16px;padding:0 16px;box-shadow:inset 0 0 0 1.5px var(--fill2)}
+.rk-input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.rk-in .chip{height:44px;border-radius:22px}
+.rk-in .chip.on{background:var(--ink);color:var(--on-ink)}
+.rk-rules .rk-it{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:.5px solid var(--sep)}
+.rk-rules .rk-it:last-child{border-bottom:0}
+.rk-pt{font-size:15px;font-weight:600;white-space:nowrap}
+.rk-rules.no .rk-ot b{color:var(--text2)}
+.rk-red,.rk-red small{color:var(--bad)}
+/* el estado abierto: pantalla completa, oscura */
+.rkv{position:fixed;inset:0;z-index:80;background:#1E1A17;color:#F4F0E8;opacity:0;transform:scale(.96);transition:opacity .25s,transform .35s var(--ease-out)}
+.rkv.show{opacity:1;transform:none}
+.rkv-img{position:absolute;inset:0;background:#2B2622 center/contain no-repeat}
+.rkv-img.none{display:grid;place-items:center;padding:0 22px}
+.rkv-img.none .rk-snap{width:100%;max-width:420px;background:#2B2622}
+.rkv-bars{position:absolute;left:12px;right:12px;top:calc(var(--safe-t) + 8px);display:flex;gap:4px}
+.rkv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(244,240,232,.3)}
+.rkv-bars i.on{background:#F4F0E8}
+.rkv-tp{position:absolute;left:12px;right:8px;top:calc(var(--safe-t) + 20px);display:flex;align-items:center;gap:10px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.rkv-tp>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rkv-tp b{font-size:15px;font-weight:600}
+.rkv-tp span{font-size:13px;color:rgba(244,240,232,.85)}
+.rkv-b{width:40px;height:40px;border-radius:20px;border:0;background:rgba(30,26,23,.45);color:#F4F0E8;display:grid;place-items:center}
+.rkv-heart{position:absolute;left:50%;top:42%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(30,26,23,.6);display:grid;place-items:center;color:var(--lima);opacity:0;pointer-events:none}
+.rkv-heart svg{width:46px;height:46px}
+.rkv-heart.go{animation:rkHeart .9s var(--spring) forwards}
+@keyframes rkHeart{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.rkv-ov{position:absolute;left:12px;right:12px;bottom:calc(var(--safe-b) + 84px);background:rgba(30,26,23,.86);border-radius:18px;padding:14px 16px}
+.rkv-ov p.t-yak{margin:0 0 6px;font-size:17px}
+.rkv-ov div{display:flex;gap:16px;font-size:14px;color:#A49B90}
+.rkv-ov b{color:#F4F0E8;font-weight:600}
+.rkv-bt{position:absolute;left:12px;right:12px;bottom:calc(var(--safe-b) + 16px);display:flex;gap:8px}
+.rkv-bt .rk-k{flex:1;height:50px;border-radius:25px;justify-content:center;background:#F4F0E8;color:#1E1A17}
+.rkv-pf{height:50px;padding:0 20px;border-radius:25px;background:rgba(244,240,232,.14);color:#F4F0E8;display:inline-flex;align-items:center;font-size:15px;text-decoration:none}
+.rkv-own{flex:1;align-self:center;font-size:14px;color:#A49B90}
+/* la cámara en el entreno */
+.yx-b.cam{background:var(--hero);color:#F4F0E8}
+/* ¿lo compartes? en el ¡Listo! */
+.rk-fq{margin:22px 0 10px;font-size:15px;font-weight:600;color:#F4F0E8;text-align:left}
+#yfin .rk-fo{background:rgba(244,240,232,.08);color:#F4F0E8;box-shadow:none}
+#yfin .rk-oi{background:rgba(244,240,232,.12);color:#F4F0E8}
+#yfin .rk-ot small{color:#A49B90}
+#yfin .rk-rd{border-color:rgba(244,240,232,.3)}
+#yfin [aria-pressed="true"]>.rk-rd{border-color:#F4F0E8;background:radial-gradient(circle,#F4F0E8 0 5px,transparent 5.5px)} /* el lima del ¡Listo! es el logo: uno solo */
+/* 5 pestañas: en teléfonos angostos se aprietan un poco; en los más chicos la elegida va solo con el dibujo */
+@media (max-width:420px){.tabs-in.tabs-in{padding:0 6px;gap:2px}.tabs-in .tab{width:46px}.tabs-in .tab.on{padding:0 14px 0 12px;gap:6px}}
+@media (max-width:359px){.tabs-in .tab.on{width:50px;padding:0;font-size:0;justify-content:center}}
+
+/* 10-dic · tocar un número lo vacía; el de antes queda en gris como guía (app.js, focusin) */
+input[type="number"]::placeholder{color:var(--text3);opacity:1}
+
+/* 10-dic · entreno: muñeco arriba (tel alto) o chico junto al nombre (tel bajo) · cambiar todo · agregar varios */
+.yx-chg{display:inline-flex;align-items:center;gap:4px;color:var(--text);padding:2px 4px;margin:-2px -4px;border-radius:10px}
+.yx-chg svg{width:14px;height:14px;flex:none}
+.wrap .stage.sx-stage{height:min(27vh,220px);margin-top:12px}
+.sx-th{position:relative;width:92px;height:92px;flex:none;border-radius:22px;background:var(--fill);overflow:hidden}
+.sx-th .art{position:absolute;inset:8px;width:auto;height:auto}
+.sx-th i,.ap-th i{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:12px;background:var(--card);display:grid;place-items:center;color:var(--text)}
+.ap-th{overflow:visible}.ap-th i{right:-5px;bottom:-5px;width:20px;height:20px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ap-th i svg{width:11px;height:11px}
+.yx-tt:has(.sx-th){gap:14px}
+.ap-ck{width:26px;height:26px;border-radius:13px;flex:none;display:grid;place-items:center;border:2px solid var(--sep);color:transparent;transition:background .15s,border-color .15s}
+.ap-row.on{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.ap-row.on .ap-ck{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.add-foot{position:sticky;bottom:-26px;margin:14px -18px -26px;padding:12px 18px calc(26px + var(--safe-b));box-shadow:0 -14px 18px -6px var(--sheet)}
+.add-foot .dl-save:disabled{opacity:.4}
+/* «Cambiar a esto» y «Empezar» de la hoja de músculos: alto de botón normal (Marg: «demasiado gordo») */
+.gp-btns .big{height:50px;min-height:50px;border-radius:25px;font-size:15.5px}
+.gp-split{margin-bottom:10px}
+
+/* ===================== PERFIL SOCIAL + AMIGOS (10-dic-2026, maqueta-3dic/PERFIL_10dic_v2.png) ===================== */
+.pf{margin:calc(-1 * (var(--safe-t) + var(--barh))) -16px 0;padding-bottom:24px}
+.pf-bn{position:relative;height:200px;background:linear-gradient(135deg,#7A5A48,#2B2622 85%);background-size:cover;background-position:center 30%}
+.pf-bn[style]{background-image:none}
+.pf-bn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 24%,transparent 48%,var(--bg) 96%)}
+html:is([data-pg=yo],[data-pg=persona]) .bar:not(.titled) .bar-in .back{background:rgba(20,17,15,.45);color:#F4F0E8;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.bar-actions .back{margin:0;text-decoration:none}.bar-actions .back svg{margin:0}
+.pf-hd{position:relative;display:flex;align-items:flex-end;gap:14px;padding:0 16px;margin-top:-50px}
+.pf-hd .pf-av{width:92px;height:92px;border-radius:46px;flex:none;box-shadow:0 0 0 4px var(--bg)}
+.pf-st{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:6px}
+.pf-st>*{display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;text-decoration:none;min-width:0}
+.pf-st b{font-size:22px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.pf-st small{font-size:12px;color:var(--text2);line-height:1.2;text-align:center}
+.pf-id{padding:12px 16px 0}.pf-id h1{margin:0;font-size:22px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.pf-id p{margin:3px 0 0;font-size:14px;color:var(--text2);line-height:1.35;overflow-wrap:anywhere}
+.pf-bt{display:flex;gap:8px;padding:14px 16px 0}
+.pf-bt>*{flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600;background:var(--card);color:var(--text);text-decoration:none}
+.pf-bt>.k{background:var(--ink);color:var(--on-ink)}
+.pf-n{font-style:normal;min-width:20px;height:20px;border-radius:10px;padding:0 6px;background:var(--ink);color:var(--on-ink);font-size:12px;display:grid;place-items:center}
+.pf-tabs{display:flex;margin:20px 16px 2px;border-bottom:1px solid var(--sep)}
+.pf-tabs button{flex:1;text-align:center;padding:10px 0;font-size:14px;color:var(--text2)}
+.pf-tabs button.on{color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--text)}
+.pf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 16px 0}
+.pf-g>button{aspect-ratio:1;border-radius:7px;overflow:hidden;background-size:cover;background-position:center;min-width:0}
+.pf-g>.cd{background:var(--hero);color:#F4F0E8;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:9px;gap:2px}
+.pf-g .cd em{font-style:normal;font-size:20px;font-weight:300}.pf-g .cd b{font-size:13px;font-weight:600;line-height:1.15;overflow:hidden;max-height:2.3em}.pf-g .cd small{font-size:11px;color:#A49B90}
+.pf-big{aspect-ratio:1;border-radius:14px;background:var(--card) center/cover no-repeat;margin-bottom:10px}
+.pf-big.full{aspect-ratio:3/4;background-size:contain}
+.pf-empty{padding:28px 24px;text-align:center;color:var(--text2);font-size:14px;line-height:1.45}.pf-empty svg{margin:0 auto 8px}
+.pf-list{margin:8px 16px 0;border-radius:22px;overflow:hidden;background:var(--card)}
+.pf-list>div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--sep)}.pf-list>div:first-child{border-top:0}
+.pf-list span{display:flex;flex-direction:column;min-width:0}.pf-list b{font-size:15px;font-weight:600}.pf-list small{font-size:13px;color:var(--text2)}.pf-lv{text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.pf-q{display:flex;align-items:center;gap:10px;height:48px;border-radius:24px;background:var(--card);padding:0 16px;color:var(--text3);margin-top:8px}
+.pf-q input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--text);outline:0}.pf-q:focus-within{box-shadow:0 0 0 2px var(--sep)}
+.pf-sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 8px}.pf-sh h2{margin:0;font-size:17px;font-weight:600}.pf-sh span{font-size:13px;color:var(--text2)}
+.pf-l{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;gap:1px;background:var(--sep)}
+.pf-l>.pf-empty{background:var(--card)}
+.pf-r{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card)}
+.pf-r>a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.pf-r .rk-pf{width:44px;height:44px;border-radius:22px;flex:none}
+.pf-r a>span:last-child{display:flex;flex-direction:column;min-width:0}.pf-r b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf-r small{font-size:13px;color:var(--text2);line-height:1.25}
+.pf-r button{flex:none;height:34px;padding:0 14px;border-radius:17px;font-size:14px;font-weight:600;background:var(--fill);color:var(--text)}
+.pf-r button.k{background:var(--ink);color:var(--on-ink)}.pf-r button.x{width:34px;padding:0;display:grid;place-items:center}
+.pf-me{margin-top:12px;width:100%;border-radius:24px;background:var(--hero);color:#F4F0E8;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left}
+.pf-me b{display:block;font-size:16px;overflow-wrap:anywhere}.pf-me small{display:block;color:#A49B90;font-size:13px;margin-top:2px}.pf-me svg{flex:none}
+.pf-two{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.yh-b.dot{position:relative}.yh-b.dot::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:5px;background:#E5533C;box-shadow:0 0 0 2px var(--bg)}
 </style>
 <div class="luces" aria-hidden="true"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
 <div id="app" class="app">
@@ -1706,6 +1956,7 @@ h1.pv-t{margin:2px 2px 0;font-size:clamp(28px,9vw,34px);line-height:1.05;text-wr
   <a class="tab" href="#/" data-tab="hoy"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>Hoy</a>
   <button class="tab" type="button" data-act="tab-train" data-tab="entreno" aria-label="Entreno"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Entreno</button>
   <a class="tab" href="#/progreso" data-tab="progreso"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</a>
+  <a class="tab" href="#/ranking" data-tab="ranking"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19 9 8l4 6.5 2.5-3.5 6 8z"/></svg>Ranking</a>
   <a class="tab" href="#/plan" data-tab="plan"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Rutina</a>
 </div></nav>
 </div>
@@ -2220,7 +2471,7 @@ const I={
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   cloud:'<path d="M7 18h10a4 4 0 00.5-8A6 6 0 006 9.5 4.3 4.3 0 007 18z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
   dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
-  chevd:'<path d="M6 9l6 6 6-6"/>',chevl:'<path d="M15 5l-7 7 7 7"/>',more:'<circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',chevd:'<path d="M6 9l6 6 6-6"/>',chevl:'<path d="M15 5l-7 7 7 7"/>',more:'<circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',chart:'<path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v16h16"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
@@ -2335,7 +2586,7 @@ async function fbPush(){
 }
 function fbAttach(u){
   P.set("fbOn",true);
-  sync.user={name:u.displayName||"",email:u.email||"",photo:u.photoURL||""};
+  sync.user={name:u.displayName||"",email:u.email||"",photo:""};
   fb.doc=fb.F.doc(fb.db,"users",u.uid);
   sync.push=fbPush;sync.status="google";
   fbPush().then(()=>{sync.err="";refreshAccount()},e=>{sync.err=(e&&e.code)||"error";console.error(e);refreshAccount();toast("No se pudo sincronizar ("+sync.err.replace(/^.*\//,"")+")")});
@@ -2749,7 +3000,7 @@ $("#scrim").addEventListener("click",closeSheet);
 
 /* barra de arriba: transparente mientras se ve el título grande; al bajar, vidrio + título chico (iOS) */
 function setBar(o){
-  o=o||{};bar.hidden=!!o.hide;
+  o=o||{};bar.hidden=!!o.hide;app.classList.toggle("bk",!!o.back&&!o.hide);
   const bk=$("#barBack");bk.classList.toggle("off",!o.back);$("#barBackTxt").textContent=o.backTxt||"Atrás";
   bk.onclick=()=>{if(typeof o.back==="function")o.back();else if(history.length>1)history.back();else location.hash="#/"};
   $("#barTitle").innerHTML=o.title||"";bar.classList.toggle("always",!!o.always);
@@ -2832,7 +3083,7 @@ function bodyMap(id){
     <div class="bm-leg"><span><i class="bm-p"></i><b>Trabaja:</b> ${names(p)}</span>${s.length?`<span><i class="bm-s"></i><b>Ayudan:</b> ${names(s)}</span>`:""}</div></div>`;
 }
 // "Cómo se hace": hoja con el muñeco grande, los pasos, los errores, los músculos y la máquina
-function howSheet(id){
+function howSheet(id,foot){
   const ex=EX[id],t=target(ex),sg=suggest(id);
   const uses=ex.eq.map(k=>`<div class="row"><span class="th">${eqArt(k)}</span><span class="name">${esc(EQ[k].n)}<small>${esc(EQ[k].d)}</small></span></div>`).join("")+
     (ex.a?`<div class="row"><span class="th"><div class="art art-ic">${pic(ATT[ex.a].svg)}</div></span><span class="name">${esc(ATT[ex.a].n)}<small>Se engancha en la polea. ${esc(ATT[ex.a].d)}.</small></span></div>`:"");
@@ -2846,13 +3097,13 @@ function howSheet(id){
    <div class="sec-t sm">Qué músculos trabaja</div>${bodyMap(id)}
    ${uses?`<div class="sec-t sm">Qué usas</div><div class="group">${uses}</div>`:""}
    <a class="big ghost vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.yt)}" target="_blank" rel="noopener">${ic("video",20)} Ver un video de cómo se hace</a>
-   ${hasArt(id)?`<p class="fine" style="text-align:center">Dibujo: ${esc(ART_CREDIT[ART[id].c])}</p>`:""}`);
+   ${hasArt(id)?`<p class="fine" style="text-align:center">Dibujo: ${esc(ART_CREDIT[ART[id].c])}</p>`:""}${foot||""}`);
 }
 
 /* ---------- rutas y transiciones ----------
    Ir más adentro (un día, máquinas, comida) = la pantalla nueva entra desde la derecha y la de atrás se corre y se oscurece.
    Volver = al revés. Entrenar = sube desde abajo como pantalla completa. Cambiar de pestaña = fundido corto. */
-const DEPTH={"":0,plan:0,progreso:0,historial:1,perfil:0,dia:1,maquinas:1,comida:1,cuerpo:1,sesion:2,inicio:0};
+const DEPTH={"":0,ranking:0,persona:1,yo:1,amigos:2,plan:0,progreso:0,historial:1,perfil:2,dia:1,maquinas:1,comida:1,cuerpo:1,sesion:2,inicio:0};
 const EASE_NAV="cubic-bezier(.32,.72,0,1)";
 let cur={a:null,h:null};const scrollMem={};
 /* Movimiento (3-dic, aprobado): de dónde salió el último toque, para que lo que se abre CREZCA desde ahí
@@ -2879,8 +3130,8 @@ function flipRows(fn){
 function snapshot(){
   const r=view.getBoundingClientRect(),g=view.cloneNode(true);
   g.removeAttribute("id");g.classList.add("pg-ghost");g.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
-  const top=bar.hidden?0:bar.getBoundingClientRect().bottom;
-  g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0;pointer-events:none;`+(r.top<top?`clip-path:inset(${top-r.top}px 0 0 0);`:"");
+  const top=bar.hidden||!bar.matches(".titled,.always")?0:bar.getBoundingClientRect().bottom;// barra transparente: no hay nada que tapar
+  g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0;pointer-events:none;padding-top:${getComputedStyle(view).paddingTop};`+(r.top<top?`clip-path:inset(${top-r.top}px 0 0 0);`:"");
   app.appendChild(g);return g;
 }
 function animateRoute(kind,g){
@@ -2920,7 +3171,7 @@ function route(){
   if(!S.done&&a!=="inicio"){renderOnboard();cur={a:"inicio",h};return}
   if(a==="sesion"&&!S.active)a="";
   if(a==="dia"&&!DAYS[b])a="";
-  if(!["","plan","progreso","historial","perfil","dia","sesion","maquinas","comida","cuerpo","inicio"].includes(a))a="";
+  if(!["","plan","progreso","historial","perfil","dia","sesion","maquinas","comida","cuerpo","inicio","ranking","persona","yo","amigos"].includes(a))a="";
   const prev=cur,da=DEPTH[a]||0,dp=prev.a==null?0:(DEPTH[prev.a]||0);
   let kind="none";
   if(prev.a!=null&&prev.h!==h){
@@ -2940,6 +3191,10 @@ function route(){
   else if(a==="comida")renderFood();
   else if(a==="cuerpo")renderBody();
   else if(a==="inicio")renderOnboard();
+  else if(a==="ranking")renderRanking();
+  else if(a==="persona")renderPersona(b);
+  else if(a==="yo")renderPersona("");
+  else if(a==="amigos")renderAmigos();
   else renderHome();
   if(kind!=="none"||prev.a==null)app.scrollTop=(kind==="pop"||kind==="down")?(scrollMem[h]||0):0;
   document.documentElement.classList.toggle("quietas",a==="sesion");
@@ -2976,7 +3231,7 @@ function renderHome(){
       `${ids.length} ejercicios · <button class="yh-min press" data-act="time-sheet" aria-label="Cambiar el tiempo de hoy">${sessMin(ids)} min aprox. ▾</button>`,chips,
       `<button class="yh-go press" data-act="start" data-day="${nd.day}" data-si="${nd.si==null?"":nd.si}">${play}Empezar entreno</button>`);}
   view.innerHTML=`<header class="lt yh-hd"><div><div class="yh-date">${esc(dateShort(Date.now()).replace(",",""))}</div><h1 class="t-yak">Hoy</h1></div>
-    <div class="yh-btns"><button class="yh-b press" data-act="daily" data-k="steps" aria-label="Anotar pasos, sueño o peso">${PLUS_SVG}</button><a class="yh-b ink press" href="#/perfil" aria-label="Tu perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a></div></header>
+    <div class="yh-btns"><button class="yh-b press" data-act="daily" data-k="steps" aria-label="Anotar pasos, sueño o peso">${PLUS_SVG}</button><a class="yh-b ink press${rkIn()&&P.get("rkReqN",0)?" dot":""}" href="#/yo" aria-label="Tu perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a></div></header>
   ${weekStrip()}
   ${hero}
   <h2 class="yh-h2">Tu día</h2>
@@ -3139,24 +3394,32 @@ function timeSheet(){
 /* "Entrenar otra cosa": tocas los músculos que quieres (los que te tocan ya vienen marcados) y abajo ves al
    instante qué ejercicios salen. Un toque más y empiezas. Las rutinas armadas quedan abajo, por si acaso. */
 const GP={g:new Set()};
-function otherDaySheet(){
-  const tp=todayPick(),nd=tp.rest?tp.alt:tp;GP.g=new Set((DAY_GROUPS[nd.day]||[]).filter(g=>GROUPS[g]));
+// 10-dic: tipos de día (push/pull/legs…). Tocar uno marca sus músculos; se pueden sumar o quitar músculos después.
+const GP_SPLIT=[["empuje","Empuje"],["jalon","Jalón"],["pierna","Pierna"],["torso","Torso"],["full","Cuerpo completo"]];
+const gpSplitOn=k=>{const g=DAY_GROUPS[k];return g.length===GP.g.size&&g.every(x=>GP.g.has(x))};
+function otherDaySheet(chg){
+  const A=S.active;GP.chg=!!(chg&&A);
+  const tp=todayPick(),nd=tp.rest?tp.alt:tp;GP.g=new Set((DAY_GROUPS[GP.chg?A.day:nd.day]||[]).filter(g=>GROUPS[g]));
   const r=groupsSince(dayStart(Date.now())-864e5),t0=dayStart(Date.now());
-  openSheet(`<h2>¿Qué quieres entrenar?</h2><p class="sub">Toca los músculos. Puedes juntar los que quieras.</p>
+  const hechas=GP.chg?A.ex.reduce((a,e)=>a+e.s.filter(s=>s.ok).length,0):0;
+  openSheet(`${GP.chg?`<div class="dlh"><h2 class="t-yak">Cambiar el entreno</h2></div><p class="sub">Elige qué entrenar.${hechas?` <b>Lo que ya hiciste se queda guardado</b> (${hechas} ${hechas===1?"serie":"series"}).`:""}</p>`
+     :`<h2>¿Qué quieres entrenar?</h2><p class="sub">Toca los músculos. Puedes juntar los que quieras.</p>`}
+   <div class="chips gp-split" id="gpSplit">${GP_SPLIT.map(([k,l])=>`<button class="chip sm${gpSplitOn(k)?" on":""}" data-act="gp-split" data-v="${k}" aria-pressed="${gpSplitOn(k)}">${l}</button>`).join("")}</div>
    <div class="chips gp" id="gpChips">${GORDER.map(g=>{const w=r[g]?(r[g]>=t0?"hoy":"ayer"):"";
      return `<button class="chip gchip${GP.g.has(g)?" on":""}${w?" tired":""}" data-act="gp-g" data-v="${g}" aria-pressed="${GP.g.has(g)}" >${GROUPS[g].n}${w?`<small>${w}</small>`:""}</button>`}).join("")}</div>
    ${Object.values(r).some(Boolean)?`<p class="note gp-note">Los que dicen <b>hoy</b> o <b>ayer</b> ya los entrenaste: mejor dejarlos descansar.</p>`:""}
    <div id="gpSum">${gpSumHTML()}</div>
    <div class="sec-t sm">O una rutina ya armada</div>
-   <div class="group">${DAY_ORDER.map(d=>{const dl=doneLbl(d);return `<a class="row" href="#/dia/${d}"><span class="ico" style="--c:${GROUPS[DAYS[d].g].c}">${dayIc(d)}</span><span class="name">${esc(DAYS[d].n)}<small>${esc(DAYS[d].s)}</small></span>${dl?`<span class="badge good">${dlB(dl)}</span>`:""}${ic("chev",18).replace("<svg",'<svg class="chev"')}</a>`}).join("")}</div>`);
+   <div class="group">${DAY_ORDER.map(d=>{const dl=doneLbl(d);return `<a class="row"${GP.chg?` data-act="sx-change-to" data-day="${d}" href="#/sesion"`:` href="#/dia/${d}"`}><span class="ico" style="--c:${GROUPS[DAYS[d].g].c}">${dayIc(d)}</span><span class="name">${esc(DAYS[d].n)}<small>${esc(DAYS[d].s)}</small></span>${dl?`<span class="badge good">${dlB(dl)}</span>`:""}${ic("chev",18).replace("<svg",'<svg class="chev"')}</a>`}).join("")}</div>`);
 }
 function gpSumHTML(){
   if(!GP.g.size)return `<div class="gp-sum empty-sm">Elige al menos un músculo.</div>`;
-  const key=mixKey([...GP.g]),ids=buildSession(key,todayMin());
+  const key=GP.split&&gpSplitOn(GP.split)?GP.split:mixKey([...GP.g]),ids=buildSession(key,todayMin());// tocó «Jalón»: se llama Jalón
   if(!ids.length)return `<div class="gp-sum empty-sm">No hay máquinas para eso. Marca las de tu gimnasio en Perfil.</div>`;
   return `<div class="gp-sum card"><div class="gp-top">${miniBody(key,"lg")}<div class="gp-txt"><b>${esc(DAYS[key].n)}</b><span>${nEj(ids.length)} · ~${sessMin(ids)} min</span></div></div>
     ${thumbRow(ids,6)}
-    <div class="gp-btns"><a class="big ghost" href="#/dia/${key}">Ver y cambiar</a><button class="big" data-act="start" data-day="${key}">${ic("play",18)} Empezar</button></div></div>`;
+    <div class="gp-btns">${GP.chg?`<button class="big" data-act="sx-change-to" data-day="${key}">${ic("swap",18)} Cambiar a esto</button>`
+      :`<a class="big ghost" href="#/dia/${key}">Ver y cambiar</a><button class="big" data-act="start" data-day="${key}">${ic("play",18)} Empezar</button>`}</div></div>`;
 }
 const QL={g:new Set(),d:0};
 function quickLogSheet(day,t){
@@ -3343,7 +3606,9 @@ function renderPreview(day){
   setDock(editing?`<button class="big yx-go" data-act="pv-save"${ids.length?"":" disabled"}>Guardar mi versión</button>`
     :ids.length?`<button class="big yx-go pv-go" data-act="start" data-day="${day}">Empezar · ~${sessMin(ids)} min<span class="pv-lc">${ic("play",16)}</span></button>`:"");
 }
-function pickRow(act,i,id,icon){return `<button class="row ex-row" data-act="${act}"${i!=null?` data-i="${i}"`:""} data-id="${id}">${thumb(id)}<span class="name">${esc(EX[id].n)}<small>${esc(useLine(EX[id]))}</small></span>${ic(icon||"chev",18).replace("<svg",'<svg class="chev"')}</button>`}
+function pickRow(act,i,id,icon){
+  if(act==="add-pick"){const on=ADD.sel.has(id);return `<button class="row ex-row ap-row${on?" on":""}" data-act="add-pick" data-id="${id}" aria-pressed="${on}"><span class="th ap-th" data-act="add-how" data-id="${id}" aria-label="Ver ${esc(EX[id].n)} en grande">${artHTML(id)}<i>${ic("expand",11)}</i></span><span class="name">${esc(EX[id].n)}<small>${esc(useLine(EX[id]))}</small></span><span class="ap-ck">${ic("check",15)}</span></button>`}
+  return `<button class="row ex-row" data-act="${act}"${i!=null?` data-i="${i}"`:""} data-id="${id}">${thumb(id)}<span class="name">${esc(EX[id].n)}<small>${esc(useLine(EX[id]))}</small></span>${ic(icon||"chev",18).replace("<svg",'<svg class="chev"')}</button>`}
 function pvSwapSheet(i){
   const cur0=PE.ids[i],ex=EX[cur0],used=new Set(PE.ids);
   const same=Object.keys(EX).filter(id=>!used.has(id)&&offer(id)&&EX[id].pat===ex.pat);
@@ -3377,6 +3642,11 @@ function startSession(day,si){
   if(S.active.si<0)S.active.si=null;
   save();location.hash="#/sesion";
 }
+function changeSession(day){
+  const A=S.active,keep=A.ex.filter(e=>e.s.some(s=>s.ok)),ids=buildSession(day,todayMin()).filter(id=>!keep.some(e=>e.id===id));
+  A.ex=[...keep,...ids.map(newEx)];A.day=day;const si=splitDays().indexOf(day);A.si=si<0?null:si;A.cur=keep.length<A.ex.length?keep.length:null;
+  save();closeSheet();renderSession();toast(`Cambié a ${esc(DAYS[day].n.toLowerCase())}`);
+}
 function newEx(id){const t=target(EX[id]),sg=suggest(id);return{id,u:exU(id),s:Array.from({length:t.sets},()=>({w:sg.w,r:sg.r,ok:false})),f:null,fb:null}}
 async function keepAwake(){try{if("wakeLock" in navigator&&!wake){wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>{wake=null})}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.active&&location.hash.indexOf("sesion")>=0)keepAwake()});
@@ -3399,8 +3669,8 @@ function renderSession(){
 }
 function sxHead(){const A=S.active,n=DAYS[A.day].n.split(/ · | y /)[0];
   return `<header class="yx-hd"><button class="yx-b press" data-act="sx-exit" aria-label="Salir (el entreno queda guardado)">${ic("x",20)}</button>
-   <div class="yx-mid"><span class="t-yak">${esc(n)}</span><small><span id="clock">0:00</span>${A.ex.length?`<span class="yx-dot"> · </span><span class="yx-of">ejercicio <span id="yxN">${curIdx()+1}</span> de ${A.ex.length}</span>`:""}</small></div>
-   <button class="yx-b txt press" data-act="finish">Terminar</button></header>`}
+   <div class="yx-mid"><button class="yx-chg press" data-act="sx-change" aria-label="Cambiar todo el entreno"><span class="t-yak">${esc(n)}</span>${ic("chevd",14)}</button><small><span id="clock">0:00</span>${A.ex.length?`<span class="yx-dot"> · </span><span class="yx-of">ejercicio <span id="yxN">${curIdx()+1}</span> de ${A.ex.length}</span>`:""}</small></div>
+   ${rkIn()?`<button class="yx-b cam press" data-act="rk-cam" aria-label="Subir una foto">${RK_CAM}</button>`:""}<button class="yx-b txt press" data-act="finish">Terminar</button></header>`}
 function stripItem(k){const A=S.active,e=A.ex[k],d=exDone(e);
   return `<button class="sth${k===A.cur?" on":""}${d?" done":""}" data-act="sx-go" data-i="${k}" aria-label="${k+1}. ${esc(EX[e.id].n)}${d?" (hecho)":""}">${artHTML(e.id)}${d?`<i class="ok">${ic("check",12)}</i>`:""}</button>`}
 function stripTo(k,smooth){const s=$("#strip"),b=s&&s.children[k];if(!b)return;s.scrollTo({left:b.offsetLeft-s.clientWidth/2+b.offsetWidth/2,behavior:smooth?"smooth":"auto"})}
@@ -3413,12 +3683,14 @@ function warmHTML(){
 }
 function sxBody(i){
   const A=S.active,e=A.ex[i],ex=EX[e.id],warm=i===0&&!ex.cardio&&!A.warmed&&!A.ex.some(x=>x.s.some(s=>s.ok));
-  return `${sxRest(i)}
+  // 10-dic (Marg eligió): teléfono alto = el muñeco ARRIBA, como la versión anterior (antes había que bajar a «Cómo se
+  // hace» en cada ejercicio). Teléfono bajo = muñeco chico junto al nombre, para que las series quepan sin bajar.
+  return `${sxTall()?`<button class="stage sx-stage press" data-act="howsheet" data-id="${e.id}">${artHTML(e.id,{anim:true,eager:true})}<span class="stage-pill">${ic("info",15)} Paso a paso</span></button>`:""}${sxRest(i)}
    ${warm?`<div class="warm">${warmHTML()}<button class="icon-btn sm" data-act="warm-ok" aria-label="Entendido">${ic("x",16)}</button></div>`:""}
-   <div class="sec-t sm">Cómo se hace</div>
-   <button class="stage press" data-act="howsheet" data-id="${e.id}">${artHTML(e.id,{anim:true,eager:true})}<span class="stage-pill">${ic("info",15)} Paso a paso</span></button>${artCap(e.id)}
    ${lastFor(e.id)?"":`<p class="fine">${fineTxt(i)}</p>`}`;
 }
+// medido 10-dic: con 740 px de alto (360×740) el muñeco grande deja la serie 2 y 3 bajo el botón; con 844 entra todo
+const sxTall=()=>innerHeight>=780;
 function sxRest(i){
   const A=S.active,e=A.ex[i],ex=EX[e.id],t=target(ex),sg=suggest(e.id),done=exDone(e),bw=!ex.r,L=lastFor(e.id);
   const tip=e.fb||{kind:sg.kind||"",msg:sg.msg},j=e.s.findIndex(x=>!x.ok),uR2=t.mins?"min":t.sec?"s":"reps";
@@ -3438,7 +3710,7 @@ function sxRest(i){
   // descanso · lo demás (otro equipo, otro ejercicio, nota, historial, quitar) = el ⋯ junto al nombre.
   const rest=resting()&&!done,coach=e.fb&&rest?e.fb:null;
   return `<div id="sxr">
-   <div class="yx-tt"><h1 class="yx-t">${esc(ex.n)}</h1><button class="yx-dots press" data-act="sx-more" data-i="${i}" aria-label="Más opciones de ${esc(ex.n)}">${ic("more",20)}</button></div>
+   <div class="yx-tt">${sxTall()?"":`<button class="sx-th press" data-act="howsheet" data-id="${e.id}" aria-label="Ver cómo se hace en grande">${artHTML(e.id,{anim:true,eager:true})}<i>${ic("expand",12)}</i></button>`}<h1 class="yx-t">${esc(ex.n)}</h1><button class="yx-dots press" data-act="sx-more" data-i="${i}" aria-label="Más opciones de ${esc(ex.n)}">${ic("more",20)}</button></div>
    <p class="yx-goal">${goal}${last}</p>
    ${!rest&&!done&&tip.msg?`<p class="yx-tip ${tip.kind||""}">${tip.msg}</p>`:""}
    ${S.notes[e.id]?`<p class="yx-note">${ic("edit",14)}<span><b>Tu nota:</b> ${esc(S.notes[e.id])}</span></p>`:""}
@@ -3552,9 +3824,9 @@ function finScreen(o){
    <div class="yfin-n"><div><b>${numEl(ex.length)}</b><span>${ex.length===1?"ejercicio":"ejercicios"}</span></div><div><b>${numEl(sets)}</b><span>${sets===1?"serie":"series"}</span></div>${vol||!cmin?`<div><b>${numEl(Math.round(vol))}</b><span>${U()} movidas</span></div>`:`<div><b>${numEl(cmin)}</b><span>min de cardio</span></div>`}</div>
    ${prs.map(p=>`<div class="yfin-c"><i>Récord</i><b>${esc(EX[p.id].n)}:</b> ${EX[p.id].r?fmtW(p.v)+" "+exU(p.id):p.v+uR(EX[p.id])} (antes ${EX[p.id].r?fmtW(p.b):p.b})</div>`).join("")}
    ${notes.map(n=>`<div class="yfin-c">${n}</div>`).join("")}
-   <p class="yfin-nt">${vol?"La próxima vez que hagas estos ejercicios te digo cuánto cargar según cómo te fue hoy. Come algo con proteína en las próximas horas.":"Toma agua. Si hoy también haces pesas, el cardio va al final."}</p></div>
+   ${rkFinHTML(log)}<p class="yfin-nt">${vol?"La próxima vez que hagas estos ejercicios te digo cuánto cargar según cómo te fue hoy. Come algo con proteína en las próximas horas.":"Toma agua. Si hoy también haces pesas, el cardio va al final."}</p></div>
    <div class="yfin-b"><button class="press" data-act="fin-close">Listo</button></div>`;
-  document.body.appendChild(el);
+  document.body.appendChild(el);RK.finLog=log;rkPushMe().catch(()=>{});
   requestAnimationFrame(()=>{el.classList.add("show");countUp(el);setTimeout(confetti,reduceMotion()?0:380)});
   setTimeout(()=>{const b=el.querySelector("[data-act=fin-close]");b&&b.focus({preventScroll:true})},500);
 }
@@ -3625,9 +3897,17 @@ function swapSheet(i){
    ${grp.length?`<div class="sec-t sm">Otros de ${esc(GROUPS[ex.g].n.toLowerCase())}</div><div class="group">${grp.map(id=>pickRow("swap-to",i,id)).join("")}</div>`:""}
    ${!same.length&&!grp.length?`<div class="empty"><b>No hay otra opción</b>Con las máquinas que marcaste, este es el único.</div>`:""}`);
 }
-function addSheet(){
-  openSheet(`<div class="dlh"><h2 class="t-yak">Agregar ejercicio</h2></div><p class="sub">Primero los de hoy; abajo, todos los demás.</p>`+addList(S.active.day,new Set(S.active.ex.map(e=>e.id)),"add-to"));
+// 10-dic (Marg): elegir VARIOS y un solo botón; tocar el dibujo lo abre en grande con «Agregar este».
+const ADD={sel:new Set()};
+function addSheet(keep){
+  if(!keep)ADD.sel=new Set();
+  openSheet(`<div class="dlh"><h2 class="t-yak">Agregar ejercicios</h2></div><p class="sub">Toca los que quieras. Toca el dibujo para verlo en grande.</p>`+
+    addList(S.active.day,new Set(S.active.ex.map(e=>e.id)),"add-pick")+`<div class="dl-foot add-foot"><button class="dl-save press" data-act="add-sel" id="addGo"></button></div>`);
+  addFoot();
 }
+function addFoot(){const b=$("#addGo");if(!b)return;const n=ADD.sel.size;b.disabled=!n;b.textContent=n?`Agregar ${n===1?"1 ejercicio":n+" ejercicios"}`:"Elige uno o varios"}
+function addPick(ids){const A=S.active,k=A.ex.length;ids.filter(id=>!A.ex.some(e=>e.id===id)).forEach(id=>A.ex.push(newEx(id)));
+  if(A.ex.length>k)A.cur=k;save();closeSheet();renderSession();toast(ids.length>1?`Agregué ${ids.length} ejercicios`:`Agregué ${esc(EX[ids[0]].n.toLowerCase())}`)}
 
 /* ---------- progreso ---------- */
 /* ---------- progreso: gráficas (mismas reglas que el Análisis de Senju) ----------
@@ -4364,6 +4644,668 @@ function renderOnboard(){
   setDock(`<button class="big" data-act="ob-next">${i===OB_N-1?"Ver mi rutina":i===3?`Seguir · ${p.days} días · ${p.min} min`:"Seguir"}</button>`);
   if(i===5)eqCounts();
 }
+/* ===================== RANKING + ESTADOS (10-dic-2026) =====================
+   Maqueta aprobada por Marg: maqueta-3dic/comunidad_C.png (UNA pestaña) + comunidad_D.png (likes, foto en el entreno,
+   foto de perfil). Vive en el Firebase de YAK (yak-gym-dcf5b), al lado de los gimnasios de la comunidad.
+   - Identidad: la misma cuenta de Google de la app. La sesión anónima de los gimnasios se ENLAZA a Google
+     (linkWithCredential): conserva el mismo uid y sus listas de máquinas. Si esa cuenta ya estaba en otro teléfono,
+     se entra a ese uid (el lugar en el ranking no se pierde al cambiar de teléfono).
+   - Metros de la semana, calculados en el teléfono con los entrenos de la persona (rkScore): 600 por cumplir su plan,
+     20 por ejercicio que iguala o supera su vez anterior (tope 300), 100 por cerrar la semana. Tope 1,000. Se
+     reinicia el domingo. No suman: entrenar de más, las 2 primeras veces de un ejercicio ni un salto de más de 15 %.
+   - Colecciones: people/{uid} (lo de esta semana, chico) · faces/{uid} (foto de perfil propia, 240 px, aparte para
+     no bajarla cada vez) · groups/{código} · posts/{id} (el estado, chico) · imgs/{id} (la foto del estado, aparte y
+     solo cuando se ve) · reports/{id}. Reglas: firebase/yak-firestore.rules.
+   - Los estados se borran a las 24 h: no se leen más (las claves llevan el día) y el teléfono de quien lo subió los
+     borra al abrir el ranking. */
+const RK_DAY=864e5,RK_TOP=1000,RK_IMPROVE=20,RK_IMPROVE_MAX=300,RK_PLAN=600,RK_CLOSE=100,RK_JUMP=1.15;
+const rkWeek=()=>dk(weekStart(Date.now()));
+const rkLocal=()=>inClaude()||P.get("rkLocal",false); // motor de prueba en este teléfono (para revisar sin Firebase)
+// ---------- el puntaje, en el teléfono ----------
+function rkBest(E,x,u){return E.s.reduce((m,st)=>{const w=x.r?wAs(E,st,u):0;return !m||w>m.w+.01||(Math.abs(w-m.w)<=.01&&st.r>m.r)?{w,r:st.r}:m},null)}
+// ¿este ejercicio igualó o superó su vez anterior, contando solo desde su 3ª vez y sin saltos de más de 15 %?
+function rkImproved(l,e){
+  const x=EX[e.id];if(!x||x.cardio||!e.s.length)return false;
+  const t=logT(l),prev=S.logs.filter(o=>logT(o)<t&&(o.ex||[]).some(y=>y.id===e.id&&y.s.length)).sort((a,b)=>logT(b)-logT(a));
+  if(prev.length<2)return false;
+  const pv=prev[0].ex.find(y=>y.id===e.id&&y.s.length),u=exU(e.id),n=rkBest(e,x,u),o=rkBest(pv,x,u);
+  if(x.r){if(o.w>0&&n.w>o.w*RK_JUMP+.01)return false;return n.w>o.w+.01||(Math.abs(n.w-o.w)<=.01&&n.r>=o.r)}
+  if(n.r>Math.max(o.r*RK_JUMP,o.r+1))return false;return n.r>=o.r;
+}
+function rkDays(a,b){const s=new Set();S.logs.forEach(l=>{const t=logT(l);if(t>=a&&t<b)s.add(dk(t))});return s}
+function rkScore(){
+  const w0=weekStart(Date.now()),w1=w0+7*RK_DAY,plan=Math.max(1,planDays());
+  const ls=S.logs.filter(l=>{const t=logT(l);return t>=w0&&t<w1});
+  const days=rkDays(w0,w1),n=Math.min(days.size,plan);
+  let up=0;ls.forEach(l=>(l.ex||[]).forEach(e=>{if(rkImproved(l,e))up++}));
+  const m=Math.min(RK_TOP,Math.round(RK_PLAN*n/plan)+Math.min(RK_IMPROVE_MAX,up*RK_IMPROVE)+(days.size>=plan?RK_CLOSE:0));
+  let st=days.size>=plan?1:0;
+  for(let k=1;k<160;k++){const a=new Date(w0);a.setDate(a.getDate()-7*k);const b=new Date(a);b.setDate(b.getDate()+7);
+    if(rkDays(a.getTime(),b.getTime()).size>=plan)st++;else break}
+  const d=[0,1,2,3,4,5,6].map(i=>{const x=new Date(w0);x.setDate(x.getDate()+i);return days.has(dk(x.getTime()))?"1":"0"}).join("");
+  return{m,c:Math.round(100*n/plan),up,st,d,n,plan,per:Math.round(RK_PLAN/plan),done:days.size>=plan};
+}
+// ---------- quién soy ----------
+const RK={me:null,people:{},groups:{},tab:P.get("rkTab","")||"",met:P.get("rkMet","m"),feed:null,imgs:{},busy:false,err:""};
+const rkIn=()=>!!P.get("rkIn",false);
+const rkDot=n=>String(n||"")+(/[.!?]$/.test(String(n||""))?"":".");
+const rkShort=full=>{const p=String(full||"").trim().split(/\s+/).filter(Boolean);if(!p.length)return"Sin nombre";return(p[0]+(p.length>1?" "+p[p.length-1][0]+".":"")).slice(0,30)};
+function rkGymKey(){const s=gymSel();if(!s||s.normal||!s.gid)return"";return s.gid+(s.bid?"/"+s.bid:"")}
+function rkGymName(){const s=gymSel();if(!s||s.normal)return"";return s.gn+(s.bn&&s.bn!=="Principal"?" "+s.bn:"")}
+function rkZone(){const s=gymSel();return s&&!s.normal&&s.city?gNorm(s.city):""}
+const rkGroups=()=>P.get("rkGroups",[]); // [{c:"K7P2QX",n:"Amigos"}]
+// ---------- motor Firestore ----------
+const okPhoto=()=>false; // la foto de la cuenta de Google no se usa: la foto es solo la que cada quien sube
+const okImg=d=>typeof d==="string"&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(d);
+const isGoogle=u=>!!(u&&!u.isAnonymous&&(u.providerData||[]).some(p=>p.providerId==="google.com"));
+const RK_FS={
+  f(){return yfb?Promise.resolve(yfb):loadYakFB()},
+  async user(){const f=await this.f();await f.auth.authStateReady();return isGoogle(f.auth.currentUser)?f.auth.currentUser:null},
+  async getDocs(q){const f=await this.f();return(await f.F.getDocs(q)).docs.map(x=>Object.assign({id:x.id},x.data()))},
+  async get(col,id){const f=await this.f();const s=await f.F.getDoc(f.F.doc(f.db,col,id));return s.exists()?Object.assign({id:s.id},s.data()):null},
+  async set(col,id,o,merge){const f=await this.f();await f.F.setDoc(f.F.doc(f.db,col,id),o,merge?{merge:true}:undefined)},
+  async del(col,id){const f=await this.f();await f.F.deleteDoc(f.F.doc(f.db,col,id))},
+  async where(col,field,op,val){const f=await this.f();return this.getDocs(f.F.query(f.F.collection(f.db,col),f.F.where(field,op,val)))},
+  async add(col,o){const f=await this.f();return(await f.F.addDoc(f.F.collection(f.db,col),o)).id},
+  async prefix(col,field,q){const f=await this.f();return this.getDocs(f.F.query(f.F.collection(f.db,col),f.F.where(field,">=",q),f.F.where(field,"<=",q+"\uf8ff"),f.F.limit(12)))},
+  async like(pid,uid,on){const f=await this.f();await f.F.updateDoc(f.F.doc(f.db,"posts",pid),{["lk."+uid]:on?true:f.F.deleteField()})}
+};
+// motor de prueba: todo en este teléfono (localStorage gym:rkdb). Sirve para revisar pantallas sin Firebase.
+const RK_LOC={
+  db(){return P.get("rkdb",{people:{},faces:{},groups:{},posts:{},imgs:{},reports:{}})},
+  put(d){P.set("rkdb",d)},
+  async user(){const id=P.get("rkLocalUid","");return id?{uid:id,displayName:P.get("rkLocalName","Tú"),photoURL:""}:null},
+  async get(col,id){const d=this.db()[col]||{};return d[id]?Object.assign({id},d[id]):null},
+  async set(col,id,o,merge){const d=this.db();d[col]=d[col]||{};d[col][id]=merge?Object.assign({},d[col][id]||{},o):o;this.put(d)},
+  async del(col,id){const d=this.db();if(d[col])delete d[col][id];this.put(d)},
+  async where(col,field,op,val){const d=this.db()[col]||{};return Object.entries(d).map(([id,o])=>Object.assign({id},o)).filter(o=>
+    op==="=="?o[field]===val:op==="array-contains"?(o[field]||[]).includes(val):op==="array-contains-any"?(o[field]||[]).some(v=>val.includes(v)):false)},
+  async add(col,o){const id=uid();await this.set(col,id,o);return id},
+  async prefix(col,field,q){const d=this.db()[col]||{};return Object.entries(d).map(([id,o])=>Object.assign({id},o)).filter(o=>String(o[field]||"").startsWith(q)).slice(0,12)},
+  async like(pid,u,on){const d=this.db(),p=d.posts[pid];if(!p)return;p.lk=p.lk||{};if(on)p.lk[u]=true;else delete p.lk[u];this.put(d)}
+};
+const rkDB=()=>rkLocal()?RK_LOC:RK_FS;
+// Entrar con Google en el proyecto de YAK (yak-gym-dcf5b). La sesión anónima de los gimnasios se ENLAZA a Google: se
+// conserva el uid y lo que ya había hecho. Si esa cuenta ya estaba en YAK desde otro teléfono, se entra a esa.
+// - Web: la ventana de Google del propio proyecto de YAK (necesita el proveedor Google prendido y el dominio autorizado).
+// - App de Android: el pase de la cuenta del teléfono. Ese pase lo firma el cliente WEB de la Biblia (biblia-216ae), así
+//   que YAK lo acepta solo si ese ID está en Authentication → Google → «Allowlist client IDs from external projects».
+async function rkGoogle(){
+  if(rkLocal()){if(!P.get("rkLocalUid",""))P.set("rkLocalUid","yo"+uid().slice(-5));return RK_LOC.user()}
+  const f=await loadYakFB();await f.auth.authStateReady();
+  const u=f.auth.currentUser,anon=u&&u.isAnonymous;
+  const took=async e=>{if(e&&(e.code==="auth/credential-already-in-use"||e.code==="auth/email-already-in-use")){
+    const c=f.A.GoogleAuthProvider.credentialFromError(e);if(c){await f.A.signInWithCredential(f.auth,c);return true}}throw e};
+  if(NATIVE){
+    if(!GOOGLE_WEB_CLIENT)throw{code:"falta-configurar"};
+    const SL=NP("SocialLogin");await SL.initialize({google:{webClientId:GOOGLE_WEB_CLIENT}});
+    const r=await SL.login({provider:"google",options:{forcePrompt:false}});
+    const tok=r&&r.result&&r.result.idToken;if(!tok)throw{code:"sin-pase"};
+    const cred=f.A.GoogleAuthProvider.credential(tok);
+    try{if(anon)await f.A.linkWithCredential(u,cred);else await f.A.signInWithCredential(f.auth,cred)}catch(e){await took(e)}
+  }else{
+    const p=new f.A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+    try{if(anon)await f.A.linkWithPopup(u,p);else await f.A.signInWithPopup(f.auth,p)}catch(e){await took(e)}
+  }
+  await f.auth.currentUser.getIdToken(true);
+  return f.auth.currentUser;
+}
+function rkGInfo(u){const g=(u&&u.providerData||[]).find(p=>p.providerId==="google.com")||u||{};return{name:g.displayName||(u&&u.displayName)||"",photo:okPhoto(g.photoURL)?g.photoURL:""}}
+// ---------- fotos: se achican EN EL TELÉFONO antes de subir (y el canvas no copia la ubicación ni otros datos) ----------
+function rkShrink(file,max,square,q){return new Promise((ok,no)=>{const im=new Image(),url=URL.createObjectURL(file);
+  im.onload=()=>{URL.revokeObjectURL(url);let sx=0,sy=0,sw=im.naturalWidth,sh=im.naturalHeight;
+    if(square){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)/2;sw=sh=s}else if(sw/sh>4/5*1.02){const w=sh*4/5;sx=(sw-w)/2;sw=w}else if(sh/sw>5/4*1.02){const h=sw*5/4;sy=(sh-h)/2;sh=h}
+    const k=Math.min(1,max/Math.max(sw,sh)),c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+    c.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);let d=c.toDataURL("image/webp",q);if(!/^data:image\/webp/.test(d))d=c.toDataURL("image/jpeg",q);ok(d)};
+  im.onerror=()=>{URL.revokeObjectURL(url);no(new Error("foto"))};im.src=url})}
+function rkPick(capture){return new Promise(ok=>{const i=document.createElement("input");i.type="file";i.accept="image/*";if(capture)i.capture=capture;
+  i.onchange=()=>ok(i.files&&i.files[0]||null);i.click()})}
+// ---------- caras ----------
+const RK_FACE=P.get("rkFaces",{}); // uid → {v, d} (las propias de cada quien, guardadas en el teléfono)
+function rkFaceSrc(p){if(!p)return"";if(p.pv&&RK_FACE[p.id]&&RK_FACE[p.id].v===p.pv)return RK_FACE[p.id].d;return p.pv?"":okPhoto(p.pg)?p.pg:""}
+async function rkLoadFaces(list){
+  const need=list.filter(p=>p.pv&&!(RK_FACE[p.id]&&RK_FACE[p.id].v===p.pv));if(!need.length)return false;
+  await Promise.all(need.map(p=>rkDB().get("faces",p.id).then(f=>{if(f&&okImg(f.d))RK_FACE[p.id]={v:f.v,d:f.d}}).catch(()=>{})));
+  const ids=Object.keys(RK_FACE);if(ids.length>120)ids.slice(0,ids.length-120).forEach(k=>delete RK_FACE[k]);
+  P.set("rkFaces",RK_FACE);return true;
+}
+const FACE_SVG='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="7.5"/><path d="M5 41c0-8.5 6.5-13.5 15-13.5S35 32.5 35 41z"/></svg>';
+function rkFace(p,cls){const s=rkFaceSrc(p);return `<span class="rk-pf ${cls||""}">${s?`<img src="${esc(s)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:FACE_SVG}</span>`}
+// ---------- leer el ranking ----------
+function rkTabs(){
+  const t=rkGroups().map(g=>({k:"g:"+g.c,n:g.n,c:g.c}));
+  const gk=rkGymKey();if(gk)t.push({k:"y:"+gk,n:"Mi gym"});
+  if(rkZone())t.push({k:"z:"+rkZone(),n:"Mi zona"});
+  return t;
+}
+async function rkLoadTab(k){
+  const w=rkWeek(),db=rkDB();let list;
+  if(k.startsWith("g:"))list=await db.where("people","gs","array-contains",k.slice(2));
+  else if(k.startsWith("y:"))list=await db.where("people","kg","==",w+"|"+k.slice(2));
+  else list=await db.where("people","kz","==",w+"|"+k.slice(2));
+  list.forEach(p=>{if(p.w!==w){p.m=0;p.c=0;p.up=0;p.d="0000000"}RK.people[p.id]=p});
+  RK.groups[k]=list.map(p=>p.id);return list;
+}
+const RK_MET={m:["Metros","m"],c:["Constancia","%"],up:["Mejoró","ej."],st:["Racha","sem"]};
+function rkSorted(k,met){const ids=RK.groups[k]||[];const bl=P.get("rkBlock",[]);
+  return ids.map(id=>RK.people[id]).filter(p=>p&&(p.id===RK.me||!bl.includes(p.id))).sort((a,b)=>(b[met]||0)-(a[met]||0)||(b.m||0)-(a.m||0)||(a.t||0)-(b.t||0))}
+// ---------- guardar lo mío ----------
+async function rkPushMe(force){
+  if(!rkIn()||!RK.me)return;
+  const sc=rkScore(),w=rkWeek(),gk=rkGymKey(),zk=rkZone();
+  const o={n:P.get("rkName",""),pg:"",pv:P.get("rkPv",0),w,m:sc.m,c:sc.c,up:sc.up,st:sc.st,d:sc.d,
+    kg:gk?w+"|"+gk:"",kz:zk?w+"|"+zk:"",gym:rkGymName().slice(0,60),gs:rkGroups().map(g=>g.c),since:P.get("rkSince",Date.now()),t:Date.now()};
+  const sig=JSON.stringify(Object.assign({},o,{t:0}));if(!force&&sig===P.get("rkSig",""))return;
+  await rkDB().set("people",RK.me,o);P.set("rkSig",sig);RK.people[RK.me]=Object.assign({id:RK.me},o);
+}
+// ---------- estados ----------
+const rkKeysFor=(day)=>{const out=rkGroups().map(g=>"g:"+g.c+"|"+day),gk=rkGymKey();if(gk)out.push("y:"+gk+"|"+day);return out.slice(0,15)};
+async function rkLoadFeed(){
+  const today=dk(Date.now()),yest=dk(Date.now()-RK_DAY);const keys=[...rkKeysFor(today),...rkKeysFor(yest)];
+  if(!keys.length){RK.feed=[];return RK.feed}
+  const ps=await rkDB().where("posts","k","array-contains-any",keys);const bl=P.get("rkBlock",[]),mu=P.get("rkMute",[]),hid=P.get("rkHid",[]);
+  RK.feed=ps.filter(p=>p.at>Date.now()-RK_DAY&&!bl.includes(p.by)&&!mu.includes(p.by)&&!hid.includes(p.id)).sort((a,b)=>b.at-a.at);
+  return RK.feed;
+}
+async function rkCleanMine(){ // lo mío de hace más de 24 h se borra (y su foto)
+  if(!RK.me)return;try{const mine=await rkDB().where("posts","by","==",RK.me);
+    for(const p of mine)if(p.at<Date.now()-RK_DAY){if(p.img)await rkDB().del("imgs",p.id).catch(()=>{});await rkDB().del("posts",p.id)}}catch(e){console.warn("limpiar",e)}
+}
+function rkCard(l){if(!l)return null;const sc=rkScore();
+  const prs=(l.ex||[]).filter(e=>rkImproved(l,e)).slice(0,1).map(e=>{const x=EX[e.id],b=rkBest(e,x,exU(e.id));return x.r?`${x.n} ${fmtW(b.w)} ${exU(e.id)} × ${b.r}`:`${x.n} ${b.r}${uR(x)}`});
+  return{d:String(dayLbl(l)).slice(0,40),min:logMin(l),ex:(l.ex||[]).length,m:sc.m,pr:(prs[0]||"").slice(0,60)}}
+async function rkPost(o){ // o: {img, live, mn, card}
+  if(!rkIn()||!RK.me)return;const day=dk(Date.now());
+  const p={by:RK.me,n:P.get("rkName",""),pg:"",pv:P.get("rkPv",0),k:rkKeysFor(day),at:Date.now(),live:!!o.live,mn:o.mn||0,card:o.card||null,img:!!o.img,lk:{}};
+  if(!p.k.length){toast("Únete a un grupo o elige tu gimnasio para compartir");return}
+  const id=await rkDB().add("posts",p);if(o.img)await rkDB().set("imgs",id,{by:RK.me,d:o.img});RK.imgs[id]=o.img||null;
+  await pfKeep(id,p,o.img).catch(e=>{console.warn("perfil",e);toast("Se compartió, pero no se guardó en tu perfil")});
+  RK.feed=[Object.assign({id},p)].concat(RK.feed||[]);
+}
+const rkLiked=p=>!!(p.lk&&RK.me&&p.lk[RK.me]);
+const rkLikes=p=>Object.keys(p.lk||{}).length;
+async function rkLike(pid,on){const p=(RK.feed||[]).find(x=>x.id===pid);if(!p||!RK.me)return;
+  p.lk=p.lk||{};if(on)p.lk[RK.me]=true;else delete p.lk[RK.me];rkLikeUI(p);
+  try{await rkDB().like(pid,RK.me,on)}catch(e){console.error(e);if(on)delete p.lk[RK.me];else p.lk[RK.me]=true;rkLikeUI(p);toast("No se pudo guardar el like")}}
+function rkLikeUI(p){document.querySelectorAll(`[data-act=rk-like][data-id="${p.id}"]`).forEach(b=>{const on=rkLiked(p);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+  const n=b.querySelector("b");if(n)n.textContent=b.dataset.long?`Me gusta${rkLikes(p)?" · "+rkLikes(p):""}`:rkLikes(p)})}
+async function rkImg(pid){if(pid in RK.imgs)return RK.imgs[pid];const d=await rkDB().get("imgs",pid).catch(()=>null);RK.imgs[pid]=d&&okImg(d.d)?d.d:null;return RK.imgs[pid]}
+function rkLazyImgs(root){const els=(root||document).querySelectorAll("[data-rkimg]:not([data-done])");if(!els.length)return;
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);el.dataset.done=1;
+    rkImg(el.dataset.rkimg).then(d=>{if(d){el.style.backgroundImage=`url("${d}")`;el.classList.add("has")}else el.classList.add("gone")})}),{rootMargin:"300px"});
+  els.forEach(e=>io.observe(e))}
+const rkAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"ahora":m<60?`hace ${m} min`:`hace ${Math.round(m/60)} h`};
+function rkWhere(p){const gs=rkGroups(),k=(p.k||[])[0]||"";if(k.startsWith("y:"))return"Mi gym";const g=gs.find(x=>k.startsWith("g:"+x.c));return g?g.n:""}
+function rkTag(p){if(!p.img)return"";if(p.live&&Date.now()-p.at<3*36e5)return`<span class="rk-ptag"><i></i>${p.mn?`En el entreno · min ${p.mn}`:"Entrenando ahora"}</span>`;
+  return p.mn?`<span class="rk-ptag">${ic("dumbbell",14)}En el entreno · min ${p.mn}</span>`:""}
+function rkSnap(c,cls){if(!c)return"";return `<div class="rk-snap ${cls||""}"><p class="t-yak">${esc(c.d)}</p><div class="rk-snap-r"><div>${+c.min||0}<small>minutos</small></div><div>${+c.ex||0}<small>${+c.ex===1?"ejercicio":"ejercicios"}</small></div><div>${+c.m||0}<small>metros</small></div></div>
+  ${c.pr?`<div class="rk-snap-pr"><i>↑</i>Marca nueva · ${esc(c.pr)}</div>`:""}</div>`}
+function rkLikeBtn(p,long){const on=rkLiked(p);return `<button class="rk-k${on?" on":""} press" data-act="rk-like" data-id="${esc(p.id)}" aria-pressed="${on}"${long?' data-long="1"':""} aria-label="Me gusta">${RK_HEART}<b>${long?`Me gusta${rkLikes(p)?" · "+rkLikes(p):""}`:rkLikes(p)}</b></button>`}
+const RK_HEART='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-8.5-5.3-8.5-11.3A4.7 4.7 0 0112 7a4.7 4.7 0 018.5 2.7C20.5 15.7 12 21 12 21z"/></svg>';
+const RK_PEAK='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 20L9.5 7l3.6 6.2L15.5 9 22 20z"/></svg>';
+const RK_CAM='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8.2 4h7.6l1.6 2.3H21V20H3V6.3h3.6zM12 9a4 4 0 100 8 4 4 0 000-8z"/></svg>';
+function rkPostHTML(p,inProf){const who=RK.people[p.by]||{id:p.by,n:p.n,pg:p.pg,pv:p.pv};const mine=p.by===RK.me,c=p.card;
+  return `<article class="rk-post"><div class="rk-who"><a class="press" href="#/persona/${esc(p.by)}">${rkFace(who)}</a><div><b>${esc(p.n||"Sin nombre")}</b><span>${esc(rkAgo(p.at))}${rkWhere(p)?" · "+esc(rkWhere(p)):""}</span></div>
+   <button class="rk-more press" data-act="rk-more" data-id="${esc(p.id)}" aria-label="Opciones">${ic("more",20)}</button></div>
+   ${p.img?`<button class="rk-photo press" data-act="rk-view" data-u="${esc(p.by)}" data-id="${esc(p.id)}" data-rkimg="${esc(p.id)}" aria-label="Ver la foto">${rkTag(p)}</button>
+     ${c?`<div class="rk-mini"><b>${esc(c.d)}</b> · ${+c.min||0} min · +${+c.m||0} m</div>`:""}`:rkSnap(c)}
+   <div class="rk-act">${rkLikeBtn(p)}${mine||inProf?"":`<a class="rk-k ghost press" href="#/persona/${esc(p.by)}">Ver su perfil</a>`}</div></article>`}
+// ---------- la pestaña ----------
+async function rkBoot(){ // sesión + yo + grupos + lo de hoy
+  const u=await rkDB().user();if(!u){P.set("rkIn",false);RK.me=null;return false}
+  RK.me=u.uid;return true;
+}
+function renderRanking(){
+  setTabs("ranking");setDock(null);setBar({title:"Ranking"});
+  if(!rkIn()){rkJoinScreen();return}
+  const w0=weekStart(Date.now()),w1=new Date(w0+6*RK_DAY);
+  const rng=`${new Date(w0).getDate()} – ${w1.getDate()} ${w1.toLocaleDateString("es",{month:"short"}).replace(".","")}`;
+  view.innerHTML=`<header class="lt rk-hd"><div><div class="yh-date">${esc(rng)} · se reinicia el domingo</div><h1 class="t-yak">Ranking</h1></div>
+    <button class="yh-b press" data-act="rk-rules" aria-label="Cómo se suman los metros">${ic("info",22)}</button></header>
+   <div id="rkBody"><div class="rk-load">Cargando tu ranking…</div></div>`;
+  rkRefresh();
+}
+async function rkRefresh(){
+  const body=$("#rkBody");if(!body)return;
+  try{
+    if(!(await rkBoot())){rkJoinScreen();return}
+    await rkPushMe();
+    const tabs=rkTabs();if(!tabs.find(t=>t.k===RK.tab))RK.tab=tabs[0]?tabs[0].k:"";
+    await Promise.all([RK.tab?rkLoadTab(RK.tab):null,rkLoadFeed()]);
+    const all=Object.values(RK.people);await rkLoadFaces(all.concat((RK.feed||[]).map(p=>({id:p.by,pv:p.pv}))));
+    RK.err="";rkDraw();rkCleanMine();pfLoadFriends().then(pfSync).catch(e=>console.warn("perfil",e));
+  }catch(e){console.error(e);RK.err=(e&&e.code)||"error";
+    if($("#rkBody"))$("#rkBody").innerHTML=`<div class="empty"><b>No se pudo cargar el ranking</b>Revisa tu internet y vuelve a intentar.${RK.err?` <small>(${esc(String(RK.err).replace(/^.*\//,""))})</small>`:""}<button class="big ghost press" data-act="rk-retry" style="margin-top:14px">Intentar de nuevo</button></div>`}
+}
+function rkStories(){
+  const me=RK.people[RK.me]||{id:RK.me,pg:"",pv:P.get("rkPv",0)};const seen=P.get("rkSeen",{});
+  const by=[];(RK.feed||[]).forEach(p=>{if(p.by!==RK.me&&!by.includes(p.by))by.push(p.by)});
+  return `<div class="rk-st"><button class="rk-so me press" data-act="rk-photo" aria-label="Subir una foto">${rkFace(me)}<span class="rk-plus">+</span><small>Tú</small></button>
+   ${by.map(u=>{const ps=RK.feed.filter(p=>p.by===u),ns=ps.some(p=>!seen[p.id]),pp=RK.people[u]||{id:u,pg:ps[0].pg,pv:ps[0].pv};
+     return `<button class="rk-so${ns?"":" seen"} press" data-act="rk-view" data-u="${esc(u)}">${rkFace(pp)}<small>${esc(String(ps[0].n||"").split(" ")[0])}</small></button>`}).join("")}</div>`;
+}
+function rkDraw(){
+  const body=$("#rkBody");if(!body)return;
+  const tabs=rkTabs(),k=RK.tab,met=RK.met,list=k?rkSorted(k,met):[],byM=k?rkSorted(k,"m"):[];
+  const chips=`<div class="rk-chips" role="tablist">${tabs.map(t=>`<button class="chip${t.k===k?" on":""} press" data-act="rk-tab" data-k="${esc(t.k)}" role="tab" aria-selected="${t.k===k}">${esc(t.n)}${RK.groups[t.k]&&t.k===k?" · "+RK.groups[t.k].length:""}</button>`).join("")}<button class="chip add press" data-act="rk-group">+ Grupo</button></div>`;
+  let hero="",rows="";
+  if(!k)hero=`<div class="rk-hero"><div class="rk-lb">Todavía sin grupo</div><p class="rk-nx">Crea un grupo con tus amigos o elige tu gimnasio para ver con quién compites esta semana.</p><button class="yh-go press" data-act="rk-group">Crear o unirme a un grupo</button></div>`;
+  else{
+    const sc=rkScore(),r=byM.findIndex(p=>p.id===RK.me)+1,N=byM.length,above=r>1?byM[r-2]:null,below=byM[r]||null;
+    const r0k="rkR0:"+k+":"+rkWeek(),r0=P.get(r0k,0);if(r&&(!r0||r>r0))P.set(r0k,r);const up=r0&&r?r0-r:0;
+    const gain=sc.n<sc.plan?` Un entreno más te da ${sc.per}.`:" Ya cerraste tu semana: igualar o superar te da 20 m por ejercicio.";
+    let nx;
+    if(!r)nx="Tu entreno de hoy ya cuenta. Abre esta pantalla de nuevo en un momento.";
+    else if(r===1)nx=below?`Vas primero. ${esc(below.n)} va a ${Math.max(0,(RK.people[RK.me].m||0)-(below.m||0))} m de ti.`:"Vas primero.";
+    else if(N>50&&up>0)nx=`Esta semana subiste <b>${up.toLocaleString("es-GT")} lugares</b>.${gain}`;
+    else{const gap=(above.m||0)-(RK.people[RK.me].m||0);nx=gap<=0?`Vas empatado con ${esc(rkDot(above.n))}${gain}`:`Te faltan <b>${gap} m</b> para alcanzar a ${esc(above.n)} (#${r-1}).${gain}`}
+    const myM=(RK.people[RK.me]||{}).m||0;
+    hero=`<div class="rk-hero"><div class="rk-lb">${r?`Vas #${r.toLocaleString("es-GT")} de ${N.toLocaleString("es-GT")}`:"Esta semana"}</div><div class="rk-num">${numEl(myM)}<small>m de 1,000</small></div>
+      <div class="rk-bar"><i style="width:${Math.min(100,myM/10)}%"></i></div>
+      <div class="rk-nx">${N>50&&up>0?`<span class="rk-up">${ic("chev",16).replace("<svg",'<svg style="transform:rotate(-90deg)"')}</span>`:above?rkFace(above):""}<span>${nx}</span></div></div>`;
+    const mets=`<div class="rk-chips sm">${Object.entries(RK_MET).map(([m,[n]])=>`<button class="chip${m===met?" on":""} press" data-act="rk-met" data-m="${m}">${n}</button>`).join("")}</div>`;
+    const big=list.length>50,mi=list.findIndex(p=>p.id===RK.me);
+    let show=list.map((p,i)=>({p,i}));if(big)show=show.filter(({i})=>i<3||Math.abs(i-mi)<=1);
+    const row=({p,i})=>`<a class="rk-row${p.id===RK.me?" me":""} press" href="#/persona/${esc(p.id)}"${p.id===RK.me?' id="rkMine"':""}>${i<3?`<span class="rk-medal">${i+1}</span>`:`<span class="rk-pos">${(i+1).toLocaleString("es-GT")}</span>`}${rkFace(p)}<span class="rk-nm">${p.id===RK.me?"Tú":esc(p.n)}${!p.m&&p.id!==RK.me?"<small>sin entrenar aún</small>":""}</span><span class="rk-v">${(p[met]||0).toLocaleString("es-GT")} <small>${RK_MET[met][1]}</small></span></a>`;
+    let html="",prev=-1;show.forEach(x=>{if(prev>=0&&x.i>prev+1)html+=`<div class="rk-gap">· · ·</div>`;html+=row(x);prev=x.i});
+    rows=mets+`<div class="rk-list">${html||`<div class="rk-empty">Nadie ha entrenado esta semana todavía.</div>`}</div>`;
+    if(mi>=0)rows+=`<a class="rk-stick press" id="rkStick" href="#/persona/${esc(RK.me)}" hidden><span class="rk-pos">${(mi+1).toLocaleString("es-GT")}</span>${rkFace(RK.people[RK.me])}<span class="rk-nm">Tú</span><span class="rk-v">${(list[mi][met]||0).toLocaleString("es-GT")} <small>${RK_MET[met][1]}</small></span></a>`;
+  }
+  const feed=(RK.feed||[]),isZ=k&&k.startsWith("z:");
+  const fh=`<div class="rk-fh"><h2>Hoy en tu grupo</h2><span>se ven 24 h</span></div>
+    ${feed.length?feed.map(x=>rkPostHTML(x)).join(""):`<div class="rk-empty card">Todavía nadie sube nada hoy. Toca tu foto de arriba para subir la tuya, o comparte tu entreno al terminar.</div>`}
+    ${isZ?`<p class="rk-note">En «Mi zona» solo ves el ranking: las fotos son solo entre tus grupos y tu gym.</p>`:""}`;
+  body.innerHTML=rkStories()+chips+hero+rows+fh;
+  countUp(body);rkLazyImgs(body);rkStickWatch();
+}
+let rkIO=null;
+function rkStickWatch(){if(rkIO){rkIO.disconnect();rkIO=null}const me=$("#rkMine"),st=$("#rkStick");if(!me||!st)return;
+  rkIO=new IntersectionObserver(es=>es.forEach(en=>{st.hidden=en.isIntersecting}),{root:app,rootMargin:"0px 0px -150px 0px"});rkIO.observe(me)}
+// ---------- entrar: tu foto (una vez) ----------
+let RKJ={pick:"no",img:"",busy:false};
+function rkJoinScreen(){
+  setTabs(null);setBar({back:true,backTxt:"Atrás",title:"Tu foto"});
+  const prev=RKJ.pick!=="no"&&RKJ.img?`<img src="${esc(RKJ.img)}" alt="">`:FACE_SVG;
+  const opt=(k,icn,t,s)=>`<button class="rk-opt press" data-act="rk-jpick" data-v="${k}" aria-pressed="${RKJ.pick===k}"><span class="rk-oi">${icn}</span><span class="rk-ot"><b>${t}</b><small>${s}</small></span><span class="rk-rd"></span></button>`;
+  view.innerHTML=`<header class="lt"><div class="yh-date">Antes de entrar al ranking</div><h1 class="t-yak">Tu foto</h1></header>
+   <p class="rk-lead">Con tu foto, tus amigos te reconocen en el ranking.</p>
+   <div class="rk-big">${prev}</div><p class="rk-lead c">La puedes cambiar cuando quieras</p>
+   ${opt("cam",RK_CAM,"Tomar una ahora","Con la cámara")}
+   ${opt("gal",ic("copy",20),"Elegir de tu galería","Una que ya tengas")}
+   ${opt("no",ic("body",20),"Sin foto por ahora","La pones después en tu perfil")}
+   <p class="rk-note">Entras con tu cuenta de Google: si cambias de teléfono, no pierdes tu lugar.</p>`;
+  setDock(`<button class="big press" data-act="rk-join"${RKJ.busy?" disabled":""}>${RKJ.busy?"Entrando…":"Entrar al ranking"}</button>`);
+}
+async function rkJoin(){
+  if(RKJ.busy)return;if(RKJ.pick!=="no"&&!RKJ.img){toast("Primero toma o elige tu foto");return}
+  RKJ.busy=true;rkJoinScreen();
+  try{
+    const u=await rkGoogle(),gi=rkLocal()?{name:P.get("rkLocalName","Tú"),photo:""}:rkGInfo(u);RK.me=u.uid;
+    const prevMe=await rkDB().get("people",RK.me).catch(()=>null);
+    P.set("rkName",rkShort(gi.name||(sync.user&&sync.user.name)||"Tú"));P.set("rkSince",prevMe&&prevMe.since||Date.now());
+    if(prevMe&&Array.isArray(prevMe.gs)&&prevMe.gs.length&&!rkGroups().length){const gs=[];for(const c of prevMe.gs){const g=await rkDB().get("groups",c).catch(()=>null);if(g)gs.push({c,n:g.n})}P.set("rkGroups",gs)}
+    if(RKJ.pick==="no"){P.set("rkPg","");P.set("rkPv",prevMe&&prevMe.pv||0)}
+    else{const v=Date.now();await rkDB().set("faces",RK.me,{by:RK.me,d:RKJ.img,v});RK_FACE[RK.me]={v,d:RKJ.img};P.set("rkFaces",RK_FACE);P.set("rkPv",v);P.set("rkPg","")}
+    P.set("rkIn",true);P.set("rkSig","");await rkPushMe(true);RKJ={pick:"no",img:"",busy:false};setDock(null);renderRanking();
+  }catch(e){RKJ.busy=false;rkJoinScreen();const m=String((e&&(e.code||e.message))||"");if(/cancel/i.test(m)||/popup-closed/.test(m))return;loginError(e)}
+}
+async function rkJoinPick(v){RKJ.pick=v;if(v==="no"){rkJoinScreen();return}
+  const f=await rkPick(v==="cam"?"user":"");if(!f){rkJoinScreen();return}
+  try{RKJ.img=await rkShrink(f,240,true,.6)}catch(e){toast("No se pudo leer esa foto")}rkJoinScreen()}
+// ---------- grupos ----------
+function rkGroupSheet(){
+  openSheet(`<div class="dlh"><h2 class="t-yak">Grupos</h2></div><p class="sub">Compite con tus amigos. Cada grupo tiene un código: quien lo tenga, entra.</p>
+   ${rkGroups().map(g=>`<div class="rk-grow"><span><b>${esc(g.n)}</b><small>Código ${esc(g.c)}</small></span><button class="chip press" data-act="rk-gshare" data-c="${esc(g.c)}">Compartir</button><button class="chip press" data-act="rk-gleave" data-c="${esc(g.c)}">Salir</button></div>`).join("")}
+   <label class="rk-lbl" for="rkGn">Crear un grupo</label><div class="rk-in"><input id="rkGn" class="rk-input" maxlength="30" placeholder="Ej. Amigos del gym" autocomplete="off"><button class="chip on press" data-act="rk-gnew">Crear</button></div>
+   <label class="rk-lbl" for="rkGc">Unirme con un código</label><div class="rk-in"><input id="rkGc" class="rk-input" maxlength="6" placeholder="Ej. K7P2QX" autocomplete="off" style="text-transform:uppercase"><button class="chip on press" data-act="rk-gjoin">Unirme</button></div>`);
+}
+const rkCode=()=>Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+async function rkGroupNew(){const n=($("#rkGn").value||"").trim().slice(0,30);if(n.length<2){toast("Ponle un nombre al grupo");return}
+  try{let c=rkCode();for(let k=0;k<4&&await rkDB().get("groups",c);k++)c=rkCode();
+    await rkDB().set("groups",c,{n,by:RK.me,at:Date.now()});P.set("rkGroups",rkGroups().concat({c,n}));RK.tab="g:"+c;P.set("rkTab",RK.tab);
+    await rkPushMe(true);closeSheet();renderRanking();rkShare(c)}catch(e){console.error(e);toast("No se pudo crear el grupo")}}
+async function rkGroupJoin(){const c=($("#rkGc").value||"").trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){toast("El código tiene 6 letras y números");return}
+  if(rkGroups().some(g=>g.c===c)){toast("Ya estás en ese grupo");return}
+  try{const g=await rkDB().get("groups",c);if(!g){toast("No encontré ese código");return}
+    P.set("rkGroups",rkGroups().concat({c,n:g.n}));RK.tab="g:"+c;P.set("rkTab",RK.tab);await rkPushMe(true);closeSheet();renderRanking();toast(`Entraste a «${esc(g.n)}»`)}catch(e){console.error(e);toast("No se pudo entrar al grupo")}}
+async function rkShare(c){const g=rkGroups().find(x=>x.c===c);const txt=`Únete a mi grupo «${g?g.n:""}» en el ranking de YAK. Código: ${c}\nhttps://margrod.github.io/Gym/instalar.html`;
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(txt);toast(`Código ${c} copiado: pégalo en WhatsApp`)}catch(e){toast(`Tu código: ${c}`)}}
+// ---------- perfil social + amigos (10-dic-2026, maqueta-3dic/PERFIL_10dic_v2.png · A) ----------
+// profiles/{uid}: nombre, @usuario, frase, banner (lo ve quien entró con Google). users/{usuario}: lo reserva.
+// photos/{id}: miniatura de lo compartido · pimgs/{id}: la foto grande · logs/{uid}: últimos entrenos.
+// Estas tres solo las ven la persona y sus amigos. friends/{a_b}: una solicitud ("p") o amistad ("ok") por pareja.
+const PF={prof:{},photos:{},logs:{},fr:null,tab:"f",gym:null,q:"",res:null};
+const pfPair=(a,b)=>a<b?a+"_"+b:b+"_"+a;
+const pfOther=f=>f.u[0]===RK.me?f.u[1]:f.u[0];
+const pfRel=u=>{const f=(PF.fr||[]).find(x=>x.u.includes(u));return!f?"none":f.st==="ok"?"ok":f.from===RK.me?"sent":"got"};
+const pfFriends=()=>(PF.fr||[]).filter(f=>f.st==="ok").map(pfOther);
+const pfAsks=()=>(PF.fr||[]).filter(f=>f.st==="p"&&f.from!==RK.me).map(pfOther);
+const pfSlug=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9._]+/g,"").slice(0,16);
+const pfNorm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+async function pfLoadFriends(){PF.fr=await rkDB().where("friends","u","array-contains",RK.me);P.set("rkReqN",pfAsks().length);return PF.fr}
+async function pfLoadProfile(u){
+  const[pr,pe]=await Promise.all([rkDB().get("profiles",u),rkDB().get("people",u)]);
+  if(pr)PF.prof[u]=pr;
+  if(pe){const w=rkWeek();if(pe.w!==w){pe.m=0;pe.d="0000000"}RK.people[u]=pe}
+  const who=RK.people[u]||(pr&&{id:u,n:pr.n,pg:pr.pg,pv:pr.pv});if(who){RK.people[u]=who;await rkLoadFaces([who])}
+}
+async function pfPickName(base){
+  base=pfSlug(base)||"yak";if(base.length<3)base=base+"yak";
+  for(let k=0;k<6;k++){const un=k?base.slice(0,16)+Math.floor(Math.random()*9000+1000):base;
+    const t=await rkDB().get("users",un);if(t&&t.by===RK.me)return un;
+    if(!t){await rkDB().set("users",un,{by:RK.me});return un}}
+  throw new Error("sin usuario libre");
+}
+const pfMyLogs=n=>S.logs.slice().sort((a,b)=>logT(b)-logT(a)).slice(0,n).map(l=>({at:logT(l),d:String(dayLbl(l)).slice(0,40),min:logMin(l),ex:(l.ex||[]).length}));
+// sube mi perfil solo si algo cambió
+async function pfSync(){
+  if(!rkIn()||!RK.me)return;
+  const old=PF.prof[RK.me]||await rkDB().get("profiles",RK.me)||{};
+  const n=String(old.n||(sync.user&&sync.user.name)||(yfb&&yfb.auth.currentUser&&yfb.auth.currentUser.displayName)||P.get("rkName","")||"Tú").slice(0,40);
+  const un=old.un||await pfPickName(n.split(/\s+/)[0]);
+  const o={n,nl:pfNorm(n),un,bio:old.bio||"",gym:rkGymName().slice(0,60),bn:old.bn||"",pg:"",pv:P.get("rkPv",0),nf:PF.fr?pfFriends().length:old.nf||0};
+  PF.prof[RK.me]=Object.assign({id:RK.me},o);
+  const sig=JSON.stringify(o);if(sig!==P.get("pfSig","")||!old.un){await rkDB().set("profiles",RK.me,o);P.set("pfSig",sig)}
+  const l=pfMyLogs(12),ls=JSON.stringify(l);
+  if(ls!==P.get("pfLogSig","")){await rkDB().set("logs",RK.me,{by:RK.me,l});P.set("pfLogSig",ls)}
+}
+// ---------- lo que queda en el perfil ----------
+function pfThumb(data){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=Math.min(300,s);
+  c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,c.width,c.height);let d=c.toDataURL("image/webp",.6);if(d.indexOf("data:image/webp")!==0)d=c.toDataURL("image/jpeg",.65);ok(d)};im.onerror=no;im.src=data})}
+async function pfKeep(id,p,img){
+  const o={by:RK.me,at:p.at,th:img?await pfThumb(img):"",card:p.card||null};
+  if(img)await rkDB().set("pimgs",id,{by:RK.me,d:img});
+  await rkDB().set("photos",id,o);delete PF.photos[RK.me];
+}
+async function pfDrop(id){await rkDB().del("pimgs",id).catch(()=>{});await rkDB().del("photos",id).catch(()=>{});delete PF.photos[RK.me]}
+// ---------- la pantalla del perfil ----------
+const PF_SVG=(d,s)=>`<svg width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PF_SHARE='<path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>';
+const PF_GEAR='<path d="M10.3 3h3.4l.5 2.4 1.7.7 2-1.4 2.4 2.4-1.4 2 .7 1.7 2.4.5v3.4l-2.4.5-.7 1.7 1.4 2-2.4 2.4-2-1.4-1.7.7-.5 2.4h-3.4l-.5-2.4-1.7-.7-2 1.4-2.4-2.4 1.4-2-.7-1.7L2 13.7v-3.4l2.4-.5.7-1.7-1.4-2 2.4-2.4 2 1.4 1.7-.7z"/><circle cx="12" cy="12" r="3"/>';
+const PF_SEARCH='<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';
+function renderPersona(u){
+  const mine=!u||u===RK.me;
+  setTabs(null);setDock(null);
+  view.innerHTML=`<div class="pf"><div class="pf-bn"></div><div class="rk-load" style="padding-top:60px">Cargando…</div></div>`;
+  pfBar(mine,u);
+  if(mine&&!rkIn()){pfDraw("~");return}
+  pfDraw(mine?RK.me:u);
+  (async()=>{
+    if(!(await rkBoot())){pfDraw("~");return}
+    const id=mine?RK.me:u;
+    await pfLoadFriends().catch(e=>console.warn("amigos",e));
+    if(id===RK.me){await rkPushMe().catch(()=>{});await pfSync().catch(e=>console.warn("perfil",e))}
+    const tabs=rkTabs();if(!tabs.find(t=>t.k===RK.tab))RK.tab=tabs[0]?tabs[0].k:"";
+    await Promise.all([pfLoadProfile(id),RK.tab&&!RK.groups[RK.tab]?rkLoadTab(RK.tab).catch(()=>{}):null]);
+    if(pfHere(id))pfDraw(id);
+    if(id===RK.me||pfRel(id)==="ok"){
+      const[ph,lg]=await Promise.all([rkDB().where("photos","by","==",id),id===RK.me?null:rkDB().get("logs",id)]);
+      PF.photos[id]=ph.sort((a,b)=>b.at-a.at);if(lg)PF.logs[id]=lg.l||[];
+      if(pfHere(id))pfDraw(id);
+    }
+  })().catch(e=>{console.error(e);toast("No se pudo cargar el perfil. Revisa tu internet.");if(pfHere(mine?RK.me:u))pfDraw(mine?"~":u)});
+}
+const pfHere=id=>{const h=location.hash.replace(/^#\/?/,"");return h==="yo"?id===RK.me:h==="persona/"+id};
+function pfBar(mine,u){
+  const share=`<button class="back press" data-act="pf-share" data-u="${esc(mine?"":u)}" aria-label="Compartir perfil">${PF_SVG(PF_SHARE)}</button>`;
+  setBar({back:true,backTxt:"Atrás",title:"",actions:share+(mine?`<a class="back press" href="#/perfil" aria-label="Ajustes">${PF_SVG(PF_GEAR)}</a>`:`<button class="back press" data-act="rk-pmore" data-u="${esc(u)}" aria-label="Opciones">${ic("more",22)}</button>`)});
+}
+function pfDraw(id){
+  const guest=id==="~",mine=guest||id===RK.me;
+  const pr=guest?{n:(sync.user&&sync.user.name)||"Tú",un:"",bio:"",bn:"",gym:rkGymName(),nf:0}:PF.prof[id];
+  const pe=guest?{id:"",pg:sync.user&&okPhoto(sync.user.photo)?sync.user.photo:""}:RK.people[id]||{id};
+  if(!pr&&!pe.n){view.innerHTML=`<div class="pf"><div class="pf-bn"></div><div class="rk-load" style="padding-top:60px">Cargando…</div></div>`;return}
+  const name=(pr&&pr.n)||pe.n||"Sin nombre",un=pr&&pr.un,gym=(pr&&pr.gym)||pe.gym||"";
+  const st=mine?rkScore().st:+pe.st||0;
+  const k=RK.tab,byM=k?rkSorted(k,"m"):[],r=byM.findIndex(x=>x.id===id)+1,tn=(rkTabs().find(t=>t.k===k)||{}).n||"";
+  const rel=mine?"me":pfRel(id),open=mine||rel==="ok";
+  const nf=mine&&PF.fr?pfFriends().length:(pr&&+pr.nf)||0;
+  const stat=(v,l,href)=>href?`<a class="press" href="${href}"><b>${v}</b><small>${l}</small></a>`:`<div><b>${v}</b><small>${l}</small></div>`;
+  let btns;
+  if(guest)btns=`<a class="k press" href="#/ranking">Entrar con Google</a>`;
+  else if(mine)btns=`<button class="press" data-act="pf-edit">Editar perfil</button><a class="press" href="#/amigos">Amigos${pfAsks().length?` <i class="pf-n">${pfAsks().length}</i>`:""}</a>`;
+  else{
+    const main=rel==="ok"?`<button class="press" data-act="pf-unfriend" data-u="${esc(id)}">Amigos ✓</button>`
+      :rel==="sent"?`<button class="press" data-act="pf-cancel" data-u="${esc(id)}">Solicitud enviada</button>`
+      :rel==="got"?`<button class="k press" data-act="pf-accept" data-u="${esc(id)}">Aceptar solicitud</button>`
+      :`<button class="k press" data-act="pf-add" data-u="${esc(id)}">Agregar a amigos</button>`;
+    btns=main+`<button class="press" data-act="pf-week" data-u="${esc(id)}">Ver su semana</button>`;
+  }
+  let grid;
+  if(PF.tab==="e"){
+    const l=mine?pfMyLogs(30):PF.logs[id];
+    grid=!open?pfLock():!l?`<div class="rk-load">Cargando…</div>`:!l.length?`<div class="pf-empty">Todavía no hay entrenos.</div>`:`<div class="pf-list">${l.map(x=>`<div><span><b>${esc(x.d)}</b><small>${esc(new Date(x.at).toLocaleDateString("es",{weekday:"short",day:"numeric",month:"short"}))}</small></span><span class="pf-lv">${+x.min||0} min<small>${+x.ex||0} ${+x.ex===1?"ejercicio":"ejercicios"}</small></span></div>`).join("")}</div>`;
+  }else{
+    const ph=PF.photos[id];
+    grid=guest?`<div class="pf-empty">Entra con Google para guardar aquí tus fotos y agregar amigos.</div>`:!open?pfLock():!ph?`<div class="rk-load">Cargando…</div>`
+      :!ph.length?`<div class="pf-empty">${mine?"Lo que compartas con tu grupo se queda aquí.":"Todavía no ha compartido nada."}</div>`
+      :`<div class="pf-g">${ph.map(x=>x.th&&okImg(x.th)?`<button class="press" data-act="pf-photo" data-id="${esc(x.id)}" data-u="${esc(id)}" style="background-image:url('${x.th}')" aria-label="Ver la foto"></button>`
+        :`<button class="cd press" data-act="pf-photo" data-id="${esc(x.id)}" data-u="${esc(id)}"><em>${+(x.card&&x.card.min)||0} min</em><b>${esc((x.card&&x.card.d)||"Entreno")}</b><small>+${+(x.card&&x.card.m)||0} m</small></button>`).join("")}</div>`;
+  }
+  view.innerHTML=`<div class="pf">
+    <div class="pf-bn"${pr&&pr.bn&&okImg(pr.bn)?` style="background-image:url('${pr.bn}')"`:""}></div>
+    <div class="pf-hd">${rkFace(pe,"pf-av")}<div class="pf-st">${stat(nf,nf===1?"amigo":"amigos",mine&&!guest?"#/amigos":"")}${stat(st,(st===1?"semana<br>seguida":"semanas<br>seguidas"))}${stat(r?"#"+r.toLocaleString("es-GT"):"—",r?"en "+esc(tn):"en el ranking",mine&&!guest?"#/ranking":"")}</div></div>
+    <div class="pf-id"><h1>${esc(name)}</h1><p>${esc([un?"@"+un:"",gym].filter(Boolean).join(" · "))}${pr&&pr.bio?"<br>"+esc(pr.bio):""}</p></div>
+    <div class="pf-bt">${btns}</div>
+    <div class="pf-tabs" role="tablist"><button data-act="pf-tab" data-v="f" data-u="${esc(id)}" class="${PF.tab==="f"?"on":""}" role="tab" aria-selected="${PF.tab==="f"}">Fotos</button><button data-act="pf-tab" data-v="e" data-u="${esc(id)}" class="${PF.tab==="e"?"on":""}" role="tab" aria-selected="${PF.tab==="e"}">Entrenos</button></div>
+    ${grid}</div>`;
+}
+const pfLock=()=>`<div class="pf-empty">${ic("moon",22)}<br>Sus fotos y entrenos solo los ven sus amigos.</div>`;
+async function pfOpenPhoto(u,id){
+  const x=(PF.photos[u]||[]).find(p=>p.id===id);if(!x)return;const c=x.card;
+  openSheet(`<div class="dlh"><h2 class="t-yak">${x.th?"Foto":"Entreno"}</h2></div><p class="sub">${esc(new Date(x.at).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"}))}</p>
+   ${x.th?`<div class="pf-big" data-pfbig="${esc(id)}" style="background-image:url('${x.th}')"></div>`:""}${c?rkSnap(c):""}
+   ${u===RK.me?`<button class="big ghost press" data-act="pf-del" data-id="${esc(id)}" style="width:100%;margin-top:14px">Borrar de mi perfil</button>`:""}`);
+  if(x.th){const d=await rkDB().get("pimgs",id).catch(()=>null),el=document.querySelector(`[data-pfbig="${id}"]`);if(el&&d&&okImg(d.d)){el.style.backgroundImage=`url('${d.d}')`;el.classList.add("full")}}
+}
+function pfWeek(u){const p=RK.people[u]||{},d=String(p.d||"0000000"),today=new Date().getDay(),n=d.split("").filter(x=>x==="1").length;
+  openSheet(`<div class="dlh"><h2 class="t-yak">Su semana</h2></div><p class="sub">${(+p.m||0).toLocaleString("es-GT")} metros · ${n} ${n===1?"día":"días"}</p>
+   <div class="rk-wk">${"DLMMJVS".split("").map((L,i)=>`<span><i class="${d[i]==="1"?"y":i===today?"t":""}"></i>${L}</span>`).join("")}</div>`)}
+function pfEdit(){const pr=PF.prof[RK.me];if(!pr){toast("Tu perfil todavía está cargando");return}
+  openSheet(`<div class="dlh"><h2 class="t-yak">Editar perfil</h2></div>
+   <label class="rk-lbl" for="pfN">Nombre</label><div class="rk-in"><input id="pfN" class="rk-input" maxlength="40" value="${esc(pr.n)}" autocomplete="off"></div>
+   <label class="rk-lbl" for="pfU">Usuario</label><div class="rk-in"><input id="pfU" class="rk-input" maxlength="20" value="${esc(pr.un)}" autocomplete="off" autocapitalize="none"></div>
+   <label class="rk-lbl" for="pfB">Frase</label><div class="rk-in"><input id="pfB" class="rk-input" maxlength="80" value="${esc(pr.bio)}" placeholder="Ej. Pierna los lunes, sí o sí" autocomplete="off"></div>
+   <div class="pf-two"><button class="chip press" data-act="rk-face">Cambiar mi foto</button><button class="chip press" data-act="pf-banner">Cambiar el fondo</button></div>
+   <div class="dl-foot"><button class="dl-save press" data-act="pf-save">Guardar</button></div>`)}
+async function pfSave(){const pr=PF.prof[RK.me],n=$("#pfN").value.trim().slice(0,40),un=$("#pfU").value.trim().toLowerCase().replace(/^@/,""),bio=$("#pfB").value.trim().slice(0,80);
+  if(n.length<2){toast("Escribe tu nombre");return}if(!/^[a-z0-9._]{3,20}$/.test(un)){toast("El usuario: 3 a 20 letras, números, punto o guion bajo");return}
+  try{if(un!==pr.un){const t=await rkDB().get("users",un);if(t&&t.by!==RK.me){toast("Ese usuario ya está ocupado");return}
+      if(!t)await rkDB().set("users",un,{by:RK.me});await rkDB().del("users",pr.un).catch(()=>{})}
+    PF.prof[RK.me]=Object.assign({},pr,{n,un,bio});await rkDB().set("profiles",RK.me,pfDoc(PF.prof[RK.me]));P.set("pfSig","");
+    P.set("rkName",rkShort(n));await rkPushMe(true);closeSheet();pfDraw(RK.me);toast("Perfil guardado")}
+  catch(e){console.error(e);toast("No se pudo guardar")}}
+const pfDoc=p=>({n:p.n,nl:pfNorm(p.n),un:p.un,bio:p.bio||"",gym:p.gym||"",bn:p.bn||"",pg:"",pv:p.pv||0,nf:p.nf||0});
+async function pfBanner(){const f=await rkPick("");if(!f)return;let bn;
+  try{bn=await rkShrink(f,900,false,.55)}catch(e){toast("No se pudo leer esa foto");return}
+  if(bn.length>150000){toast("Esa foto pesa mucho, elige otra");return}
+  try{PF.prof[RK.me].bn=bn;await rkDB().set("profiles",RK.me,pfDoc(PF.prof[RK.me]));closeSheet();pfDraw(RK.me);toast("Fondo cambiado")}catch(e){console.error(e);toast("No se pudo cambiar el fondo")}}
+async function pfShare(u){const pr=PF.prof[u||RK.me];if(!pr||!pr.un){toast(rkIn()?"Tu perfil todavía está cargando":"Primero entra con Google");return}
+  const txt=`${u?`Perfil de ${pr.n} en YAK`:"Agrégame en YAK"}: @${pr.un}\nhttps://margrod.github.io/Gym/instalar.html`;
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(txt);toast("Copiado: pégalo en WhatsApp")}catch(e){toast(`Usuario: @${esc(pr.un)}`)}}
+// ---------- solicitudes ----------
+async function pfFriendAct(act,u){
+  const id=pfPair(RK.me,u);
+  try{
+    if(act==="add")await rkDB().set("friends",id,{u:[RK.me,u].sort(),from:RK.me,st:"p",at:Date.now()});
+    else if(act==="accept"){const f=(PF.fr||[]).find(x=>x.u.includes(u));await rkDB().set("friends",id,{u:f.u,from:f.from,st:"ok",at:f.at})}
+    else await rkDB().del("friends",id);
+    delete PF.photos[u];delete PF.logs[u];await pfLoadFriends();closeSheet();
+    if(location.hash.indexOf("amigos")>=0)pfDrawFriends();else route();
+    pfSync().catch(()=>{});
+    toast({add:"Solicitud enviada",accept:"Ya son amigos",cancel:"Solicitud cancelada",reject:"Solicitud rechazada",remove:"Ya no son amigos"}[act]);
+  }catch(e){console.error(e);toast("No se pudo. Intenta de nuevo.")}
+}
+// ---------- la pantalla de amigos ----------
+function renderAmigos(){
+  setTabs(null);setDock(null);setBar({back:true,backTxt:"Atrás",title:"Amigos"});
+  view.innerHTML=`<header class="lt"><h1 class="t-yak">Amigos</h1></header>
+   <label class="pf-q">${PF_SVG(PF_SEARCH,18)}<input id="pfQ" type="search" placeholder="Busca por nombre o @usuario" autocomplete="off" autocapitalize="none" value="${esc(PF.q)}" aria-label="Buscar personas"></label>
+   <div id="pfRes"></div><div id="pfBody"><div class="rk-load">Cargando…</div></div>`;
+  if(PF.q)pfDrawRes();
+  (async()=>{
+    if(!rkIn()||!(await rkBoot())){location.replace("#/ranking");return}
+    await pfLoadFriends();await pfSync().catch(()=>{});
+    const gk=rkGymKey();PF.gym=gk?await rkDB().where("people","kg","==",rkWeek()+"|"+gk):[];
+    PF.gym.forEach(p=>{RK.people[p.id]=p});
+    const need=pfAsks().concat(pfFriends());await Promise.all(need.map(pfLoadProfile));
+    await rkLoadFaces(PF.gym);pfDrawFriends();
+  })().catch(e=>{console.error(e);if($("#pfBody"))$("#pfBody").innerHTML=`<div class="empty"><b>No se pudo cargar</b>Revisa tu internet y vuelve a intentar.</div>`});
+}
+function pfRow(u,sub,btns){const p=RK.people[u]||{id:u},pr=PF.prof[u]||{};
+  return `<div class="pf-r"><a class="press" href="#/persona/${esc(u)}">${rkFace(p)}<span><b>${esc(pr.n||p.n||"Sin nombre")}</b><small>${sub!=null?esc(sub):esc([pr.un?"@"+pr.un:"",pr.gym||p.gym||""].filter(Boolean).join(" · "))}</small></span></a>${btns||""}</div>`}
+const pfAddBtn=u=>{const r=pfRel(u);return r==="ok"?"":r==="sent"?`<button class="press" data-act="pf-cancel" data-u="${esc(u)}">Enviada</button>`:r==="got"?`<button class="k press" data-act="pf-accept" data-u="${esc(u)}">Aceptar</button>`:`<button class="press" data-act="pf-add" data-u="${esc(u)}">Agregar</button>`};
+function pfDrawFriends(){
+  const body=$("#pfBody");if(!body)return;
+  const asks=pfAsks(),fr=pfFriends(),gym=(PF.gym||[]).filter(p=>p.id!==RK.me&&pfRel(p.id)!=="ok"&&!asks.includes(p.id)).slice(0,8),me=PF.prof[RK.me]||{};
+  const sec=(t,n,rows)=>`<div class="pf-sh"><h2>${t}</h2><span>${esc(n)}</span></div><div class="pf-l">${rows}</div>`;
+  body.innerHTML=(asks.length?sec("Te quieren agregar",asks.length,asks.map(u=>pfRow(u,null,`<button class="k press" data-act="pf-accept" data-u="${esc(u)}">Aceptar</button><button class="x press" data-act="pf-reject" data-u="${esc(u)}" aria-label="Rechazar">${ic("x",14)}</button>`)).join("")):"")
+   +(me.un?`<button class="pf-me press" data-act="pf-share" data-u=""><span><b>Tu usuario: @${esc(me.un)}</b><small>Mándaselo a tus amigos por WhatsApp</small></span>${PF_SVG(PF_SHARE,22)}</button>`:"")
+   +(gym.length?sec("Van a tu gym",rkGymName(),gym.map(p=>pfRow(p.id,(+p.m||0)+" m esta semana",pfAddBtn(p.id))).join("")):"")
+   +sec("Tus amigos",fr.length,fr.length?fr.map(u=>pfRow(u)).join(""):`<div class="pf-empty">Todavía no tienes amigos. Búscalos arriba o mándales tu usuario.</div>`);
+}
+let pfT=0;
+function pfSearch(v){PF.q=v;clearTimeout(pfT);PF.res=null;pfDrawRes();
+  const q=pfNorm(v).replace(/^@/,"");if(q.length<2)return;
+  pfT=setTimeout(async()=>{
+    try{const[a,b]=await Promise.all([rkDB().prefix("profiles","un",q),rkDB().prefix("profiles","nl",q)]);if(PF.q!==v)return;
+      const bl=P.get("rkBlock",[]),seen={};PF.res=a.concat(b).filter(p=>p.id!==RK.me&&!bl.includes(p.id)&&!seen[p.id]&&(seen[p.id]=1));
+      PF.res.forEach(p=>{PF.prof[p.id]=p;if(!RK.people[p.id])RK.people[p.id]={id:p.id,n:p.n,pg:p.pg,pv:p.pv}});await rkLoadFaces(PF.res.map(p=>RK.people[p.id]));pfDrawRes()}
+    catch(e){console.error(e);toast("No se pudo buscar")}},400);
+}
+function pfDrawRes(){const el=$("#pfRes");if(!el)return;const q=pfNorm(PF.q).replace(/^@/,"");
+  el.innerHTML=q.length<2?"":!PF.res?`<div class="rk-load">Buscando…</div>`:PF.res.length?`<div class="pf-l" style="margin-top:10px">${PF.res.map(p=>pfRow(p.id,null,pfAddBtn(p.id))).join("")}</div>`:`<div class="pf-empty">No encontré a nadie con «${esc(PF.q)}».</div>`}
+document.addEventListener("input",e=>{if(e.target.id==="pfQ")pfSearch(e.target.value)});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act^=pf-]");if(!b)return;const a=b.dataset.act.slice(3),u=b.dataset.u;
+  if(a==="tab"){PF.tab=b.dataset.v;pfDraw(u)}
+  else if(a==="add"||a==="accept"||a==="cancel"||a==="reject")pfFriendAct(a,u);
+  else if(a==="unfriend")openSheet(`<div class="dlh"><h2>¿Quitar de tus amigos?</h2></div><div class="ylg-yn"><button class="press" data-act="sheet-close">Dejarlo</button><button class="press red" data-act="pf-remove" data-u="${esc(u)}">Quitar</button></div>`);
+  else if(a==="remove")pfFriendAct("remove",u);
+  else if(a==="week")pfWeek(u);
+  else if(a==="share")pfShare(u);
+  else if(a==="edit")pfEdit();
+  else if(a==="save")pfSave();
+  else if(a==="banner")pfBanner();
+  else if(a==="photo")pfOpenPhoto(u,b.dataset.id);
+  else if(a==="del"){b.disabled=true;pfDrop(b.dataset.id).then(async()=>{PF.photos[RK.me]=(await rkDB().where("photos","by","==",RK.me)).sort((x,y)=>y.at-x.at);closeSheet();pfDraw(RK.me);toast("Borrada de tu perfil")})}
+});
+// ---------- el estado abierto (pantalla completa) ----------
+let RKV=null;
+function rkViewOpen(u,pid){
+  const ps=(RK.feed||[]).filter(p=>p.by===u).sort((a,b)=>a.at-b.at);if(!ps.length)return;
+  const seen=P.get("rkSeen",{});let i=pid?ps.findIndex(p=>p.id===pid):ps.findIndex(p=>!seen[p.id]);if(i<0)i=0;
+  RKV={u,ps,i};const el=document.createElement("section");el.id="rkv";el.className="rkv";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+  document.body.appendChild(el);history.pushState({rkv:1},"",location.hash);rkViewDraw();requestAnimationFrame(()=>el.classList.add("show"));
+}
+function rkViewDraw(){const el=$("#rkv");if(!el||!RKV)return;const p=RKV.ps[RKV.i],c=p.card,who=RK.people[p.by]||{id:p.by,n:p.n,pg:p.pg,pv:p.pv};
+  const seen=P.get("rkSeen",{});seen[p.id]=1;const ks=Object.keys(seen);if(ks.length>300)ks.slice(0,ks.length-300).forEach(k=>delete seen[k]);P.set("rkSeen",seen);
+  el.innerHTML=`<div class="rkv-img${p.img?"":" none"}" data-act="rk-vtap"${p.img?` data-rkimg="${esc(p.id)}"`:""}>${p.img?"":rkSnap(c,"big")}</div>
+   <div class="rkv-bars">${RKV.ps.map((x,k)=>`<i class="${k<=RKV.i?"on":""}"></i>`).join("")}</div>
+   <div class="rkv-tp"><a class="press" href="#/persona/${esc(p.by)}" data-act="rk-vclose-go">${rkFace(who)}</a><div><b>${esc(p.n||"")}</b><span>${esc(rkAgo(p.at))}${p.mn?` · en el entreno, min ${+p.mn}`:""}</span></div>
+     <button class="rkv-b press" data-act="rk-more" data-id="${esc(p.id)}" aria-label="Opciones">${ic("more",20)}</button><button class="rkv-b press" data-act="rk-vclose" aria-label="Cerrar">${ic("x",20)}</button></div>
+   <div class="rkv-heart" aria-hidden="true">${RK_HEART}</div>
+   ${p.img&&c?`<div class="rkv-ov"><p class="t-yak">${esc(c.d)}</p><div><span><b>${+c.min||0}</b> min</span><span><b>${+c.ex||0}</b> ${+c.ex===1?"ejercicio":"ejercicios"}</span><span><b>+${+c.m||0}</b> m</span></div></div>`:""}
+   <div class="rkv-bt">${p.by===RK.me?`<span class="rkv-own">${rkLikes(p)?`Le gustó a ${esc(Object.keys(p.lk).map(x=>(RK.people[x]||{}).n||"alguien").slice(0,3).join(", "))}${rkLikes(p)>3?" y "+(rkLikes(p)-3)+" más":""}`:"Todavía sin likes"}</span>`:rkLikeBtn(p,true)}<a class="rkv-pf press" href="#/persona/${esc(p.by)}" data-act="rk-vclose-go">Ver su perfil</a></div>`;
+  rkLazyImgs(el);
+}
+let rkTapT=0;
+function rkViewTap(e){const now=Date.now(),p=RKV&&RKV.ps[RKV.i];if(!p)return;
+  if(now-rkTapT<320){clearTimeout(rkViewTap.t);rkTapT=0;if(p.by!==RK.me&&!rkLiked(p))rkLike(p.id,true);const h=$(".rkv-heart");if(h){h.classList.remove("go");void h.offsetWidth;h.classList.add("go")}return}
+  rkTapT=now;const x=e.clientX;clearTimeout(rkViewTap.t);rkViewTap.t=setTimeout(()=>{if(!RKV)return;
+    if(x<innerWidth*.33){if(RKV.i>0){RKV.i--;rkViewDraw()}}else{if(RKV.i<RKV.ps.length-1){RKV.i++;rkViewDraw()}else rkViewClose()}},330)}
+function rkViewClose(quiet){const el=$("#rkv");if(!el)return;RKV=null;el.classList.remove("show");setTimeout(()=>el.remove(),reduceMotion()?0:260);
+  if(!quiet&&history.state&&history.state.rkv)history.back();if(location.hash.indexOf("ranking")>=0)rkDraw()}
+addEventListener("popstate",()=>{if($("#rkv"))rkViewClose(true)});
+// ---------- ⋯ : silenciar, reportar, bloquear, borrar ----------
+function rkMoreSheet(pid,u){const p=pid?(RK.feed||[]).find(x=>x.id===pid):null;u=u||(p&&p.by);const who=(RK.people[u]||{}).n||(p&&p.n)||"esta persona";
+  if(u===RK.me){openSheet(`<div class="dlh"><h2>Tu estado</h2></div><div class="ylg-yn"><button class="press" data-act="sheet-close">Dejarlo</button><button class="press red" data-act="rk-del" data-id="${esc(pid)}">Borrarlo</button></div>`);return}
+  openSheet(`<div class="dlh"><h2>${esc(who)}</h2></div><div class="group">
+   <button class="row press" data-act="rk-mute" data-u="${esc(u)}"><span class="name">Silenciar a ${esc(who)}<small>No ves sus estados. No se entera.</small></span></button>
+   ${pid?`<button class="row press" data-act="rk-report" data-id="${esc(pid)}" data-u="${esc(u)}"><span class="name rk-red">Reportar este estado<small>Lo revisamos y deja de verse para ti</small></span></button>`:`<button class="row press" data-act="rk-report" data-u="${esc(u)}"><span class="name rk-red">Reportar su foto de perfil<small>La revisamos</small></span></button>`}
+   <button class="row press" data-act="rk-block" data-u="${esc(u)}"><span class="name rk-red">Bloquear a ${esc(who)}<small>No ves nada de esta persona en tus rankings ni en tus estados</small></span></button></div>`)}
+async function rkReport(pid,u){try{await rkDB().add("reports",{by:RK.me,post:pid||"",who:u||"",at:Date.now()})}catch(e){console.error(e)}
+  if(pid)P.set("rkHid",P.get("rkHid",[]).concat(pid).slice(-200));closeSheet();if($("#rkv"))rkViewClose();await rkLoadFeed().catch(()=>{});rkReDraw();toast("Gracias. Lo vamos a revisar.")}
+function rkReDraw(){if(location.hash.indexOf("ranking")>=0)rkDraw();else if(location.hash.indexOf("persona")>=0)route()}
+// ---------- foto: desde la pestaña (+) o en pleno entreno ----------
+let RKF=null; // {img, live, mn}
+async function rkPhotoStart(live){
+  if(!rkIn()){toast("Entra al ranking para compartir fotos");location.hash="#/ranking";return}
+  const f=await rkPick("environment");if(!f)return;let img;
+  try{img=await rkShrink(f,720,false,.55)}catch(e){toast("No se pudo leer esa foto");return}
+  const A=S.active;RKF={img,live:!!(live&&A),mn:A?Math.max(1,Math.round((Date.now()-A.start)/60000)):0,when:"now"};rkPhotoSheet();
+}
+function rkPhotoSheet(){const A=S.active&&RKF.live;
+  const opt=(k,icn,t,s)=>`<button class="rk-opt press" data-act="rk-fwhen" data-v="${k}" aria-pressed="${RKF.when===k}"><span class="rk-oi">${icn}</span><span class="rk-ot"><b>${t}</b><small>${s}</small></span><span class="rk-rd"></span></button>`;
+  openSheet(`<div class="dlh"><h2 class="t-yak">Tu foto</h2></div>
+   <div class="rk-prev"><div class="rk-prev-i" style="background-image:url('${RKF.img}')"></div><p>Tu teléfono la achica y le quita la ubicación antes de subirla. En tu grupo se ve 24 h; en tu perfil se queda para tus amigos.</p></div>
+   ${A?opt("now",ic("body",20),"Subirla ahora","Sale como «Entrenando ahora»")+opt("end",ic("flag",20),"Guardarla para el final","Va con tu ¡Listo! al terminar"):""}
+   <div class="dl-foot"><button class="dl-save press" data-act="rk-fgo">${A&&RKF.when==="end"?"Guardar foto":"Subir foto"}</button></div>`);
+}
+async function rkPhotoGo(){if(!RKF)return;
+  if(RKF.live&&RKF.when==="end"){P.set("rkPend",{img:RKF.img,mn:RKF.mn,id:S.active&&S.active.id});RKF=null;closeSheet();toast("Guardada: sale con tu ¡Listo!");return}
+  const b=$("[data-act=rk-fgo]");if(b){b.disabled=true;b.textContent="Subiendo…"}
+  try{if(!RK.me)await rkBoot();
+    const today=S.logs.filter(l=>dayStart(logT(l))===dayStart(Date.now())).sort((a,b)=>logT(b)-logT(a))[0];
+    await rkPost({img:RKF.img,live:RKF.live,mn:RKF.mn,card:RKF.live?null:rkCard(today)});RKF=null;closeSheet();toast("Listo, ya la ven en tu grupo");rkReDraw()}
+  catch(e){console.error(e);if(b){b.disabled=false;b.textContent="Subir foto"}toast("No se pudo subir la foto")}}
+// ---------- al terminar: ¿lo compartes? (maqueta B · propuesta 1, sin Instagram/WhatsApp todavía) ----------
+function rkFinHTML(log){if(!rkIn())return"";const pend=P.get("rkPend",null),withImg=pend&&pend.id===log.id;
+  return `<p class="rk-fq">¿Lo compartes?</p>
+   <button class="rk-fo press" data-act="rk-fshare" data-v="1" aria-pressed="true"><span class="rk-oi">${ic("body",18)}</span><span class="rk-ot"><b>Con mi grupo</b><small>${withImg?"Con tu foto · ":""}24 h en tu grupo y queda en tu perfil</small></span><span class="rk-rd"></span></button>
+   <button class="rk-fo press" data-act="rk-fshare" data-v="0" aria-pressed="false"><span class="rk-oi">${ic("x",18)}</span><span class="rk-ot"><b>Solo para mí</b><small>No sale de tu teléfono</small></span><span class="rk-rd"></span></button>`}
+async function rkFinDone(log){if(!rkIn())return;const on=$("#yfin [data-act=rk-fshare][aria-pressed=true]");const share=on&&on.dataset.v==="1";
+  const pend=P.get("rkPend",null),img=pend&&pend.id===log.id?pend.img:null;P.set("rkPend",null);
+  try{if(!RK.me)await rkBoot();await rkPushMe(true);if(share)await rkPost({img,live:false,mn:img?pend.mn:0,card:rkCard(log)});if(share)toast("Compartido con tu grupo")}
+  catch(e){console.error(e);if(share)toast("No se pudo compartir tu entreno")}}
+function rkRulesSheet(){const sc=rkScore();
+  openSheet(`<div class="dlh"><h2 class="t-yak">Así sumas metros</h2></div><p class="sub">Todos empiezan en 0 el domingo. El máximo es el mismo para todos: 1,000 m por semana.</p>
+   <div class="group rk-rules"><div class="rk-it"><span class="rk-oi">${ic("dumbbell",18)}</span><span class="rk-ot"><b>Cumplir tu plan</b><small>${sc.per} m por entreno, hasta tus ${sc.plan} días</small></span><b class="rk-pt">600 m</b></div>
+   <div class="rk-it"><span class="rk-oi">${ic("chev",18).replace("<svg",'<svg style="transform:rotate(-90deg)"')}</span><span class="rk-ot"><b>Igualar o superar</b><small>20 m por ejercicio, contra tu vez anterior</small></span><b class="rk-pt">300 m</b></div>
+   <div class="rk-it"><span class="rk-oi">${ic("flag",18)}</span><span class="rk-ot"><b>Cerrar la semana</b><small>Todos los días de tu plan</small></span><b class="rk-pt">100 m</b></div></div>
+   <p class="rk-lbl">No suman</p><div class="group rk-rules no"><div class="rk-it"><span class="rk-oi">${ic("moon",18)}</span><span class="rk-ot"><b>Entrenar de más</b><small>Descansar también es entrenar</small></span></div>
+   <div class="rk-it"><span class="rk-oi">${ic("bolt",18)}</span><span class="rk-ot"><b>Saltos de más de 15 %</b><small>Ni tus 2 primeras veces de un ejercicio</small></span></div></div>
+   <div class="dl-foot"><button class="dl-save press" data-act="sheet-close">Entendido</button></div>`)}
+async function rkFaceChange(){const f=await rkPick("");if(!f)return;let d;try{d=await rkShrink(f,240,true,.6)}catch(e){toast("No se pudo leer esa foto");return}
+  try{const v=Date.now();await rkDB().set("faces",RK.me,{by:RK.me,d,v});RK_FACE[RK.me]={v,d};P.set("rkFaces",RK_FACE);P.set("rkPv",v);P.set("rkPg","");await rkPushMe(true);route();toast("Foto cambiada")}
+  catch(e){console.error(e);toast("No se pudo cambiar tu foto")}}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!a.startsWith("rk-")&&a!=="fin-close")return;
+  switch(a){
+    case"rk-tab":RK.tab=b.dataset.k;P.set("rkTab",RK.tab);if(RK.groups[RK.tab])rkDraw();else{rkDraw();rkLoadTab(RK.tab).then(l=>rkLoadFaces(l)).then(rkDraw).catch(er=>{console.error(er);toast("No se pudo cargar")})}break;
+    case"rk-met":RK.met=b.dataset.m;P.set("rkMet",RK.met);rkDraw();break;
+    case"rk-retry":renderRanking();break;
+    case"rk-rules":rkRulesSheet();break;
+    case"rk-group":rkGroupSheet();break;
+    case"rk-gnew":rkGroupNew();break;
+    case"rk-gjoin":rkGroupJoin();break;
+    case"rk-gshare":rkShare(b.dataset.c);break;
+    case"rk-gleave":{const c=b.dataset.c;P.set("rkGroups",rkGroups().filter(g=>g.c!==c));if(RK.tab==="g:"+c)RK.tab="";rkPushMe(true).catch(()=>{});closeSheet();renderRanking();break;}
+    case"rk-jpick":rkJoinPick(b.dataset.v);break;
+    case"rk-join":rkJoin();break;
+    case"rk-like":{const p=(RK.feed||[]).find(x=>x.id===b.dataset.id);if(p&&p.by!==RK.me)rkLike(p.id,!rkLiked(p));break;}
+    case"rk-view":e.preventDefault();rkViewOpen(b.dataset.u,b.dataset.id);break;
+    case"rk-vtap":rkViewTap(e);break;
+    case"rk-vclose":rkViewClose();break;
+    case"rk-vclose-go":{const el=$("#rkv");if(el){RKV=null;el.remove()}break;}
+    case"rk-more":rkMoreSheet(b.dataset.id);break;
+    case"rk-pmore":rkMoreSheet(null,b.dataset.u);break;
+    case"rk-mute":P.set("rkMute",P.get("rkMute",[]).concat(b.dataset.u));closeSheet();if($("#rkv"))rkViewClose();rkLoadFeed().then(rkReDraw);toast("Silenciado");break;
+    case"rk-block":P.set("rkBlock",P.get("rkBlock",[]).concat(b.dataset.u));rkDB().del("friends",pfPair(RK.me,b.dataset.u)).then(pfLoadFriends).catch(()=>{});closeSheet();if($("#rkv"))rkViewClose();rkLoadFeed().then(()=>{if(location.hash.indexOf("persona")>=0)location.hash="#/ranking";else rkReDraw()});toast("Bloqueado");break;
+    case"rk-report":rkReport(b.dataset.id,b.dataset.u);break;
+    case"rk-del":{const id=b.dataset.id;closeSheet();if($("#rkv"))rkViewClose();(async()=>{try{const p=(RK.feed||[]).find(x=>x.id===id);if(p&&p.img)await rkDB().del("imgs",id).catch(()=>{});await rkDB().del("posts",id);await pfDrop(id);RK.feed=(RK.feed||[]).filter(x=>x.id!==id);rkReDraw();toast("Borrado")}catch(er){console.error(er);toast("No se pudo borrar")}})();break;}
+    case"rk-photo":rkPhotoStart(false);break;
+    case"rk-cam":rkPhotoStart(true);break;
+    case"rk-fwhen":RKF.when=b.dataset.v;rkPhotoSheet();break;
+    case"rk-fgo":rkPhotoGo();break;
+    case"rk-face":rkFaceChange();break;
+    case"rk-fshare":document.querySelectorAll("#yfin [data-act=rk-fshare]").forEach(x=>x.setAttribute("aria-pressed",x===b));break;
+    case"fin-close":{const lg=RK.finLog;RK.finLog=null;if(lg)rkFinDone(lg);break;}
+  }
+});
+
 /* ---------- clics ---------- */
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
@@ -4380,7 +5322,13 @@ document.addEventListener("click",e=>{
     case"wd":dayTap(+b.dataset.t);break;
     case"time-sheet":timeSheet();break;
     case"other-day":otherDaySheet();break;
+    case"sx-change":otherDaySheet(true);break;
+    case"sx-change-to":e.preventDefault();changeSession(b.dataset.day);break;
+    case"gp-split":{GP.g=new Set(DAY_GROUPS[v]);GP.split=v;document.querySelectorAll("#gpSplit .chip").forEach(x=>{const on=gpSplitOn(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+      document.querySelectorAll("#gpChips .chip").forEach(x=>{const on=GP.g.has(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+      const el=$("#gpSum");if(el)el.innerHTML=gpSumHTML();break;}
     case"gp-g":{GP.g.has(v)?GP.g.delete(v):GP.g.add(v);b.classList.toggle("on",GP.g.has(v));b.setAttribute("aria-pressed",GP.g.has(v));
+      document.querySelectorAll("#gpSplit .chip").forEach(x=>{const on=gpSplitOn(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
       const el=$("#gpSum");if(el)el.innerHTML=gpSumHTML();break;}
     case"gym":{const gy=GYMS[v];S.prof.gym=v;S.prof.eq=gy.eq.slice();save();S.done?renderEquip():renderOnboard();toast(`Marqué las máquinas de ${esc(gy.n)}`);break;}
     case"credits":openSheet(`<div class="dlh"><h2 class="t-yak">Créditos</h2></div><p class="sub">Gracias a quienes comparten su trabajo.</p>
@@ -4416,6 +5364,11 @@ document.addEventListener("click",e=>{
       toast("Listo: "+esc(ex.n));break;}
     case"swap-to":A.ex[i]=newEx(b.dataset.id);save();closeSheet();if(i===A.cur)$("#sx").innerHTML=sxBody(i);rerenderEx(i);toast("Cambiado a "+esc(EX[b.dataset.id].n));break;
     case"add-ex":addSheet();break;
+    case"add-pick":{const id=b.dataset.id,on=!ADD.sel.has(id);on?ADD.sel.add(id):ADD.sel.delete(id);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);addFoot();break;}
+    case"add-how":howSheet(b.dataset.id,`<div class="dl-foot add-foot"><button class="dl-save press" data-act="add-one" data-id="${b.dataset.id}">${ADD.sel.size&&!ADD.sel.has(b.dataset.id)?`Agregar este y los ${ADD.sel.size} que marcaste`:ADD.sel.size>1?`Agregar los ${ADD.sel.size} que marcaste`:"Agregar este"}</button><button class="link-btn" data-act="add-back">Volver a la lista</button></div>`);break;
+    case"add-one":ADD.sel.add(b.dataset.id);addPick([...ADD.sel]);break;
+    case"add-back":addSheet(true);break;
+    case"add-sel":if(ADD.sel.size)addPick([...ADD.sel]);break;
     case"add-to":A.ex.push(newEx(b.dataset.id));A.cur=A.ex.length-1;save();closeSheet();renderSession();break;
     case"finish":{ // si faltan ejercicios, preguntar: un toque sin querer en "Terminar" no debe cerrar el entreno
       const A=S.active,left=A?A.ex.filter(e=>!e.s.some(s=>s.ok)).length:0,any=A&&A.ex.some(e=>e.s.some(s=>s.ok));
@@ -4548,9 +5501,18 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
   const t=e.target;if(!t.dataset||t.dataset.k==null||!S.active)return;
   const s=S.active.ex[+t.dataset.i]&&S.active.ex[+t.dataset.i].s[+t.dataset.j];if(!s)return;
+  if(t.value==="")return;// lo borró todo: al salir vuelve el número de antes (focusout de abajo)
   const v=parseFloat(t.value);s[t.dataset.k]=isFinite(v)&&v>=0?v:0;save();
 });
-document.addEventListener("focusin",e=>{if(e.target.matches(".field input"))setTimeout(()=>e.target.select(),0)});
+/* Tocar un número = escribirlo desde cero (Marg, 10-dic: en 100 quería poner 25 y quedaba «10.250»).
+   Al tocar se vacía y el número de antes queda en gris como guía; si no escribe nada, vuelve solo.
+   Vaciar en vez de seleccionar: en Android el toque mueve el cursor DESPUÉS del select() y lo deshace. */
+document.addEventListener("focusin",e=>{const t=e.target;
+  if(!t.matches||!t.matches('input[type="number"]')||t.readOnly||t.disabled)return;
+  t.dataset.was=t.value;t.placeholder=t.value;t.value=""});
+document.addEventListener("focusout",e=>{const t=e.target;
+  if(!t.matches||!t.matches('input[type="number"]')||t.dataset.was==null)return;
+  if(t.value==="")t.value=t.dataset.was;t.placeholder="";delete t.dataset.was});
 // En el entrenamiento, deslizar el dedo hacia los lados cambia de ejercicio
 (function swipe(){
   let s=null;

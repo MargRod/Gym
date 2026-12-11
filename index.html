@@ -1941,6 +1941,69 @@ html:is([data-pg=yo],[data-pg=persona]) .bar:not(.titled) .bar-in .back{backgrou
 .pf-me b{display:block;font-size:16px;overflow-wrap:anywhere}.pf-me small{display:block;color:#A49B90;font-size:13px;margin-top:2px}.pf-me svg{flex:none}
 .pf-two{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .yh-b.dot{position:relative}.yh-b.dot::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:5px;background:#E5533C;box-shadow:0 0 0 2px var(--bg)}
+
+/* ===== social (10-dic): tu foto en Ranking, perfil que se toca, foto abierta, QR ===== */
+.rk-i{display:inline-grid;place-items:center;width:30px;height:24px;vertical-align:middle;color:var(--text2)}
+.rk-me{flex:none;border-radius:50%;padding:2px;box-shadow:0 0 0 2px var(--text)}
+.rk-me .rk-pf{width:44px;height:44px;border-radius:50%;display:block}
+button.pf-bn{display:block;width:100%;border:0;padding:0}
+.pf-avb{flex:none;border-radius:50%;position:relative;z-index:1}.pf-hd .pf-avb .pf-av{display:block}
+.pf-hd .pf-st{gap:6px}.pf-st>*{position:relative}
+.pf-st>button,.pf-st>div{background:var(--card);border-radius:16px;padding:9px 4px;justify-content:center}
+.pf-st .pf-n{position:absolute;top:-6px;right:-4px}
+.pf-bt svg{flex:none}
+.pf-g{gap:5px;margin:6px 6px 0}.pf-g>button{aspect-ratio:4/5;border-radius:12px}
+.pfv{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.pfv-x,.pfv-m{position:fixed;top:calc(var(--safe-t) + 12px);width:44px;height:44px;border-radius:22px;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;z-index:2}
+.pfv-x{left:14px}.pfv-m{right:14px}
+.pfv.zoom{background:#000;justify-content:center;align-items:center}
+.pfv-z{width:100%;max-height:100%;object-fit:contain}.pfv-z.round{width:min(86vw,420px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.pfv.post{background:#000}
+.pfv-ph{flex:none;position:relative;height:calc(100dvh - 104px - var(--safe-b));overflow:hidden;background:#000}
+.pfv-ph i{position:absolute;inset:-40px;background:center/cover;filter:blur(34px) brightness(.55)}
+.pfv-ph img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.pfv-ph.sin{display:flex;flex-direction:column;justify-content:center;background:#14110f}.pfv-ph.sin .rk-snap{margin:0 16px}
+.pfv-card{flex:none;min-height:62dvh;position:relative;border-radius:28px 28px 0 0;margin-top:-6px;background:#F3EFE7;color:#1E1A17;padding:0 20px calc(var(--safe-b) + 18px);display:flex;flex-direction:column}
+.pfv-card .pfv-grab{width:100%;height:24px;flex:none;position:relative}.pfv-grab::after{content:"";position:absolute;left:50%;top:9px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:rgba(30,26,23,.25)}
+.pfv-card button{color:inherit}
+.pfv-who{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.pfv-who .rk-pf{width:38px;height:38px;border-radius:50%}.pfv-who b{font-size:15px;line-height:1.25}.pfv-who small{display:block;font-weight:400;font-size:13px;color:#7a7269}
+.pfv-card h2{margin:14px 0 10px;font-size:24px;line-height:1.25;font-weight:600}
+.pfv-ch{display:flex;flex-wrap:wrap;gap:8px}.pfv-ch span{padding:7px 13px;border-radius:99px;border:1px solid rgba(30,26,23,.18);font-size:13.5px}
+.pfv-pr{margin-top:12px;background:#C7F23A;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4}
+.pfv-card .pfv-go{margin-top:14px;height:50px;border-radius:25px;background:#1E1A17;color:#F3EFE7;font-size:15px;font-weight:600;flex:none}
+.pfv-re{display:flex;gap:8px;margin-top:12px}.pfv-re button{min-width:58px;height:42px;padding:0 14px;border-radius:21px;background:rgba(30,26,23,.07);font-size:15px}.pfv-re button.on{background:#1E1A17;color:#F3EFE7}
+.pfv-cm{margin-top:14px;display:flex;flex-direction:column;gap:12px;flex:1}.pfv-cm>p{margin:0;font-size:14px;color:#7a7269}
+.pfv-cm>div{display:flex;gap:10px;align-items:flex-start}.pfv-cm .rk-pf{width:30px;height:30px;border-radius:50%;flex:none}.pfv-cm p{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.pfv-cm button{width:30px;height:30px;font-size:19px;color:#7a7269;flex:none}
+.pfv-in{display:flex;gap:8px;padding:14px 0 2px}.pfv-in input{flex:1;min-width:0;height:48px;border:0;border-radius:24px;background:#E7E1D6;color:#1E1A17;font:inherit;font-size:16px;padding:0 18px}.pfv-card .pfv-in button{width:48px;height:48px;border-radius:24px;background:#1E1A17;color:#F3EFE7;display:grid;place-items:center;flex:none}
+.pf-wk{display:flex;align-items:center;gap:10px;margin-top:10px}.pf-wk small{width:86px;flex:none;font-size:13px;color:var(--text2)}.pf-wk .rk-wk{flex:1;margin:0}.pf-wk>b{width:18px;text-align:right;font-variant-numeric:tabular-nums}
+.pf-qr{width:min(62vw,224px);margin:6px auto;border-radius:22px;background:#fff;padding:8px;overflow:hidden}.pf-qr svg{display:block;width:100%;height:auto}
+.pf-qrn{text-align:center;font-size:14px;color:var(--text2);margin:10px 0 16px;line-height:1.5}.pf-qrn b{display:block;color:var(--text);font-size:17px}
+
+/* ===== estética (10-dic): semanas, QR, comentarios y feed ===== */
+.pf-racha{margin-top:6px;border-radius:28px;background:#C7F23A;color:#1E1A17;padding:22px 24px 20px;display:flex;align-items:flex-end;gap:14px}
+.pf-racha b{font-family:Bungee,var(--font,sans-serif);font-size:84px;font-weight:400;line-height:.82;font-variant-numeric:tabular-nums}.pf-racha span{font-size:17px;font-weight:600;line-height:1.25}
+.pf-t{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px;font-size:17px;font-weight:600}.pf-t small{font-size:13px;font-weight:400;color:var(--text2)}
+.pf-caps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.pf-caps i{height:118px;border-radius:99px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;font-style:normal;font-size:12px;color:var(--text2);min-width:0}
+.pf-caps u{text-decoration:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12.5px;line-height:1.2;max-height:62px;overflow:hidden}
+.pf-caps i.on{background:var(--ink);color:var(--on-ink);font-weight:600}.pf-caps i.hoy{box-shadow:0 0 0 2px #C7F23A}
+.pf-bars{display:flex;gap:10px;height:180px;background:var(--card);border-radius:26px;padding:16px 16px 10px}.pf-bars div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.pf-bars b{font-size:14px;font-weight:600}.pf-bars i{width:100%;border-radius:11px;background:var(--text3);opacity:.55;flex:0 1 auto;min-height:6px;transform-origin:bottom;animation:pfUp .6s var(--ease) both}.pf-bars .now i{background:#C7F23A;opacity:1}.pf-bars small{font-size:11px;color:var(--text2);white-space:nowrap}
+@keyframes pfUp{from{transform:scaleY(.1)}}
+.pf-qrc{position:relative;margin:34px auto 0;max-width:290px;border-radius:30px;padding:0 22px 16px;background:linear-gradient(165deg,#C7F23A,#E9F7B4 55%,#F3EFE7);color:#1E1A17;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pf-qrc .pf-qrav{width:70px;height:70px;border-radius:50%;margin-top:-34px;box-shadow:0 0 0 4px #C7F23A;display:block}.pf-qrc>b{margin-top:10px;font-size:19px;font-weight:600}.pf-qrc>small{font-size:14px;color:#46521a}
+.pf-qrc .pf-qr{width:100%;max-width:200px;margin:12px 0 8px;padding:6px;border-radius:22px;box-shadow:0 8px 24px rgba(30,26,23,.14)}.pf-qrc em{font-style:normal;font-size:18px}
+.pfv-cm p b{display:block;font-size:13px}.pfv-cm p s{text-decoration:none;font-weight:400;color:#8a8178;margin-left:8px;font-size:12px}
+.pfv-cm>div p{background:#EAE4D9;border-radius:4px 18px 18px 18px;padding:9px 13px;flex:0 1 auto}.pfv-cm>div button{margin-left:auto}.pfv-cm>p.pfv-nada{text-align:center;padding:6px 0}
+.rk-post.full{position:relative;padding:0;overflow:hidden;border-radius:28px;background:#14110f;color:#fff}
+.rk-post.full .rk-photo{max-height:520px;border-radius:0}
+.rk-post.full::before,.rk-post.full::after{content:"";position:absolute;left:0;right:0;height:120px;pointer-events:none;z-index:1}.rk-post.full::before{top:0;background:linear-gradient(rgba(0,0,0,.6),transparent)}.rk-post.full::after{bottom:0;height:150px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.rk-top,.rk-bot{position:absolute;left:14px;right:14px;z-index:2;display:flex;align-items:center;gap:10px}.rk-top{top:14px;justify-content:space-between}.rk-bot{bottom:14px;justify-content:space-between;align-items:flex-end}
+.rk-top a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}.rk-top .rk-pf{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #fff}.rk-top span{display:flex;flex-direction:column;line-height:1.25;min-width:0}.rk-top b{font-size:15px;font-weight:600}.rk-top small{font-size:12.5px;opacity:.85}
+.rk-top .rk-more{color:#fff;width:38px;height:38px;border-radius:19px;background:rgba(0,0,0,.35);display:grid;place-items:center;flex:none}
+.rk-bot>div{display:flex;flex-direction:column;gap:7px;min-width:0}.rk-bot>div>b{font-size:21px;font-weight:600;line-height:1.15}.rk-bot span{display:flex;gap:6px}.rk-bot i{font-style:normal;font-size:12.5px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.2)}
+.rk-bot .rk-k{background:rgba(255,255,255,.2);color:#fff;flex:none}.rk-bot .rk-k.on{background:#C7F23A;color:#1E1A17}
+.pf-qrc{margin-top:30px;padding-bottom:12px}.pf-qrc .pf-qr{max-width:184px;margin:10px 0 6px}.pf-qrn{margin:8px 0 12px}
+.pf-qrc i{font-style:normal;font-size:12px;color:#5b6140;margin-top:2px}.pf-qrc{margin-bottom:14px}
 </style>
 <div class="luces" aria-hidden="true"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
 <div id="app" class="app">
@@ -3171,7 +3234,7 @@ function route(){
   if(!S.done&&a!=="inicio"){renderOnboard();cur={a:"inicio",h};return}
   if(a==="sesion"&&!S.active)a="";
   if(a==="dia"&&!DAYS[b])a="";
-  if(!["","plan","progreso","historial","perfil","dia","sesion","maquinas","comida","cuerpo","inicio","ranking","persona","yo","amigos"].includes(a))a="";
+  if(!["","plan","progreso","historial","perfil","dia","sesion","maquinas","comida","cuerpo","inicio","ranking","persona","yo","amigos","u"].includes(a))a="";
   const prev=cur,da=DEPTH[a]||0,dp=prev.a==null?0:(DEPTH[prev.a]||0);
   let kind="none";
   if(prev.a!=null&&prev.h!==h){
@@ -3195,6 +3258,7 @@ function route(){
   else if(a==="persona")renderPersona(b);
   else if(a==="yo")renderPersona("");
   else if(a==="amigos")renderAmigos();
+  else if(a==="u")pfByName(b||"");
   else renderHome();
   if(kind!=="none"||prev.a==null)app.scrollTop=(kind==="pop"||kind==="down")?(scrollMem[h]||0):0;
   document.documentElement.classList.toggle("quietas",a==="sesion");
@@ -4706,6 +4770,7 @@ const RK_FS={
   async set(col,id,o,merge){const f=await this.f();await f.F.setDoc(f.F.doc(f.db,col,id),o,merge?{merge:true}:undefined)},
   async del(col,id){const f=await this.f();await f.F.deleteDoc(f.F.doc(f.db,col,id))},
   async where(col,field,op,val){const f=await this.f();return this.getDocs(f.F.query(f.F.collection(f.db,col),f.F.where(field,op,val)))},
+  async where2(col,a,x,b,y){const f=await this.f();return this.getDocs(f.F.query(f.F.collection(f.db,col),f.F.where(a,"==",x),f.F.where(b,"==",y)))},
   async add(col,o){const f=await this.f();return(await f.F.addDoc(f.F.collection(f.db,col),o)).id},
   async prefix(col,field,q){const f=await this.f();return this.getDocs(f.F.query(f.F.collection(f.db,col),f.F.where(field,">=",q),f.F.where(field,"<=",q+"\uf8ff"),f.F.limit(12)))},
   async like(pid,uid,on){const f=await this.f();await f.F.updateDoc(f.F.doc(f.db,"posts",pid),{["lk."+uid]:on?true:f.F.deleteField()})}
@@ -4720,6 +4785,7 @@ const RK_LOC={
   async del(col,id){const d=this.db();if(d[col])delete d[col][id];this.put(d)},
   async where(col,field,op,val){const d=this.db()[col]||{};return Object.entries(d).map(([id,o])=>Object.assign({id},o)).filter(o=>
     op==="=="?o[field]===val:op==="array-contains"?(o[field]||[]).includes(val):op==="array-contains-any"?(o[field]||[]).some(v=>val.includes(v)):false)},
+  async where2(col,a,x,b,y){return(await this.where(col,a,"==",x)).filter(o=>o[b]===y)},
   async add(col,o){const id=uid();await this.set(col,id,o);return id},
   async prefix(col,field,q){const d=this.db()[col]||{};return Object.entries(d).map(([id,o])=>Object.assign({id},o)).filter(o=>String(o[field]||"").startsWith(q)).slice(0,12)},
   async like(pid,u,on){const d=this.db(),p=d.posts[pid];if(!p)return;p.lk=p.lk||{};if(on)p.lk[u]=true;else delete p.lk[u];this.put(d)}
@@ -4813,14 +4879,15 @@ async function rkCleanMine(){ // lo mío de hace más de 24 h se borra (y su fot
 }
 function rkCard(l){if(!l)return null;const sc=rkScore();
   const prs=(l.ex||[]).filter(e=>rkImproved(l,e)).slice(0,1).map(e=>{const x=EX[e.id],b=rkBest(e,x,exU(e.id));return x.r?`${x.n} ${fmtW(b.w)} ${exU(e.id)} × ${b.r}`:`${x.n} ${b.r}${uR(x)}`});
-  return{d:String(dayLbl(l)).slice(0,40),min:logMin(l),ex:(l.ex||[]).length,m:sc.m,pr:(prs[0]||"").slice(0,60)}}
+  return{d:String(dayLbl(l)).slice(0,40),min:logMin(l),ex:(l.ex||[]).length,m:sc.m,pr:(prs[0]||"").slice(0,60),day:l.day||"",ids:(l.ex||[]).map(e=>e.id).slice(0,20)}}
 async function rkPost(o){ // o: {img, live, mn, card}
   if(!rkIn()||!RK.me)return;const day=dk(Date.now());
   const p={by:RK.me,n:P.get("rkName",""),pg:"",pv:P.get("rkPv",0),k:rkKeysFor(day),at:Date.now(),live:!!o.live,mn:o.mn||0,card:o.card||null,img:!!o.img,lk:{}};
-  if(!p.k.length){toast("Únete a un grupo o elige tu gimnasio para compartir");return}
+  if(!p.k.length){await pfKeep("m"+RK.me+Date.now().toString(36),p,o.img);return "perfil"} // sin grupo ni gimnasio: la foto igual queda en el perfil
   const id=await rkDB().add("posts",p);if(o.img)await rkDB().set("imgs",id,{by:RK.me,d:o.img});RK.imgs[id]=o.img||null;
   await pfKeep(id,p,o.img).catch(e=>{console.warn("perfil",e);toast("Se compartió, pero no se guardó en tu perfil")});
   RK.feed=[Object.assign({id},p)].concat(RK.feed||[]);
+  return "grupo";
 }
 const rkLiked=p=>!!(p.lk&&RK.me&&p.lk[RK.me]);
 const rkLikes=p=>Object.keys(p.lk||{}).length;
@@ -4845,6 +4912,9 @@ const RK_HEART='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tru
 const RK_PEAK='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 20L9.5 7l3.6 6.2L15.5 9 22 20z"/></svg>';
 const RK_CAM='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8.2 4h7.6l1.6 2.3H21V20H3V6.3h3.6zM12 9a4 4 0 100 8 4 4 0 000-8z"/></svg>';
 function rkPostHTML(p,inProf){const who=RK.people[p.by]||{id:p.by,n:p.n,pg:p.pg,pv:p.pv};const mine=p.by===RK.me,c=p.card;
+  if(p.img)return `<article class="rk-post full"><button class="rk-photo press" data-act="rk-view" data-u="${esc(p.by)}" data-id="${esc(p.id)}" data-rkimg="${esc(p.id)}" aria-label="Ver la foto">${rkTag(p)}</button>
+   <div class="rk-top"><a class="press" href="#/persona/${esc(p.by)}">${rkFace(who)}<span><b>${esc(p.n||"Sin nombre")}</b><small>${esc(rkAgo(p.at))}${rkWhere(p)?" · "+esc(rkWhere(p)):""}</small></span></a><button class="rk-more press" data-act="rk-more" data-id="${esc(p.id)}" aria-label="Opciones">${ic("more",20)}</button></div>
+   <div class="rk-bot"><div>${c?`<b>${esc(c.d)}</b><span><i>${+c.min||0} min</i><i>+${+c.m||0} m</i></span>`:""}</div>${rkLikeBtn(p)}</div></article>`;
   return `<article class="rk-post"><div class="rk-who"><a class="press" href="#/persona/${esc(p.by)}">${rkFace(who)}</a><div><b>${esc(p.n||"Sin nombre")}</b><span>${esc(rkAgo(p.at))}${rkWhere(p)?" · "+esc(rkWhere(p)):""}</span></div>
    <button class="rk-more press" data-act="rk-more" data-id="${esc(p.id)}" aria-label="Opciones">${ic("more",20)}</button></div>
    ${p.img?`<button class="rk-photo press" data-act="rk-view" data-u="${esc(p.by)}" data-id="${esc(p.id)}" data-rkimg="${esc(p.id)}" aria-label="Ver la foto">${rkTag(p)}</button>
@@ -4860,8 +4930,8 @@ function renderRanking(){
   if(!rkIn()){rkJoinScreen();return}
   const w0=weekStart(Date.now()),w1=new Date(w0+6*RK_DAY);
   const rng=`${new Date(w0).getDate()} – ${w1.getDate()} ${w1.toLocaleDateString("es",{month:"short"}).replace(".","")}`;
-  view.innerHTML=`<header class="lt rk-hd"><div><div class="yh-date">${esc(rng)} · se reinicia el domingo</div><h1 class="t-yak">Ranking</h1></div>
-    <button class="yh-b press" data-act="rk-rules" aria-label="Cómo se suman los metros">${ic("info",22)}</button></header>
+  view.innerHTML=`<header class="lt rk-hd"><div><div class="yh-date">${esc(rng)} · se reinicia el domingo <button class="rk-i press" data-act="rk-rules" aria-label="Cómo se suman los metros">${ic("info",17)}</button></div><h1 class="t-yak">Ranking</h1></div>
+    <a class="rk-me press" href="#/yo" aria-label="Mi perfil">${rkFace(RK.people[RK.me]||{id:RK.me,pv:P.get("rkPv",0)})}</a></header>
    <div id="rkBody"><div class="rk-load">Cargando tu ranking…</div></div>`;
   rkRefresh();
 }
@@ -4873,7 +4943,7 @@ async function rkRefresh(){
     const tabs=rkTabs();if(!tabs.find(t=>t.k===RK.tab))RK.tab=tabs[0]?tabs[0].k:"";
     await Promise.all([RK.tab?rkLoadTab(RK.tab):null,rkLoadFeed()]);
     const all=Object.values(RK.people);await rkLoadFaces(all.concat((RK.feed||[]).map(p=>({id:p.by,pv:p.pv}))));
-    RK.err="";rkDraw();rkCleanMine();pfLoadFriends().then(pfSync).catch(e=>console.warn("perfil",e));
+    RK.err="";rkDraw();{const me=$(".rk-me");if(me)me.innerHTML=rkFace(RK.people[RK.me]||{id:RK.me,pv:P.get("rkPv",0)})}rkCleanMine();pfLoadFriends().then(pfSync).catch(e=>console.warn("perfil",e));
   }catch(e){console.error(e);RK.err=(e&&e.code)||"error";
     if($("#rkBody"))$("#rkBody").innerHTML=`<div class="empty"><b>No se pudo cargar el ranking</b>Revisa tu internet y vuelve a intentar.${RK.err?` <small>(${esc(String(RK.err).replace(/^.*\//,""))})</small>`:""}<button class="big ghost press" data-act="rk-retry" style="margin-top:14px">Intentar de nuevo</button></div>`}
 }
@@ -4946,7 +5016,9 @@ async function rkJoin(){
     if(prevMe&&Array.isArray(prevMe.gs)&&prevMe.gs.length&&!rkGroups().length){const gs=[];for(const c of prevMe.gs){const g=await rkDB().get("groups",c).catch(()=>null);if(g)gs.push({c,n:g.n})}P.set("rkGroups",gs)}
     if(RKJ.pick==="no"){P.set("rkPg","");P.set("rkPv",prevMe&&prevMe.pv||0)}
     else{const v=Date.now();await rkDB().set("faces",RK.me,{by:RK.me,d:RKJ.img,v});RK_FACE[RK.me]={v,d:RKJ.img};P.set("rkFaces",RK_FACE);P.set("rkPv",v);P.set("rkPg","")}
-    P.set("rkIn",true);P.set("rkSig","");await rkPushMe(true);RKJ={pick:"no",img:"",busy:false};setDock(null);renderRanking();
+    P.set("rkIn",true);P.set("rkSig","");await rkPushMe(true);RKJ={pick:"no",img:"",busy:false};setDock(null);
+    if(P.get("pfWant","")){location.hash="#/u/"+P.get("pfWant","");return}
+    renderRanking();
   }catch(e){RKJ.busy=false;rkJoinScreen();const m=String((e&&(e.code||e.message))||"");if(/cancel/i.test(m)||/popup-closed/.test(m))return;loginError(e)}
 }
 async function rkJoinPick(v){RKJ.pick=v;if(v==="no"){rkJoinScreen();return}
@@ -5009,6 +5081,7 @@ async function pfSync(){
   const sig=JSON.stringify(o);if(sig!==P.get("pfSig","")||!old.un){await rkDB().set("profiles",RK.me,o);P.set("pfSig",sig)}
   const l=pfMyLogs(12),ls=JSON.stringify(l);
   if(ls!==P.get("pfLogSig","")){await rkDB().set("logs",RK.me,{by:RK.me,l});P.set("pfLogSig",ls)}
+  if(PF.fr){const u=pfFriends().slice(0,200),fs=u.join();if(fs!==P.get("pfFlSig","-"))await rkDB().set("flists",RK.me,{by:RK.me,u}).then(()=>P.set("pfFlSig",fs)).catch(e=>console.warn("lista de amigos",e))}
 }
 // ---------- lo que queda en el perfil ----------
 function pfThumb(data){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=Math.min(300,s);
@@ -5020,6 +5093,31 @@ async function pfKeep(id,p,img){
 }
 async function pfDrop(id){await rkDB().del("pimgs",id).catch(()=>{});await rkDB().del("photos",id).catch(()=>{});delete PF.photos[RK.me]}
 // ---------- la pantalla del perfil ----------
+const PF_QR='<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v7h-7"/>';
+// Código QR propio (versión 4, corrección L, un bloque): alcanza para 78 letras, sin librerías ni internet.
+function qrSVG(text){
+  const N=33,DC=80,EC=20,by=[...new TextEncoder().encode(text)].slice(0,78);
+  let bits="0100"+by.length.toString(2).padStart(8,"0")+by.map(b=>b.toString(2).padStart(8,"0")).join("")+"0000";
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).padEnd(8,"0"),2));
+  for(let i=0;data.length<DC;i++)data.push(i%2?17:236);
+  const EXP=[],LOG=[];for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=285}
+  const mul=(a,b)=>a&&b?EXP[(LOG[a]+LOG[b])%255]:0;
+  let gen=[1];for(let i=0;i<EC;i++){const g=gen.concat(0);for(let j=1;j<g.length;j++)g[j]^=mul(gen[j-1],EXP[i]);gen=g}
+  const rem=Array(EC).fill(0);data.forEach(d=>{const f=d^rem.shift();rem.push(0);for(let j=0;j<EC;j++)rem[j]^=mul(gen[j+1],f)});
+  const all=data.concat(rem),M=Array.from({length:N},()=>Array(N).fill(null));
+  const set=(r,c,v)=>{if(r>=0&&c>=0&&r<N&&c<N)M[r][c]=v?1:0};
+  [[0,0],[0,N-7],[N-7,0]].forEach(([R,C])=>{for(let r=-1;r<8;r++)for(let c=-1;c<8;c++){const d=Math.max(Math.abs(r-3),Math.abs(c-3));set(R+r,C+c,d!==2&&d<4)}});
+  for(let r=-2;r<3;r++)for(let c=-2;c<3;c++)set(26+r,26+c,Math.max(Math.abs(r),Math.abs(c))!==1);
+  for(let i=8;i<N-8;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  const F=0x77C4,fb=i=>(F>>i)&1;
+  for(let i=0;i<6;i++)set(i,8,fb(i));set(7,8,fb(6));set(8,8,fb(7));set(8,7,fb(8));for(let i=9;i<15;i++)set(8,14-i,fb(i));
+  for(let i=0;i<8;i++)set(8,N-1-i,fb(i));for(let i=8;i<15;i++)set(N-15+i,8,fb(i));set(N-8,8,1);
+  let k=0,up=true;for(let c=N-1;c>0;c-=2){if(c===6)c--;for(let i=0;i<N;i++){const r=up?N-1-i:i;for(const cc of[c,c-1])if(M[r][cc]===null){const bit=k<all.length*8?(all[k>>3]>>(7-(k&7)))&1:0;k++;M[r][cc]=bit^((r+cc)%2===0?1:0)}}up=!up}
+  const eye=(r,c)=>(r<7&&c<7)||(r<7&&c>=N-7)||(r>=N-7&&c<7);
+  let d="";for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(M[r][c]&&!eye(r,c))d+=`<rect x="${c+4}" y="${r+4}" width="1.02" height="1.02" rx=".08"/>`;
+  const eyes=[[4,4],[N-3,4],[4,N-3]].map(([x,y])=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" rx=".6" fill="none" stroke="#14110f" stroke-width="1"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx=".3"/>`).join("");
+  return `<svg viewBox="0 0 41 41" role="img" aria-label="Código QR"><rect width="41" height="41" fill="#fff"/><g fill="#14110f">${d}${eyes}</g></svg>`;
+}
 const PF_SVG=(d,s)=>`<svg width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const PF_SHARE='<path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>';
 const PF_GEAR='<path d="M10.3 3h3.4l.5 2.4 1.7.7 2-1.4 2.4 2.4-1.4 2 .7 1.7 2.4.5v3.4l-2.4.5-.7 1.7 1.4 2-2.4 2.4-2-1.4-1.7.7-.5 2.4h-3.4l-.5-2.4-1.7-.7-2 1.4-2.4-2.4 1.4-2-.7-1.7L2 13.7v-3.4l2.4-.5.7-1.7-1.4-2 2.4-2.4 2 1.4 1.7-.7z"/><circle cx="12" cy="12" r="3"/>';
@@ -5061,17 +5159,14 @@ function pfDraw(id){
   const k=RK.tab,byM=k?rkSorted(k,"m"):[],r=byM.findIndex(x=>x.id===id)+1,tn=(rkTabs().find(t=>t.k===k)||{}).n||"";
   const rel=mine?"me":pfRel(id),open=mine||rel==="ok";
   const nf=mine&&PF.fr?pfFriends().length:(pr&&+pr.nf)||0;
-  const stat=(v,l,href)=>href?`<a class="press" href="${href}"><b>${v}</b><small>${l}</small></a>`:`<div><b>${v}</b><small>${l}</small></div>`;
-  let btns;
+  const asks=mine&&!guest?pfAsks().length:0;
+  const stat=(v,l,act,n)=>guest?`<div><b>${v}</b><small>${l}</small></div>`:`<button class="press" data-act="${act}" data-u="${esc(id)}"><b>${v}</b><small>${l}</small>${n?`<i class="pf-n">${n}</i>`:""}</button>`;
+  let btns="";
   if(guest)btns=`<a class="k press" href="#/ranking">Entrar con Google</a>`;
-  else if(mine)btns=`<button class="press" data-act="pf-edit">Editar perfil</button><a class="press" href="#/amigos">Amigos${pfAsks().length?` <i class="pf-n">${pfAsks().length}</i>`:""}</a>`;
-  else{
-    const main=rel==="ok"?`<button class="press" data-act="pf-unfriend" data-u="${esc(id)}">Amigos ✓</button>`
-      :rel==="sent"?`<button class="press" data-act="pf-cancel" data-u="${esc(id)}">Solicitud enviada</button>`
-      :rel==="got"?`<button class="k press" data-act="pf-accept" data-u="${esc(id)}">Aceptar solicitud</button>`
-      :`<button class="k press" data-act="pf-add" data-u="${esc(id)}">Agregar a amigos</button>`;
-    btns=main+`<button class="press" data-act="pf-week" data-u="${esc(id)}">Ver su semana</button>`;
-  }
+  else if(mine)btns=`<button class="press" data-act="pf-edit">Editar perfil</button><button class="press" data-act="pf-qr">${PF_SVG(PF_QR,18)}Mi QR</button>`;
+  else if(rel==="sent")btns=`<button class="press" data-act="pf-cancel" data-u="${esc(id)}">Solicitud enviada</button>`;
+  else if(rel==="got")btns=`<button class="k press" data-act="pf-accept" data-u="${esc(id)}">Aceptar solicitud</button>`;
+  else if(rel!=="ok")btns=`<button class="k press" data-act="pf-add" data-u="${esc(id)}">Agregar a amigos</button>`;
   let grid;
   if(PF.tab==="e"){
     const l=mine?pfMyLogs(30):PF.logs[id];
@@ -5084,21 +5179,96 @@ function pfDraw(id){
         :`<button class="cd press" data-act="pf-photo" data-id="${esc(x.id)}" data-u="${esc(id)}"><em>${+(x.card&&x.card.min)||0} min</em><b>${esc((x.card&&x.card.d)||"Entreno")}</b><small>+${+(x.card&&x.card.m)||0} m</small></button>`).join("")}</div>`;
   }
   view.innerHTML=`<div class="pf">
-    <div class="pf-bn"${pr&&pr.bn&&okImg(pr.bn)?` style="background-image:url('${pr.bn}')"`:""}></div>
-    <div class="pf-hd">${rkFace(pe,"pf-av")}<div class="pf-st">${stat(nf,nf===1?"amigo":"amigos",mine&&!guest?"#/amigos":"")}${stat(st,(st===1?"semana<br>seguida":"semanas<br>seguidas"))}${stat(r?"#"+r.toLocaleString("es-GT"):"—",r?"en "+esc(tn):"en el ranking",mine&&!guest?"#/ranking":"")}</div></div>
+    ${pr&&pr.bn&&okImg(pr.bn)?`<button class="pf-bn" data-act="pf-zoom-bn" style="background-image:url('${pr.bn}')" aria-label="Ver el fondo"></button>`:`<div class="pf-bn"></div>`}
+    <div class="pf-hd"><button class="pf-avb press" data-act="pf-zoom" aria-label="Ver la foto de perfil">${rkFace(pe,"pf-av")}</button><div class="pf-st">${stat(nf,nf===1?"amigo":"amigos","pf-friends",asks)}${stat(st,st===1?"semana":"semanas","pf-weeks")}${stat(r?"#"+r.toLocaleString("es-GT"):"—","ranking","pf-rank")}</div></div>
     <div class="pf-id"><h1>${esc(name)}</h1><p>${esc([un?"@"+un:"",gym].filter(Boolean).join(" · "))}${pr&&pr.bio?"<br>"+esc(pr.bio):""}</p></div>
-    <div class="pf-bt">${btns}</div>
+    ${btns?`<div class="pf-bt">${btns}</div>`:""}
     <div class="pf-tabs" role="tablist"><button data-act="pf-tab" data-v="f" data-u="${esc(id)}" class="${PF.tab==="f"?"on":""}" role="tab" aria-selected="${PF.tab==="f"}">Fotos</button><button data-act="pf-tab" data-v="e" data-u="${esc(id)}" class="${PF.tab==="e"?"on":""}" role="tab" aria-selected="${PF.tab==="e"}">Entrenos</button></div>
     ${grid}</div>`;
 }
 const pfLock=()=>`<div class="pf-empty">${ic("moon",22)}<br>Sus fotos y entrenos solo los ven sus amigos.</div>`;
-async function pfOpenPhoto(u,id){
-  const x=(PF.photos[u]||[]).find(p=>p.id===id);if(!x)return;const c=x.card;
-  openSheet(`<div class="dlh"><h2 class="t-yak">${x.th?"Foto":"Entreno"}</h2></div><p class="sub">${esc(new Date(x.at).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"}))}</p>
-   ${x.th?`<div class="pf-big" data-pfbig="${esc(id)}" style="background-image:url('${x.th}')"></div>`:""}${c?rkSnap(c):""}
-   ${u===RK.me?`<button class="big ghost press" data-act="pf-del" data-id="${esc(id)}" style="width:100%;margin-top:14px">Borrar de mi perfil</button>`:""}`);
-  if(x.th){const d=await rkDB().get("pimgs",id).catch(()=>null),el=document.querySelector(`[data-pfbig="${id}"]`);if(el&&d&&okImg(d.d)){el.style.backgroundImage=`url('${d.d}')`;el.classList.add("full")}}
+// ---------- la foto abierta: foto arriba, abajo el entreno, reacciones y comentarios ----------
+let PFV=null;
+const PF_RE=[["f","🔥"],["m","💪"],["j","😂"]];
+const pfWhen=t=>new Date(t).toLocaleDateString("es",{day:"numeric",month:"long"});
+const pfName=u=>(PF.prof[u]&&PF.prof[u].n)||(RK.people[u]||{}).n||(u===RK.me?P.get("rkName","Tú"):"Alguien");
+function pfClose(){const el=$("#pfv");if(el)el.remove();PFV=null}
+function pfOverlay(html,cls){pfClose();const el=document.createElement("section");el.id="pfv";el.className="pfv "+cls;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.innerHTML=html;document.body.appendChild(el);return el}
+const PF_BACK=`<button class="pfv-x press" data-act="pf-close" aria-label="Cerrar">${PF_SVG('<path d="M15 5l-7 7 7 7"/>',24)}</button>`;
+function pfZoom(src,round){if(!src)return;pfOverlay(`${PF_BACK}<img class="pfv-z${round?" round":""}" src="${esc(src)}" alt="">`,"zoom")}
+function pfOpenPhoto(u,id){
+  const x=(PF.photos[u]||[]).find(p=>p.id===id);if(!x)return;const c=x.card||{},who=RK.people[u]||{id:u};
+  const chips=x.card?[`${+c.min||0} min`,`${+c.ex||0} ${+c.ex===1?"ejercicio":"ejercicios"}`,`+${+c.m||0} m`]:[];
+  const ids=(c.ids||[]).filter(i=>EX[i]);
+  pfClose();
+  pfOverlay(`${PF_BACK}${u===RK.me?`<button class="pfv-m press" data-act="pf-ask-del" aria-label="Opciones">${ic("more",22)}</button>`:""}
+   <div class="pfv-ph${x.th?"":" sin"}" data-pfbig="${esc(id)}">${x.th?`<i style="background-image:url('${x.th}')"></i><img src="${x.th}" alt="">`:rkSnap(x.card)}</div>
+   <div class="pfv-card"><button class="pfv-grab" data-act="pf-more" aria-label="Ver la información"></button><a class="pfv-who" href="#/persona/${esc(u)}" data-act="pf-close">${rkFace(who)}<b>${esc(pfName(u))}<small>${esc(pfWhen(x.at))}</small></b></a>
+    <h2>${esc(c.d||"Entreno")}</h2><div class="pfv-ch">${chips.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    ${c.pr?`<div class="pfv-pr">Nuevo récord: <b>${esc(c.pr)}</b></div>`:""}
+    <div class="pfv-re" id="pfvRe"></div>
+    ${u!==RK.me&&ids.length?`<button class="pfv-go press" data-act="pf-copy">Hacer este entreno</button>`:""}
+    <div class="pfv-cm" id="pfvCm"><p>Cargando…</p></div>
+    <form class="pfv-in" id="pfvF"><input id="pfvT" maxlength="200" placeholder="Escribe un comentario…" autocomplete="off" aria-label="Comentario"><button class="press" aria-label="Enviar">${PF_SVG('<path d="M12 19V5M6 11l6-6 6 6"/>',20)}</button></form></div>`,"post");
+  PFV={u,id,x,re:[],cm:null};pfReDraw();pfSocialLoad();
+  if(x.th)rkDB().get("pimgs",id).then(d=>{const el=document.querySelector(`[data-pfbig="${id}"] img`);if(el&&d&&okImg(d.d)){el.src=d.d;el.previousElementSibling.style.backgroundImage=`url('${d.d}')`}}).catch(()=>{});
 }
+async function pfSocialLoad(){const v=PFV;if(!v)return;
+  try{const[re,cm]=await Promise.all([rkDB().where2("reacts","owner",v.u,"pid",v.id),rkDB().where2("comments","owner",v.u,"pid",v.id)]);
+    if(PFV!==v)return;v.re=re;v.cm=cm.sort((a,b)=>a.at-b.at);const hid=P.get("rkBlock",[]);v.cm=v.cm.filter(c=>!hid.includes(c.by));
+    await rkLoadFaces(v.cm.map(c=>({id:c.by,pv:c.pv})));pfReDraw();pfCmDraw()}
+  catch(e){console.warn("comentarios",e);if(PFV===v){const el=$("#pfvCm");if(el)el.innerHTML=`<p>Los comentarios todavía no se pueden ver.</p>`}}}
+function pfReDraw(){const el=$("#pfvRe");if(!el||!PFV)return;
+  el.innerHTML=PF_RE.map(([k,e])=>{const n=PFV.re.filter(r=>r.e===k).length,on=PFV.re.some(r=>r.e===k&&r.by===RK.me);return `<button class="press${on?" on":""}" data-act="pf-re" data-e="${k}" aria-pressed="${on}">${e}${n?" "+n:""}</button>`}).join("")}
+function pfCmDraw(){const el=$("#pfvCm");if(!el||!PFV||!PFV.cm)return;
+  el.innerHTML=PFV.cm.length?PFV.cm.map(c=>`<div>${rkFace({id:c.by,pv:c.pv})}<p><b>${esc(c.n||"Alguien")}<s>${esc(rkAgo(c.at))}</s></b>${esc(c.t)}</p>${c.by===RK.me||PFV.u===RK.me?`<button class="press" data-act="pf-cm-del" data-id="${esc(c.id)}" aria-label="Borrar comentario">×</button>`:""}</div>`).join(""):`<p class="pfv-nada">Nadie ha comentado todavía. Rompe el hielo 👇</p>`}
+async function pfReact(e){const v=PFV;if(!v||!RK.me)return;const rid=v.id+"_"+RK.me,old=v.re.find(r=>r.by===RK.me),mine={id:rid,pid:v.id,owner:v.u,by:RK.me,e};
+  const prev=v.re.slice();v.re=v.re.filter(r=>r.by!==RK.me);const off=old&&old.e===e;if(!off)v.re.push(mine);pfReDraw();
+  try{if(old)await rkDB().del("reacts",rid);if(!off)await rkDB().set("reacts",rid,{pid:v.id,owner:v.u,by:RK.me,e})}
+  catch(err){console.error(err);v.re=prev;pfReDraw();toast("No se pudo guardar")}}
+async function pfComment(){const v=PFV,inp=$("#pfvT");if(!v||!inp||!RK.me)return;const t=inp.value.trim().slice(0,200);if(!t)return;inp.value="";
+  const o={pid:v.id,owner:v.u,by:RK.me,n:String(P.get("rkName","")||pfName(RK.me)).slice(0,40),pv:P.get("rkPv",0),t,at:Date.now()};
+  try{const cid=await rkDB().add("comments",o);if(PFV!==v)return;v.cm=(v.cm||[]).concat(Object.assign({id:cid},o));await rkLoadFaces([{id:RK.me,pv:o.pv}]);pfCmDraw();const el=$("#pfvCm");if(el&&el.lastElementChild)el.lastElementChild.scrollIntoView({block:"nearest"})}
+  catch(e){console.error(e);inp.value=t;toast("No se pudo comentar")}}
+function pfCopy(){const c=PFV&&PFV.x.card;if(!c)return;if(S.active){pfClose();toast("Ya tienes un entreno en curso");location.hash="#/sesion";return}
+  const ids=(c.ids||[]).filter(i=>EX[i]);if(!ids.length)return;const day=DAYS[c.day]?c.day:splitDays()[0];
+  S.active={id:uid(),day,si:null,start:Date.now(),ex:ids.map(newEx),cur:0};pfClose();save();location.hash="#/sesion"}
+// ---------- amigos, semanas y ranking de cualquier perfil ----------
+async function pfFriendsOf(u){
+  if(u===RK.me){location.hash="#/amigos";return}
+  openSheet(`<div class="dlh"><h2 class="t-yak">Sus amigos</h2></div><div id="pfOf"><div class="rk-load">Cargando…</div></div>`);
+  let html;
+  if(pfRel(u)!=="ok")html=`<div class="pf-empty">Su lista de amigos solo la ven sus amigos.</div>`;
+  else try{const d=await rkDB().get("flists",u),list=((d&&d.u)||[]).slice(0,60);
+    await Promise.all(list.map(pfLoadProfile));await rkLoadFaces(list.map(i=>({id:i,pv:(PF.prof[i]||{}).pv})));
+    html=list.length?`<div class="pf-l">${list.map(i=>pfRow(i,i===RK.me?"Tú":null,i===RK.me?"":pfAddBtn(i))).join("")}</div>`:`<div class="pf-empty">Su lista aparece cuando abra su app actualizada.</div>`}
+  catch(e){console.warn("amigos de",e);html=`<div class="pf-empty">Todavía no se puede ver su lista.</div>`}
+  const el=$("#pfOf");if(el)el.innerHTML=html}
+function pfWeeks(u){
+  const mine=u===RK.me,p=RK.people[u]||{},open=mine||pfRel(u)==="ok",st=mine?rkScore().st:+p.st||0;
+  const logs=mine?pfMyLogs(200):(open&&PF.logs[u])||[],w0=weekStart(Date.now()),today=new Date().getDay();
+  const week=i=>{const d=new Date(w0);d.setDate(d.getDate()-7*i);const e=new Date(d);e.setDate(e.getDate()+7);
+    const days=Array(7).fill(null);logs.forEach(l=>{if(l.at>=d.getTime()&&l.at<e.getTime())days[new Date(l.at).getDay()]=String(l.d||"Entreno")});return{d,days}};
+  const now=week(0);if(!mine&&String(p.d||"").length===7)String(p.d).split("").forEach((c,k)=>{if(c==="1"&&!now.days[k])now.days[k]="\u2713"});
+  const count=w=>w.days.filter(Boolean).length,n=count(now);
+  const caps=now.days.map((x,k)=>{const f=new Date(w0);f.setDate(f.getDate()+k);return `<i class="${x?"on":""}${k===today?" hoy":""}"><span>${"DLMMJVS"[k]}</span><u>${x?esc(x.split(/[ ,]/)[0]):""}</u><span>${f.getDate()}</span></i>`}).join("");
+  const ws=[5,4,3,2,1,0].map(week),max=Math.max(3,...ws.map(count));
+  const bars=ws.map((w,i)=>`<div class="${i===5?"now":""}"><b>${count(w)}</b><i style="height:${count(w)?Math.round(count(w)/max*100):4}%"></i><small>${i===5?"Hoy":w.d.getDate()+" "+w.d.toLocaleDateString("es",{month:"short"}).replace(".","")}</small></div>`).join("");
+  openSheet(`<div class="dlh"><h2 class="t-yak">${mine?"Tus semanas":"Sus semanas"}</h2></div>
+   <div class="pf-racha"><b>${st}</b><span>${st?st===1?"semana<br>seguida":"semanas<br>seguidas":mine?"Entrena esta semana<br>y empieza tu racha":"semanas<br>seguidas"}</span></div>
+   <div class="pf-t">Esta semana<small>${n} ${n===1?"entreno":"entrenos"}</small></div><div class="pf-caps">${caps}</div>
+   ${open?`<div class="pf-t">Últimas 6 semanas<small>días por semana</small></div><div class="pf-bars">${bars}</div>`:`<div class="pf-empty">Las semanas anteriores solo las ven sus amigos.</div>`}`)}
+// ---------- mi código QR ----------
+const PF_APP="https://margrod.github.io/Gym/";
+async function pfQrSheet(){const pr=PF.prof[RK.me];if(!pr||!pr.un){toast("Tu perfil todavía está cargando");return}
+  openSheet(`<div class="dlh"><h2 class="t-yak">Tu código</h2></div><div class="pf-qrc">${rkFace(RK.people[RK.me]||{id:RK.me,pv:P.get("rkPv",0)},"pf-qrav")}<b>${esc(pr.n)}</b><small>@${esc(pr.un)}</small><div class="pf-qr">${qrSVG(PF_APP+"#/u/"+pr.un)}</div><em class="t-yak">YAK</em><i>Escanéame para agregarme</i></div><button class="big press" data-act="pf-share" data-u="" style="width:100%">Compartir</button>`)}
+async function pfByName(un){
+  setTabs(null);setDock(null);setBar({back:true,backTxt:"Atrás",title:""});view.innerHTML=`<div class="rk-load" style="padding-top:60px">Buscando…</div>`;
+  if(!rkIn()){P.set("pfWant",un);location.replace("#/ranking");return}
+  try{if(!(await rkBoot())){P.set("pfWant",un);location.replace("#/ranking");return}
+    const t=await rkDB().get("users",String(un).toLowerCase());P.set("pfWant","");
+    if(t&&t.by)location.replace("#/persona/"+t.by);else{view.innerHTML=`<div class="empty"><b>No encontré a @${esc(un)}</b>Pídele que te comparta su código otra vez.</div>`}}
+  catch(e){console.error(e);view.innerHTML=`<div class="empty"><b>No se pudo cargar</b>Revisa tu internet y vuelve a intentar.</div>`}}
 function pfWeek(u){const p=RK.people[u]||{},d=String(p.d||"0000000"),today=new Date().getDay(),n=d.split("").filter(x=>x==="1").length;
   openSheet(`<div class="dlh"><h2 class="t-yak">Su semana</h2></div><p class="sub">${(+p.m||0).toLocaleString("es-GT")} metros · ${n} ${n===1?"día":"días"}</p>
    <div class="rk-wk">${"DLMMJVS".split("").map((L,i)=>`<span><i class="${d[i]==="1"?"y":i===today?"t":""}"></i>${L}</span>`).join("")}</div>`)}
@@ -5178,6 +5348,8 @@ function pfSearch(v){PF.q=v;clearTimeout(pfT);PF.res=null;pfDrawRes();
 function pfDrawRes(){const el=$("#pfRes");if(!el)return;const q=pfNorm(PF.q).replace(/^@/,"");
   el.innerHTML=q.length<2?"":!PF.res?`<div class="rk-load">Buscando…</div>`:PF.res.length?`<div class="pf-l" style="margin-top:10px">${PF.res.map(p=>pfRow(p.id,null,pfAddBtn(p.id))).join("")}</div>`:`<div class="pf-empty">No encontré a nadie con «${esc(PF.q)}».</div>`}
 document.addEventListener("input",e=>{if(e.target.id==="pfQ")pfSearch(e.target.value)});
+document.addEventListener("submit",e=>{if(e.target.id==="pfvF"){e.preventDefault();pfComment()}});
+window.addEventListener("hashchange",pfClose);
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act^=pf-]");if(!b)return;const a=b.dataset.act.slice(3),u=b.dataset.u;
   if(a==="tab"){PF.tab=b.dataset.v;pfDraw(u)}
@@ -5190,7 +5362,19 @@ document.addEventListener("click",e=>{
   else if(a==="save")pfSave();
   else if(a==="banner")pfBanner();
   else if(a==="photo")pfOpenPhoto(u,b.dataset.id);
-  else if(a==="del"){b.disabled=true;pfDrop(b.dataset.id).then(async()=>{PF.photos[RK.me]=(await rkDB().where("photos","by","==",RK.me)).sort((x,y)=>y.at-x.at);closeSheet();pfDraw(RK.me);toast("Borrada de tu perfil")})}
+  else if(a==="close")pfClose();
+  else if(a==="more"){const v=$("#pfv");if(v)v.scrollTo({top:v.scrollTop>40?0:v.scrollHeight,behavior:"smooth"})}
+  else if(a==="zoom"){const i=b.querySelector("img");if(i)pfZoom(i.src,true);else toast("Todavía no hay foto")}
+  else if(a==="zoom-bn"){const m=b.style.backgroundImage.match(/url\("(.*)"\)/);if(m)pfZoom(m[1])}
+  else if(a==="friends")pfFriendsOf(u);
+  else if(a==="weeks")pfWeeks(u);
+  else if(a==="rank")location.hash="#/ranking";
+  else if(a==="qr")pfQrSheet();
+  else if(a==="re")pfReact(b.dataset.e);
+  else if(a==="copy")pfCopy();
+  else if(a==="ask-del")openSheet(`<div class="dlh"><h2>Tu foto</h2></div><div class="ylg-yn"><button class="press" data-act="sheet-close">Dejarla</button><button class="press red" data-act="pf-del" data-id="${esc(PFV&&PFV.id)}">Borrar de mi perfil</button></div>`);
+  else if(a==="cm-del"){const v=PFV,cid=b.dataset.id;rkDB().del("comments",cid).then(()=>{if(PFV===v){v.cm=v.cm.filter(c=>c.id!==cid);pfCmDraw()}}).catch(()=>toast("No se pudo borrar"))}
+  else if(a==="del"){b.disabled=true;pfDrop(b.dataset.id).then(async()=>{PF.photos[RK.me]=(await rkDB().where("photos","by","==",RK.me)).sort((x,y)=>y.at-x.at);closeSheet();pfClose();pfDraw(RK.me);toast("Borrada de tu perfil")})}
 });
 // ---------- el estado abierto (pantalla completa) ----------
 let RKV=null;
@@ -5223,6 +5407,7 @@ addEventListener("popstate",()=>{if($("#rkv"))rkViewClose(true)});
 function rkMoreSheet(pid,u){const p=pid?(RK.feed||[]).find(x=>x.id===pid):null;u=u||(p&&p.by);const who=(RK.people[u]||{}).n||(p&&p.n)||"esta persona";
   if(u===RK.me){openSheet(`<div class="dlh"><h2>Tu estado</h2></div><div class="ylg-yn"><button class="press" data-act="sheet-close">Dejarlo</button><button class="press red" data-act="rk-del" data-id="${esc(pid)}">Borrarlo</button></div>`);return}
   openSheet(`<div class="dlh"><h2>${esc(who)}</h2></div><div class="group">
+   ${pfRel(u)==="ok"?`<button class="row press" data-act="pf-unfriend" data-u="${esc(u)}"><span class="name">Quitar de mis amigos<small>Dejan de ver sus fotos y entrenos</small></span></button>`:""}
    <button class="row press" data-act="rk-mute" data-u="${esc(u)}"><span class="name">Silenciar a ${esc(who)}<small>No ves sus estados. No se entera.</small></span></button>
    ${pid?`<button class="row press" data-act="rk-report" data-id="${esc(pid)}" data-u="${esc(u)}"><span class="name rk-red">Reportar este estado<small>Lo revisamos y deja de verse para ti</small></span></button>`:`<button class="row press" data-act="rk-report" data-u="${esc(u)}"><span class="name rk-red">Reportar su foto de perfil<small>La revisamos</small></span></button>`}
    <button class="row press" data-act="rk-block" data-u="${esc(u)}"><span class="name rk-red">Bloquear a ${esc(who)}<small>No ves nada de esta persona en tus rankings ni en tus estados</small></span></button></div>`)}
@@ -5249,7 +5434,7 @@ async function rkPhotoGo(){if(!RKF)return;
   const b=$("[data-act=rk-fgo]");if(b){b.disabled=true;b.textContent="Subiendo…"}
   try{if(!RK.me)await rkBoot();
     const today=S.logs.filter(l=>dayStart(logT(l))===dayStart(Date.now())).sort((a,b)=>logT(b)-logT(a))[0];
-    await rkPost({img:RKF.img,live:RKF.live,mn:RKF.mn,card:RKF.live?null:rkCard(today)});RKF=null;closeSheet();toast("Listo, ya la ven en tu grupo");rkReDraw()}
+    const donde=await rkPost({img:RKF.img,live:RKF.live,mn:RKF.mn,card:RKF.live?null:rkCard(today)});RKF=null;closeSheet();toast(donde==="perfil"?"Guardada en tu perfil. Aún no tienes grupo":"Listo, ya la ven en tu grupo");rkReDraw()}
   catch(e){console.error(e);if(b){b.disabled=false;b.textContent="Subir foto"}toast("No se pudo subir la foto")}}
 // ---------- al terminar: ¿lo compartes? (maqueta B · propuesta 1, sin Instagram/WhatsApp todavía) ----------
 function rkFinHTML(log){if(!rkIn())return"";const pend=P.get("rkPend",null),withImg=pend&&pend.id===log.id;
@@ -5258,7 +5443,7 @@ function rkFinHTML(log){if(!rkIn())return"";const pend=P.get("rkPend",null),with
    <button class="rk-fo press" data-act="rk-fshare" data-v="0" aria-pressed="false"><span class="rk-oi">${ic("x",18)}</span><span class="rk-ot"><b>Solo para mí</b><small>No sale de tu teléfono</small></span><span class="rk-rd"></span></button>`}
 async function rkFinDone(log){if(!rkIn())return;const on=$("#yfin [data-act=rk-fshare][aria-pressed=true]");const share=on&&on.dataset.v==="1";
   const pend=P.get("rkPend",null),img=pend&&pend.id===log.id?pend.img:null;P.set("rkPend",null);
-  try{if(!RK.me)await rkBoot();await rkPushMe(true);if(share)await rkPost({img,live:false,mn:img?pend.mn:0,card:rkCard(log)});if(share)toast("Compartido con tu grupo")}
+  try{if(!RK.me)await rkBoot();await rkPushMe(true);const donde=share?await rkPost({img,live:false,mn:img?pend.mn:0,card:rkCard(log)}):"";if(share)toast(donde==="perfil"?"Guardado en tu perfil":"Compartido con tu grupo")}
   catch(e){console.error(e);if(share)toast("No se pudo compartir tu entreno")}}
 function rkRulesSheet(){const sc=rkScore();
   openSheet(`<div class="dlh"><h2 class="t-yak">Así sumas metros</h2></div><p class="sub">Todos empiezan en 0 el domingo. El máximo es el mismo para todos: 1,000 m por semana.</p>

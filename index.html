@@ -2034,6 +2034,31 @@ button.pf-bn{display:block;width:100%;border:0;padding:0}
 /* las hojas (menús y preguntas) van encima de la foto abierta y del estado */
 body:has(#pfv) #sheet,body:has(#rkv) #sheet{z-index:95}
 body:has(#pfv) #toast,body:has(#rkv) #toast{z-index:96}
+
+/* ===== RANKING: podio + lista de tarjetas (maqueta aprobada 11-dic) ===== */
+.rk-pod{position:relative;margin:10px -16px 0;padding:40px 16px 4px;overflow:hidden;isolation:isolate}
+.rk-pod::before{content:"";position:absolute;left:50%;top:-30px;width:520px;height:520px;transform:translateX(-50%);z-index:-1;background:repeating-conic-gradient(rgba(143,209,30,.16) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle at 50% 30%,#000 0,transparent 62%);mask:radial-gradient(circle at 50% 30%,#000 0,transparent 62%);pointer-events:none}
+.rk-pods{display:flex;justify-content:center;align-items:flex-start;gap:8px}
+.rk-pd{position:relative;display:flex;flex-direction:column;align-items:center;flex:0 1 31%;min-width:0;color:var(--text);text-decoration:none;--s:clamp(70px,24vw,94px)}
+.rk-pd.s1{--s:clamp(96px,34vw,132px)}.rk-pd.s2,.rk-pd.s3{margin-top:18px}
+.rk-ring{position:relative;display:block;width:var(--s);height:var(--s);border-radius:50%;border:6px solid var(--c);background:var(--c);box-shadow:0 10px 26px -8px var(--c)}
+.rk-ring .rk-pf{width:100%;height:100%;display:block;border-radius:50%}
+.rk-nb{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--c);color:#1E1A17;font-weight:800;font-size:15px;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.rk-crw{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:44px;z-index:2;filter:drop-shadow(0 3px 8px rgba(143,191,26,.6))}
+.rk-pd b{margin-top:22px;max-width:100%;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-pm{font-size:13px;font-weight:800;color:color-mix(in srgb,var(--c) 62%,var(--text));white-space:nowrap}
+.rk-ar{font-style:normal;font-size:11px;font-weight:700;margin-top:2px}.rk-ar.up{color:#5FA10A}.rk-ar.dn{color:#E5502A}
+.rk-nx2{margin:16px 0 0;text-align:center;font-size:13.5px;line-height:1.35;color:var(--text2)}.rk-nx2 b{color:var(--text)}
+.rk-list{margin-top:12px;background:none;border-radius:0;padding:0;box-shadow:none;display:flex;flex-direction:column;gap:10px}
+.rk-row{background:var(--card);border-radius:22px;box-shadow:var(--shadow-sm);padding:10px 12px 10px 10px;min-height:66px}
+.rk-row .rk-pf{width:46px;height:46px}
+.rk-row.me{background:linear-gradient(90deg,rgba(143,209,30,.22),var(--card));box-shadow:inset 0 0 0 1.5px rgba(143,209,30,.55),var(--shadow-sm)}
+.rk-pp{width:40px;text-align:center;line-height:1;flex-shrink:0;display:flex;flex-direction:column;align-items:center}.rk-pp b{font-size:15px;font-weight:800;color:#5FA10A}
+.rk-row .rk-nm{font-weight:700}
+.rk-row .rk-v{background:var(--fill);border-radius:14px;padding:8px 14px;min-width:64px;text-align:center}.rk-row .rk-v i{font-style:normal;font-weight:800}
+.rk-gap{padding:0}
+:root[data-theme="dark"] .rk-pp b,:root[data-theme="dark"] .rk-ar.up{color:#8FD11E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rk-pp b,:root:not([data-theme="light"]) .rk-ar.up{color:#8FD11E}}
 </style>
 <div class="luces" aria-hidden="true"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
 <div id="app" class="app">
@@ -4989,6 +5014,24 @@ function rkStories(){
    ${by.map(u=>{const ps=RK.feed.filter(p=>p.by===u),ns=ps.some(p=>!seen[p.id]),pp=RK.people[u]||{id:u,pg:ps[0].pg,pv:ps[0].pv};
      return `<button class="rk-so${ns?"":" seen"} press" data-act="rk-view" data-u="${esc(u)}">${rkFace(pp)}<small>${esc(String(ps[0].n||"").split(" ")[0])}</small></button>`}).join("")}</div>`;
 }
+// ---------- podio + flechas de movimiento ----------
+const RK_PC=["#8FD11E","#FF8A3D","#D9B77A"];
+const RK_CROWN='<svg class="rk-crw" viewBox="0 0 40 26" aria-hidden="true"><path d="M3 22 6 6l8 8L20 2l6 12 8-8 3 16Z" fill="#C7F23A" stroke="#8FBF1A" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+// movimiento = cuántos lugares subió o bajó desde la última vez que abriste el ranking (se guarda aquí, en el teléfono: 0 datos de la nube)
+function rkTrend(k,met,list){
+  RK.cmp=RK.cmp||{};const id=k+"|"+met,key="rkRank:"+id,w=rkWeek();
+  if(!(id in RK.cmp)){const o=P.get(key,null);RK.cmp[id]=o&&o.w===w?o.r:null}
+  const now={};list.slice(0,300).forEach((p,i)=>{now[p.id]=i+1});
+  if(list.length>1)P.set(key,{w,r:now});
+  const old=RK.cmp[id];
+  return p=>{if(!old||!old[p.id]||!now[p.id])return 0;return old[p.id]-now[p.id]};
+}
+const rkArrow=d=>d>0?`<i class="rk-ar up">▲${d>1?d:""}</i>`:d<0?`<i class="rk-ar dn">▼${d<-1?-d:""}</i>`:"";
+function rkPodium(list,met,tr,nx){
+  const unit=RK_MET[met][1],slot=(p,i,cls)=>{if(!p)return"";const nm=p.id===RK.me?"Tú":String(p.n||"").split(" ")[0];
+    return `<a class="rk-pd ${cls}" style="--c:${RK_PC[i]}" href="#/persona/${esc(p.id)}">${i===0?RK_CROWN:""}<span class="rk-ring">${rkFace(p)}<span class="rk-nb">${i+1}</span></span><b>${esc(nm)}</b><span class="rk-pm">${(p[met]||0).toLocaleString("es-GT")} ${unit}</span>${rkArrow(tr(p))}</a>`};
+  return `<div class="rk-pod"><div class="rk-pods">${slot(list[1],1,"s2")}${slot(list[0],0,"s1")}${slot(list[2],2,"s3")}</div><p class="rk-nx2">${nx}</p></div>`;
+}
 function rkDraw(){
   const body=$("#rkBody");if(!body)return;
   const tabs=rkTabs(),k=RK.tab,met=RK.met,list=k?rkSorted(k,met):[],byM=k?rkSorted(k,"m"):[];
@@ -4998,20 +5041,18 @@ function rkDraw(){
   else{
     const sc=rkScore(),r=byM.findIndex(p=>p.id===RK.me)+1,N=byM.length,above=r>1?byM[r-2]:null,below=byM[r]||null;
     const r0k="rkR0:"+k+":"+rkWeek(),r0=P.get(r0k,0);if(r&&(!r0||r>r0))P.set(r0k,r);const up=r0&&r?r0-r:0;
-    const gain=sc.n<sc.plan?` Un entreno más te da ${sc.per}.`:" Ya cerraste tu semana: igualar o superar te da 20 m por ejercicio.";
+    const gain="";
     let nx;
     if(!r)nx="Tu entreno de hoy ya cuenta. Abre esta pantalla de nuevo en un momento.";
     else if(r===1)nx=below?`Vas primero. ${esc(below.n)} va a ${Math.max(0,(RK.people[RK.me].m||0)-(below.m||0))} m de ti.`:"Vas primero.";
     else if(N>50&&up>0)nx=`Esta semana subiste <b>${up.toLocaleString("es-GT")} lugares</b>.${gain}`;
     else{const gap=(above.m||0)-(RK.people[RK.me].m||0);nx=gap<=0?`Vas empatado con ${esc(rkDot(above.n))}${gain}`:`Te faltan <b>${gap} m</b> para alcanzar a ${esc(above.n)} (#${r-1}).${gain}`}
-    const myM=(RK.people[RK.me]||{}).m||0;
-    hero=`<div class="rk-hero"><div class="rk-lb">${r?`Vas #${r.toLocaleString("es-GT")} de ${N.toLocaleString("es-GT")}`:"Esta semana"}</div><div class="rk-num">${numEl(myM)}<small>m de 1,000</small></div>
-      <div class="rk-bar"><i style="width:${Math.min(100,myM/10)}%"></i></div>
-      <div class="rk-nx">${N>50&&up>0?`<span class="rk-up">${ic("chev",16).replace("<svg",'<svg style="transform:rotate(-90deg)"')}</span>`:above?rkFace(above):""}<span>${nx}</span></div></div>`;
+    hero=rkPodium(list,met,rkTrend(k,met,list),nx);
     const mets=`<div class="rk-chips sm">${Object.entries(RK_MET).map(([m,[n]])=>`<button class="chip${m===met?" on":""} press" data-act="rk-met" data-m="${m}">${n}</button>`).join("")}</div>`;
     const big=list.length>50,mi=list.findIndex(p=>p.id===RK.me);
-    let show=list.map((p,i)=>({p,i}));if(big)show=show.filter(({i})=>i<3||Math.abs(i-mi)<=1);
-    const row=({p,i})=>`<a class="rk-row${p.id===RK.me?" me":""} press" href="#/persona/${esc(p.id)}"${p.id===RK.me?' id="rkMine"':""}>${i<3?`<span class="rk-medal">${i+1}</span>`:`<span class="rk-pos">${(i+1).toLocaleString("es-GT")}</span>`}${rkFace(p)}<span class="rk-nm">${p.id===RK.me?"Tú":esc(p.n)}${!p.m&&p.id!==RK.me?"<small>sin entrenar aún</small>":""}</span><span class="rk-v">${(p[met]||0).toLocaleString("es-GT")} <small>${RK_MET[met][1]}</small></span></a>`;
+    let show=list.map((p,i)=>({p,i}));show=show.filter(({i})=>i>=3&&(!big||Math.abs(i-mi)<=1));
+    const tr=rkTrend(k,met,list);
+    const row=({p,i})=>`<a class="rk-row${p.id===RK.me?" me":""} press" href="#/persona/${esc(p.id)}"${p.id===RK.me?' id="rkMine"':""}><span class="rk-pp"><b>${(i+1).toLocaleString("es-GT")}º</b>${rkArrow(tr(p))}</span>${rkFace(p)}<span class="rk-nm">${p.id===RK.me?"Tú":esc(p.n)}${!p.m&&p.id!==RK.me?"<small>sin entrenar aún</small>":""}</span><span class="rk-v"><i>${(p[met]||0).toLocaleString("es-GT")}</i> <small>${RK_MET[met][1]}</small></span></a>`;
     let html="",prev=-1;show.forEach(x=>{if(prev>=0&&x.i>prev+1)html+=`<div class="rk-gap">· · ·</div>`;html+=row(x);prev=x.i});
     rows=mets+`<div class="rk-list">${html||`<div class="rk-empty">Nadie ha entrenado esta semana todavía.</div>`}</div>`;
     if(mi>=0)rows+=`<a class="rk-stick press" id="rkStick" href="#/persona/${esc(RK.me)}" hidden><span class="rk-pos">${(mi+1).toLocaleString("es-GT")}</span>${rkFace(RK.people[RK.me])}<span class="rk-nm">Tú</span><span class="rk-v">${(list[mi][met]||0).toLocaleString("es-GT")} <small>${RK_MET[met][1]}</small></span></a>`;
